@@ -1,0 +1,50 @@
+---
+description: Content architecture rules for Project Atlas
+globs:
+alwaysApply: true
+---
+
+# Content Rules
+
+Atlas is content-driven.
+
+## Single Source of Truth
+
+Content must never be duplicated.
+
+Projects, blogs, experience, certifications, awards, and timeline entries should originate from structured content files.
+
+## Hardcoding
+
+Never hardcode professional content inside React components.
+
+Use the content layer.
+
+## Reusability
+
+Content should be reusable across:
+
+- Homepage
+- Projects
+- Timeline
+- Resume
+- Search
+- Handbook
+
+## Naming
+
+Use kebab-case for filenames.
+
+Use stable identifiers for references.
+
+## Validation
+
+Validate structured content before rendering.
+
+## Separation
+
+Business content belongs in the content layer.
+
+Presentation belongs in UI components.
+
+Logic belongs in application code.

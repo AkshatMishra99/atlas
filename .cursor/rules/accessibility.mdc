@@ -1,0 +1,51 @@
+---
+description: Accessibility standards for Project Atlas
+globs:
+alwaysApply: true
+---
+
+# Accessibility Standards
+
+All user interfaces must meet WCAG 2.2 AA compliance.
+
+## Semantic HTML
+
+- Use semantic HTML elements whenever possible.
+- Avoid unnecessary div wrappers.
+- Use landmarks appropriately (header, nav, main, section, article, footer).
+
+## Keyboard Navigation
+
+- All interactive elements must be keyboard accessible.
+- Visible focus states are mandatory.
+- Never remove focus outlines without providing an accessible alternative.
+
+## Forms
+
+- Every form field requires an associated label.
+- Use descriptive helper and error text.
+- Connect errors using aria-describedby.
+
+## Images
+
+- Decorative images should use empty alt text.
+- Informative images require meaningful alt descriptions.
+
+## Motion
+
+- Respect prefers-reduced-motion.
+- Motion should never block usability.
+
+## Contrast
+
+- Maintain WCAG AA contrast ratios.
+- Never rely solely on color to communicate information.
+
+## Screen Readers
+
+- Use ARIA only when native HTML cannot achieve the same result.
+- Prefer native accessibility over custom implementations.
+
+## General Principles
+
+Accessibility is a core requirement, not an enhancement.

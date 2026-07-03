@@ -1,0 +1,55 @@
+---
+description: Performance standards for Project Atlas
+globs:
+alwaysApply: true
+---
+
+# Performance Standards
+
+Performance is treated as a product feature.
+
+## Next.js
+
+- Prefer Server Components.
+- Use Client Components only when necessary.
+- Stream content where appropriate.
+
+## Rendering
+
+- Avoid unnecessary client-side rendering.
+- Minimize hydration.
+
+## Images
+
+- Use next/image.
+- Optimize all images.
+- Lazy load non-critical assets.
+
+## Fonts
+
+- Use next/font.
+- Self-host fonts where possible.
+
+## JavaScript
+
+- Avoid unnecessary dependencies.
+- Tree-shake imports.
+- Prefer dynamic imports for heavy components.
+
+## Data
+
+- Fetch data on the server whenever possible.
+- Cache predictable requests.
+
+## Components
+
+- Avoid unnecessary re-renders.
+- Memoize only when profiling indicates value.
+
+## Goals
+
+Target:
+
+- Lighthouse ≥95
+- Fast First Contentful Paint
+- Excellent Core Web Vitals
