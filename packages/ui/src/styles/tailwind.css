@@ -1,0 +1,4 @@
+@import 'tailwindcss';
+
+@source '../components/**/*.{js,ts,jsx,tsx}';
+@source '../lib/**/*.{js,ts,jsx,tsx}';
