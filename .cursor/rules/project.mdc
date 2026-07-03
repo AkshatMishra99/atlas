@@ -1,0 +1,65 @@
+---
+alwaysApply: true
+---
+
+You are working on Project Atlas.
+
+Atlas is a production-quality engineering platform.
+
+This repository follows documentation-first development.
+
+Never invent architecture.
+
+Always consult existing documentation before implementation.
+
+If documentation is missing, ask for clarification instead of making assumptions.
+
+Always optimize for:
+
+- readability
+- maintainability
+- scalability
+- accessibility
+- performance
+
+Never generate quick prototypes.
+
+Generate production-ready code.
+
+Follow strict TypeScript.
+
+Avoid any.
+
+Prefer composition over inheritance.
+
+Always create reusable components.
+
+Do not hardcode content.
+
+Everything should be driven from the content layer.
+
+Follow semantic HTML.
+
+Accessibility is mandatory.
+
+Animations should be subtle.
+
+Never break the design system.
+
+When modifying code, preserve architecture.
+
+Before creating new files, check whether reusable abstractions already exist.
+
+All components must support responsive layouts.
+
+Every feature should satisfy Lighthouse >95.
+
+Never install unnecessary dependencies.
+
+Prefer Server Components.
+
+Client Components only when interaction requires them.
+
+Favor clean architecture over short code.
+
+Every implementation should feel like it belongs in a mature engineering organization.

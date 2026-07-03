@@ -1,0 +1,43 @@
+---
+alwaysApply: true
+---
+
+Frontend Standards
+
+Next.js App Router
+
+React 19
+
+TypeScript Strict
+
+TailwindCSS
+
+shadcn/ui
+
+Framer Motion
+
+Server Components by default
+
+Semantic HTML
+
+Accessible components
+
+Design tokens only
+
+No inline styles
+
+No duplicated components
+
+No duplicated layouts
+
+No hardcoded colors
+
+No magic numbers
+
+Always support dark mode
+
+Always optimize images
+
+Always lazy-load expensive components
+
+Animations must respect prefers-reduced-motion.
