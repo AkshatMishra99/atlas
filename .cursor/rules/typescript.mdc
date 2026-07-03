@@ -1,0 +1,25 @@
+---
+alwaysApply: true
+---
+
+Never use any.
+
+Never disable ESLint.
+
+Never disable TypeScript.
+
+Prefer interfaces for public contracts.
+
+Prefer readonly where applicable.
+
+Use discriminated unions when appropriate.
+
+Always infer types where safe.
+
+Validate external data.
+
+Prefer Zod schemas.
+
+Never duplicate types.
+
+Centralize shared models.

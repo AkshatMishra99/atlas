@@ -1,0 +1,5 @@
+{
+  "name": "@atlas/ui",
+  "private": true,
+  "main": "index.ts"
+}

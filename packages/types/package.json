@@ -1,0 +1,5 @@
+{
+  "name": "@atlas/types",
+  "private": true,
+  "main": "index.ts"
+}
