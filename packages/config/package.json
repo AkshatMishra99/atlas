@@ -1,5 +1,26 @@
 {
   "name": "@atlas/config",
   "private": true,
-  "main": "index.ts"
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": {
+      "types": "./index.ts",
+      "default": "./index.ts"
+    },
+    "./tailwind": {
+      "types": "./tailwind/index.ts",
+      "default": "./tailwind/index.ts"
+    },
+    "./tailwind/styles.css": "./tailwind/styles.css",
+    "./tailwind/postcss.config": "./tailwind/postcss.config.mjs"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.1.11",
+    "tailwindcss": "^4.1.11"
+  }
 }

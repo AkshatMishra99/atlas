@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+
+@import './atlas-theme.css';
+
+@source '../../../packages/ui/src/components/**/*.{js,ts,jsx,tsx}';
+@source '../../../packages/ui/src/lib/**/*.{js,ts,jsx,tsx}';

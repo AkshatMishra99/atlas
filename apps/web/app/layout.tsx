@@ -1,7 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
+
+import { atlasThemeStylesheet } from '@atlas/ui';
+
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: "Atlas",
+  title: 'Atlas',
 };
 
 export default function RootLayout({
@@ -11,6 +15,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: atlasThemeStylesheet }} />
+      </head>
       <body>{children}</body>
     </html>
   );
