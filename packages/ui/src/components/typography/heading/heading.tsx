@@ -1,6 +1,8 @@
 import { createElement, type ReactElement } from 'react';
 
+import { cn } from '../../../lib/cn';
 import type { HeadingLevel, HeadingProps } from './heading.types';
+import { headingVariants } from './heading.variants';
 
 const HEADING_TAG = {
   1: 'h1',
@@ -18,7 +20,7 @@ export function Heading({
 }: HeadingProps): ReactElement {
   return createElement(
     HEADING_TAG[level],
-    { 'data-variant': variant },
+    { className: cn(headingVariants({ variant })) },
     children,
   );
 }
