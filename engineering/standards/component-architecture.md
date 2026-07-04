@@ -1,5 +1,23 @@
 # Component Architecture
 
+Version: 1.0
+
+Status: Active
+
+Last Updated: 2026-07-05
+
+---
+
+## Related ADRs
+
+- ADR-003 — Design Tokens
+- ADR-004 — Theme Architecture
+- ADR-005 — Tailwind CSS v4
+- ADR-006 — Handbook First
+- ADR-007 — Layout Primitives
+
+---
+
 Engineering standard for all Atlas UI components in `@atlas/ui`.
 
 This document defines the architectural contract for layout, typography, interactive, surface, and brand components. It references existing design tokens, theme architecture, and layout primitives rather than redefining them.

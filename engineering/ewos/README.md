@@ -97,3 +97,19 @@ _No EWOs filed yet._ See [DS-06/README.md](./DS-06/README.md).
 ### DS-07 — Surface Components
 
 _No EWOs filed yet._ See [DS-07/README.md](./DS-07/README.md).
+
+---
+
+## EWO Lifecycle
+
+Every Engineering Work Order follows the lifecycle below.
+
+| Status | Meaning |
+|----------|---------|
+| Planned | Work has been defined but not started |
+| In Progress | Active implementation |
+| Review | Awaiting engineering review |
+| Approved | Review completed and accepted |
+| Merged | Changes merged into the main branch |
+
+An EWO should not move directly from **Planned** to **Complete**. Reviews are mandatory for all implementation work.

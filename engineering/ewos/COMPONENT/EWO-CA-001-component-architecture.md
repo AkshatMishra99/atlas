@@ -4,7 +4,13 @@
 Establish Atlas Component Architecture
 
 **Status:**
-Complete
+Approved
+
+**Version:**
+1.0
+
+**Approved On:**
+2026-07-05
 
 **Priority:**
 High
@@ -101,6 +107,24 @@ Create engineering documentation covering:
 Atlas has a documented component architecture that becomes the mandatory implementation standard for all future UI components. All standards, templates, checklists, and Cursor context are complete and ready to serve as the baseline for DS-06 and DS-07 component work.
 
 ---
+
+---
+
+## Related Standards
+
+- Engineering Workflow
+- Component Architecture
+- Component Review Checklist
+- Component Testing
+
+---
+
+## Related ADRs
+
+- ADR-003 — Design Tokens
+- ADR-005 — Tailwind CSS v4
+- ADR-006 — Handbook First
+- ADR-007 — Layout Primitives
 
 ## References
 

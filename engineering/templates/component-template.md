@@ -76,3 +76,24 @@ import { Stack } from '@atlas/ui/layout';
 - [Component Architecture](../../standards/component-architecture.md)
 - [{RelatedComponent} README](../{related-component}/README.md)
 - [Handbook page]({handbook-path})
+
+
+---
+
+## Traceability
+
+Originating EWO
+
+- EWO-XXX
+
+Related ADRs
+
+- ADR-XXX
+
+Handbook Page
+
+- apps/handbook/...
+
+Review
+
+- REV-XXXX

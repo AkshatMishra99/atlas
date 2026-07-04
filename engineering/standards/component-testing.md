@@ -1,5 +1,20 @@
 # Component Testing
 
+Version: 1.0
+
+Status: Active
+
+Last Updated: 2026-07-05
+
+---
+
+## Related Standards
+
+- Component Architecture
+- Component Review Checklist
+
+---
+
 Testing standard for Atlas UI components in `@atlas/ui`.
 
 ---
