@@ -32,6 +32,12 @@ export const handbookContentRegistry = {
       description: 'Type scale, hierarchy, and typography primitives.',
     },
     {
+      id: 'layout',
+      title: 'Layout',
+      href: '/layout',
+      description: 'Layout primitives for consistent structure and spacing.',
+    },
+    {
       id: 'colors',
       title: 'Colors',
       href: '/colors',

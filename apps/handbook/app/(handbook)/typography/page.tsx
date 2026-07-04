@@ -10,6 +10,7 @@ import {
   type LabelTone,
   type TextVariant,
 } from '@atlas/ui';
+import { Grid, Stack } from '@atlas/ui/layout';
 
 import { ThemeToggle } from './theme-toggle';
 
@@ -124,7 +125,7 @@ export function Example() {
 export default function TypographyPage() {
   return (
     <>
-      <header className="flex flex-col gap-6">
+      <Stack as="header" gap={6}>
         <Heading level={1} variant="hero">
           Typography
         </Heading>
@@ -134,77 +135,81 @@ export default function TypographyPage() {
           broader design system rollout.
         </Text>
         <ThemeToggle />
-      </header>
+      </Stack>
 
-      <section className="flex flex-col gap-8" aria-label="Headings">
-        <Heading level={2} variant="3xl">
-          Headings
-        </Heading>
-        <div className="flex flex-col gap-10">
-          {headingShowcase.map((item) => (
-            <article
-              key={item.label}
-              className="flex flex-col gap-3 border-b border-border-subtle pb-10 last:border-b-0 last:pb-0"
-            >
-              <Label tone="muted">{item.label}</Label>
-              <Heading level={item.level} variant={item.variant}>
-                {item.copy}
-              </Heading>
-            </article>
-          ))}
-        </div>
-      </section>
+      <Stack aria-label="Headings" as="section" gap={8}>
+          <Heading level={2} variant="3xl">
+            Headings
+          </Heading>
+          <Stack gap={8}>
+            {headingShowcase.map((item) => (
+              <Stack
+                as="article"
+                key={item.label}
+                className="border-b border-border-subtle pb-10 last:border-b-0 last:pb-0"
+                gap={3}
+              >
+                <Label tone="muted">{item.label}</Label>
+                <Heading level={item.level} variant={item.variant}>
+                  {item.copy}
+                </Heading>
+              </Stack>
+            ))}
+          </Stack>
+      </Stack>
 
-      <section className="flex flex-col gap-8" aria-label="Text">
-        <Heading level={2} variant="3xl">
-          Text
-        </Heading>
-        <div className="flex flex-col gap-8">
-          {textShowcase.map((item) => (
-            <article key={item.label} className="flex flex-col gap-3">
-              <Label tone="muted">{item.label}</Label>
-              <Text variant={item.variant}>{item.copy}</Text>
-            </article>
-          ))}
-        </div>
-      </section>
+      <Stack aria-label="Text" as="section" gap={8}>
+          <Heading level={2} variant="3xl">
+            Text
+          </Heading>
+          <Stack gap={8}>
+            {textShowcase.map((item) => (
+              <Stack as="article" gap={3} key={item.label}>
+                <Label tone="muted">{item.label}</Label>
+                <Text variant={item.variant}>{item.copy}</Text>
+              </Stack>
+            ))}
+          </Stack>
+      </Stack>
 
-      <section className="flex flex-col gap-8" aria-label="Labels">
-        <Heading level={2} variant="3xl">
-          Labels
-        </Heading>
-        <div className="grid gap-6 sm:grid-cols-2">
-          {labelShowcase.map((item) => (
-            <article
-              key={item.label}
-              className="flex flex-col gap-3 rounded-md border border-border-subtle bg-surface-primary p-6"
-            >
-              <Label tone="muted">{item.label}</Label>
-              <Label tone={item.tone}>{item.copy}</Label>
-            </article>
-          ))}
-        </div>
-      </section>
+      <Stack aria-label="Labels" as="section" gap={8}>
+          <Heading level={2} variant="3xl">
+            Labels
+          </Heading>
+          <Grid columns={2} gap={6}>
+            {labelShowcase.map((item) => (
+              <Stack
+                as="article"
+                key={item.label}
+                className="rounded-md border border-border-subtle bg-surface-primary p-6"
+                gap={3}
+              >
+                <Label tone="muted">{item.label}</Label>
+                <Label tone={item.tone}>{item.copy}</Label>
+              </Stack>
+            ))}
+          </Grid>
+      </Stack>
 
-      <section className="flex flex-col gap-8" aria-label="Code">
-        <Heading level={2} variant="3xl">
-          Code
-        </Heading>
+      <Stack aria-label="Code" as="section" gap={8}>
+          <Heading level={2} variant="3xl">
+            Code
+          </Heading>
 
-        <article className="flex flex-col gap-3">
-          <Label tone="muted">inline</Label>
-          <Text variant="base">
-            Install dependencies with{' '}
-            <Code inline>pnpm install @atlas/ui</Code> and start the dev server
-            using <Code inline>pnpm dev</Code>.
-          </Text>
-        </article>
+          <Stack as="article" gap={3}>
+            <Label tone="muted">inline</Label>
+            <Text variant="base">
+              Install dependencies with{' '}
+              <Code inline>pnpm install @atlas/ui</Code> and start the dev server
+              using <Code inline>pnpm dev</Code>.
+            </Text>
+          </Stack>
 
-        <article className="flex flex-col gap-3">
-          <Label tone="muted">block</Label>
-          <Code>{blockCodeSample}</Code>
-        </article>
-      </section>
+          <Stack as="article" gap={3}>
+            <Label tone="muted">block</Label>
+            <Code>{blockCodeSample}</Code>
+          </Stack>
+      </Stack>
     </>
   );
 }

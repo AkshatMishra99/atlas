@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 
+import { Inline } from '@atlas/ui/layout';
+
 type ThemeName = 'dark' | 'light';
 
 function applyTheme(theme: ThemeName): void {
@@ -17,11 +19,7 @@ export function ThemeToggle() {
   }
 
   return (
-    <div
-      className="flex gap-2"
-      role="group"
-      aria-label="Color theme"
-    >
+    <Inline aria-label="Color theme" gap={2} role="group">
       <button
         type="button"
         aria-pressed={theme === 'dark'}
@@ -42,6 +40,6 @@ export function ThemeToggle() {
       >
         Light
       </button>
-    </div>
+    </Inline>
   );
 }

@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
 
 import { AtlasBrand, Heading, Text } from '@atlas/ui';
+import { Container, Stack } from '@atlas/ui/layout';
 
 const HANDBOOK_TITLE = 'Handbook';
 const HANDBOOK_DESCRIPTION =
@@ -9,22 +10,24 @@ const HANDBOOK_DESCRIPTION =
 export function HandbookHeader(): ReactElement {
   return (
     <header className="border-b border-border-subtle bg-surface-primary">
-      <div className="mx-auto flex max-w-[75rem] flex-col gap-6 p-8 md:p-12">
-        <AtlasBrand />
+      <Container className="md:p-12" padding={8} width="hero">
+        <Stack gap={6}>
+          <AtlasBrand />
 
-        <div className="flex flex-col gap-4">
-          <Heading level={1} variant="4xl">
-            {HANDBOOK_TITLE}
-          </Heading>
-          <Text variant="lg">{HANDBOOK_DESCRIPTION}</Text>
-        </div>
+          <Stack gap={4}>
+            <Heading level={1} variant="4xl">
+              {HANDBOOK_TITLE}
+            </Heading>
+            <Text variant="lg">{HANDBOOK_DESCRIPTION}</Text>
+          </Stack>
 
-        <div
-          aria-hidden="true"
-          className="min-h-6"
-          data-handbook-version-slot
-        />
-      </div>
+          <div
+            aria-hidden="true"
+            className="min-h-6"
+            data-handbook-version-slot
+          />
+        </Stack>
+      </Container>
     </header>
   );
 }
