@@ -63,6 +63,8 @@ Start new documents from templates in `engineering/templates/`:
 | `review-template.md` | Engineering reviews |
 | `journal-template.md` | Journal entries |
 | `adr-template.md` | Architecture Decision Records |
+| `component-template.md` | Component README files |
+| `handbook-component-page.md` | Handbook design system pages |
 
 ---
 

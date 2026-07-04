@@ -31,6 +31,7 @@ EWO-{CATEGORY}-{NUMBER}
 | `DS-07` | `DS-07/` | Surface components |
 | `MAINT` | `MAINT/` | Maintenance and restoration |
 | `PLATFORM` | `PLATFORM/` | Governance, tooling, documentation |
+| `COMPONENT` | `COMPONENT/` | Component architecture and standards |
 | `ENG` | `PLATFORM/` | Engineering process (use `PLATFORM/`) |
 
 File naming:
@@ -82,6 +83,12 @@ Use [`TEMPLATE.md`](./TEMPLATE.md) or [`../templates/ewo-template.md`](../templa
 | EWO | Title | Status |
 |-----|-------|--------|
 | [EWO-ENG-001](./PLATFORM/EWO-ENG-001-engineering-documentation-foundation.md) | Engineering Documentation Foundation | Complete |
+
+### COMPONENT — Component Architecture
+
+| EWO | Title | Status |
+|-----|-------|--------|
+| [EWO-CA-001](./COMPONENT/EWO-CA-001-component-architecture.md) | Establish Atlas Component Architecture | Complete |
 
 ### DS-06 — Interactive Components
 

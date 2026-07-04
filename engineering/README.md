@@ -32,6 +32,7 @@ This directory is the canonical home for engineering process artifacts. Product 
 - [Review Index](./reviews/README.md)
 - [Engineering Workflow](./standards/engineering-workflow.md)
 - [Documentation Style](./standards/documentation-style.md)
+- [Component Architecture](./standards/component-architecture.md)
 
 ---
 
