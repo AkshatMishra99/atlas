@@ -1,5 +1,13 @@
 # Component Review Checklist
 
+Version: 1.0
+
+Status: Active
+
+Last Updated: 2026-07-05
+
+---
+
 Use this checklist when reviewing design system component implementations, EWO completions, and pull requests that add or modify `@atlas/ui` components.
 
 For the architectural standard, see [Component Architecture](./component-architecture.md).

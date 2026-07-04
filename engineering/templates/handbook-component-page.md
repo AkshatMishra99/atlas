@@ -176,3 +176,17 @@ After creating a handbook page, register it in the handbook navigation configura
 - [ADR-006: Handbook-First](../../adr/ADR-006-handbook-first.md)
 - [Component Architecture](../standards/component-architecture.md)
 - [Component Template](./component-template.md)
+
+
+---
+
+## Validation Checklist
+
+Before publishing a handbook page:
+
+- Component follows Component Architecture
+- Component README completed
+- Public API finalized
+- Examples validated in both themes
+- Accessibility reviewed
+- Engineering review completed

@@ -1,5 +1,14 @@
 # Component Architecture (Cursor Reference)
 
+Version: 1.0
+
+Status: Active
+
+Derived from:
+engineering/standards/component-architecture.md
+
+---
+
 Concise reference for implementing Atlas UI components. Full standard: `engineering/standards/component-architecture.md`.
 
 ---

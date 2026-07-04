@@ -6,6 +6,12 @@ This directory is the canonical home for engineering process artifacts. Product 
 
 ---
 
+## Engineering Standards
+
+- [Standards Index](./standards/README.md)
+
+---
+
 ## Structure
 
 | Directory | Purpose |
