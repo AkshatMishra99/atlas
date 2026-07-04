@@ -9,6 +9,7 @@ const workspaceRoot = path.join(
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: workspaceRoot,
+  transpilePackages: ['@atlas/ui'],
 };
 
 export default nextConfig;
