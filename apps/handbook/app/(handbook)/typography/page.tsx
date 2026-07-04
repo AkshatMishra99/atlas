@@ -123,8 +123,8 @@ export function Example() {
 
 export default function TypographyPage() {
   return (
-    <main className="mx-auto max-w-5xl space-y-16 p-8 md:p-12">
-      <header className="space-y-6">
+    <>
+      <header className="flex flex-col gap-6">
         <Heading level={1} variant="hero">
           Typography
         </Heading>
@@ -136,15 +136,15 @@ export default function TypographyPage() {
         <ThemeToggle />
       </header>
 
-      <section className="space-y-8" aria-label="Headings">
+      <section className="flex flex-col gap-8" aria-label="Headings">
         <Heading level={2} variant="3xl">
           Headings
         </Heading>
-        <div className="space-y-10">
+        <div className="flex flex-col gap-10">
           {headingShowcase.map((item) => (
             <article
               key={item.label}
-              className="space-y-3 border-b border-border-subtle pb-10 last:border-b-0 last:pb-0"
+              className="flex flex-col gap-3 border-b border-border-subtle pb-10 last:border-b-0 last:pb-0"
             >
               <Label tone="muted">{item.label}</Label>
               <Heading level={item.level} variant={item.variant}>
@@ -155,13 +155,13 @@ export default function TypographyPage() {
         </div>
       </section>
 
-      <section className="space-y-8" aria-label="Text">
+      <section className="flex flex-col gap-8" aria-label="Text">
         <Heading level={2} variant="3xl">
           Text
         </Heading>
-        <div className="space-y-8">
+        <div className="flex flex-col gap-8">
           {textShowcase.map((item) => (
-            <article key={item.label} className="space-y-3">
+            <article key={item.label} className="flex flex-col gap-3">
               <Label tone="muted">{item.label}</Label>
               <Text variant={item.variant}>{item.copy}</Text>
             </article>
@@ -169,7 +169,7 @@ export default function TypographyPage() {
         </div>
       </section>
 
-      <section className="space-y-8" aria-label="Labels">
+      <section className="flex flex-col gap-8" aria-label="Labels">
         <Heading level={2} variant="3xl">
           Labels
         </Heading>
@@ -177,7 +177,7 @@ export default function TypographyPage() {
           {labelShowcase.map((item) => (
             <article
               key={item.label}
-              className="space-y-3 rounded-md border border-border-subtle bg-surface-primary p-6"
+              className="flex flex-col gap-3 rounded-md border border-border-subtle bg-surface-primary p-6"
             >
               <Label tone="muted">{item.label}</Label>
               <Label tone={item.tone}>{item.copy}</Label>
@@ -186,12 +186,12 @@ export default function TypographyPage() {
         </div>
       </section>
 
-      <section className="space-y-8" aria-label="Code">
+      <section className="flex flex-col gap-8" aria-label="Code">
         <Heading level={2} variant="3xl">
           Code
         </Heading>
 
-        <article className="space-y-3">
+        <article className="flex flex-col gap-3">
           <Label tone="muted">inline</Label>
           <Text variant="base">
             Install dependencies with{' '}
@@ -200,11 +200,11 @@ export default function TypographyPage() {
           </Text>
         </article>
 
-        <article className="space-y-3">
+        <article className="flex flex-col gap-3">
           <Label tone="muted">block</Label>
           <Code>{blockCodeSample}</Code>
         </article>
       </section>
-    </main>
+    </>
   );
 }

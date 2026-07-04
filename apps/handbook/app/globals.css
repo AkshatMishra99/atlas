@@ -1,6 +1,8 @@
 @import '@atlas/config/tailwind/styles.css';
 
 @source './app/**/*.{js,ts,jsx,tsx}';
+@source '../components/**/*.{js,ts,jsx,tsx}';
+@source '../lib/**/*.{js,ts,jsx,tsx}';
 
 html {
   color-scheme: dark;
