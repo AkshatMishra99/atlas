@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactElement } from 'react';
 
 import { Heading, Text } from '@atlas/ui';
+import { Stack } from '@atlas/ui/layout';
 
 import { getHandbookHomeSections } from '../lib/handbook-content';
 
@@ -13,22 +14,22 @@ export function HandbookSectionLinks(): ReactElement {
 
   return (
     <nav aria-label="Handbook sections">
-      <ul className="flex flex-col gap-4">
+      <Stack as="ul" gap={4}>
         {sections.map((section) => (
           <li key={section.id}>
             <Link className={sectionLinkClassName} href={section.href}>
-              <div className="flex flex-col gap-2">
+              <Stack gap={2}>
                 <Heading level={2} variant="lg">
                   {section.title}
                 </Heading>
                 {section.description ? (
                   <Text variant="sm">{section.description}</Text>
                 ) : null}
-              </div>
+              </Stack>
             </Link>
           </li>
         ))}
-      </ul>
+      </Stack>
     </nav>
   );
 }

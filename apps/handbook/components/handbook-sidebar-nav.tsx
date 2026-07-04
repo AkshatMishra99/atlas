@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { ReactElement } from 'react';
 
 import { cn } from '@atlas/ui';
+import { Stack } from '@atlas/ui/layout';
 
 import {
   getHandbookSections,
@@ -55,11 +56,13 @@ function HandbookSidebarNavItem({
       </Link>
 
       {hasChildren ? (
-        <ul
+        <Stack
+          as="ul"
           className={cn(
-            'mt-1 flex flex-col gap-1',
+            'mt-1',
             depth > 0 ? 'pl-4' : 'border-l border-border-subtle pl-4',
           )}
+          gap={1}
         >
           {entry.children?.map((child) => (
             <HandbookSidebarNavItem
@@ -70,7 +73,7 @@ function HandbookSidebarNavItem({
               {...(onNavigate ? { onNavigate } : {})}
             />
           ))}
-        </ul>
+        </Stack>
       ) : null}
     </li>
   );
@@ -83,7 +86,7 @@ export function HandbookSidebarNav({
   const sections = getHandbookSections();
 
   return (
-    <ul className="flex flex-col gap-1">
+    <Stack as="ul" gap={1}>
       {sections.map((entry) => (
         <HandbookSidebarNavItem
           key={entry.id}
@@ -92,6 +95,6 @@ export function HandbookSidebarNav({
           {...(onNavigate ? { onNavigate } : {})}
         />
       ))}
-    </ul>
+    </Stack>
   );
 }

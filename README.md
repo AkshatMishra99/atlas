@@ -51,6 +51,7 @@ apps/
 packages/
 content/
 docs/
+engineering/
 journal/
 adr/
 .cursor/
