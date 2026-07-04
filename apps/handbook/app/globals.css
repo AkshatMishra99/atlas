@@ -1,0 +1,3 @@
+@import '@atlas/config/tailwind/styles.css';
+
+@source './app/**/*.{js,ts,jsx,tsx}';
