@@ -60,6 +60,15 @@ export const handbookContentRegistry = {
       title: 'Components',
       href: '/components',
       description: 'UI component reference and implementation notes.',
+      children: [
+        {
+          id: 'button',
+          title: 'Button',
+          href: '/components/button',
+          description:
+            'Primary interactive component for user actions and call-to-action hierarchy.',
+        },
+      ],
     },
     {
       id: 'accessibility',

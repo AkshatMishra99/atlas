@@ -1,5 +1,13 @@
 export { AtlasBrand, type AtlasBrandProps } from './brand';
 export {
+  Button,
+  type ButtonOwnProps,
+  type ButtonProps,
+  type ButtonSize,
+  type ButtonVariant,
+} from './interactive';
+export { Slot, type SlotProps } from './primitives';
+export {
   Code,
   Heading,
   Label,
