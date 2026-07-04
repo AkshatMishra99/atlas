@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { atlasThemeStylesheet } from '@atlas/ui';
+import { atlasFontClassName, atlasThemeStylesheet } from '@atlas/ui';
 
 import './globals.css';
 
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark">
+    <html lang="en" data-theme="dark" className={atlasFontClassName}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: atlasThemeStylesheet }} />
       </head>

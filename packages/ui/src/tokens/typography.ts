@@ -1,3 +1,5 @@
+import { atlasFontFamilyStacks } from '../fonts/constants';
+
 export interface TypographyTokens {
   readonly fontFamily: {
     readonly heading: string;
@@ -26,9 +28,9 @@ export interface TypographyTokens {
 
 export const typography = {
   fontFamily: {
-    heading: 'Space Grotesk',
-    body: 'Inter',
-    mono: 'IBM Plex Mono',
+    heading: atlasFontFamilyStacks.heading,
+    body: atlasFontFamilyStacks.body,
+    mono: atlasFontFamilyStacks.mono,
   },
 
   fontWeight: {

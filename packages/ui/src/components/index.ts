@@ -1,3 +1,4 @@
+export { AtlasBrand, type AtlasBrandProps } from './brand';
 export {
   Code,
   Heading,
