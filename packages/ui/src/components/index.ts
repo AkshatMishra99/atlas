@@ -1,10 +1,32 @@
 export { AtlasBrand, type AtlasBrandProps } from './brand';
 export {
+  Badge,
   Button,
+  Chip,
+  Divider,
+  IconButton,
+  Link,
+  type BadgeOwnProps,
+  type BadgeProps,
+  type BadgeSize,
+  type BadgeVariant,
   type ButtonOwnProps,
   type ButtonProps,
   type ButtonSize,
   type ButtonVariant,
+  type ChipOwnProps,
+  type ChipProps,
+  type ChipVariant,
+  type DividerOrientation,
+  type DividerOwnProps,
+  type DividerProps,
+  type IconButtonOwnProps,
+  type IconButtonProps,
+  type IconButtonSize,
+  type IconButtonVariant,
+  type LinkOwnProps,
+  type LinkProps,
+  type LinkVariant,
 } from './interactive';
 export { Slot, type SlotProps } from './primitives';
 export {

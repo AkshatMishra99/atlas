@@ -1,11 +1,8 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
-export type ButtonVariant =
-  | 'primary'
-  | 'secondary'
-  | 'outline'
-  | 'ghost'
-  | 'destructive';
+import type { buttonVariantClasses } from '../shared/interactive-base';
+
+export type ButtonVariant = keyof typeof buttonVariantClasses;
 
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 

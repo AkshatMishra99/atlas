@@ -1,0 +1,180 @@
+diff --git a/apps/handbook/lib/handbook-content/registry.ts b/apps/handbook/lib/handbook-content/registry.ts
+index bb7ba79..ae8ba60 100644
+--- a/apps/handbook/lib/handbook-content/registry.ts
++++ b/apps/handbook/lib/handbook-content/registry.ts
+@@ -68,6 +68,41 @@ export const handbookContentRegistry = {
+           description:
+             'Primary interactive component for user actions and call-to-action hierarchy.',
+         },
++        {
++          id: 'icon-button',
++          title: 'Icon Button',
++          href: '/components/icon-button',
++          description:
++            'Square icon-only button for compact actions with required aria-label.',
++        },
++        {
++          id: 'link',
++          title: 'Link',
++          href: '/components/link',
++          description:
++            'Token-driven navigation link with Next.js routing and external link support.',
++        },
++        {
++          id: 'badge',
++          title: 'Badge',
++          href: '/components/badge',
++          description:
++            'Non-interactive status label for metadata and semantic state.',
++        },
++        {
++          id: 'chip',
++          title: 'Chip',
++          href: '/components/chip',
++          description:
++            'Interactive filter or toggle control with selected state.',
++        },
++        {
++          id: 'divider',
++          title: 'Divider',
++          href: '/components/divider',
++          description:
++            'Visual separator with horizontal, vertical, and labeled options.',
++        },
+       ],
+     },
+     {
+diff --git a/packages/ui/src/components/index.ts b/packages/ui/src/components/index.ts
+index 6111937..4e228aa 100644
+--- a/packages/ui/src/components/index.ts
++++ b/packages/ui/src/components/index.ts
+@@ -1,10 +1,32 @@
+ export { AtlasBrand, type AtlasBrandProps } from './brand';
+ export {
++  Badge,
+   Button,
++  Chip,
++  Divider,
++  IconButton,
++  Link,
++  type BadgeOwnProps,
++  type BadgeProps,
++  type BadgeSize,
++  type BadgeVariant,
+   type ButtonOwnProps,
+   type ButtonProps,
+   type ButtonSize,
+   type ButtonVariant,
++  type ChipOwnProps,
++  type ChipProps,
++  type ChipVariant,
++  type DividerOrientation,
++  type DividerOwnProps,
++  type DividerProps,
++  type IconButtonOwnProps,
++  type IconButtonProps,
++  type IconButtonSize,
++  type IconButtonVariant,
++  type LinkOwnProps,
++  type LinkProps,
++  type LinkVariant,
+ } from './interactive';
+ export { Slot, type SlotProps } from './primitives';
+ export {
+diff --git a/packages/ui/src/components/interactive/button/button.types.ts b/packages/ui/src/components/interactive/button/button.types.ts
+index a88540d..31e6663 100644
+--- a/packages/ui/src/components/interactive/button/button.types.ts
++++ b/packages/ui/src/components/interactive/button/button.types.ts
+@@ -1,11 +1,8 @@
+ import type { ButtonHTMLAttributes, ReactNode } from 'react';
+ 
+-export type ButtonVariant =
+-  | 'primary'
+-  | 'secondary'
+-  | 'outline'
+-  | 'ghost'
+-  | 'destructive';
++import type { buttonVariantClasses } from '../shared/interactive-base';
++
++export type ButtonVariant = keyof typeof buttonVariantClasses;
+ 
+ export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
+ 
+diff --git a/packages/ui/src/components/interactive/button/button.variants.ts b/packages/ui/src/components/interactive/button/button.variants.ts
+index a147026..30b85c9 100644
+--- a/packages/ui/src/components/interactive/button/button.variants.ts
++++ b/packages/ui/src/components/interactive/button/button.variants.ts
+@@ -1,29 +1,23 @@
+ import { cva } from 'class-variance-authority';
+ 
++import {
++  buttonVariantClasses,
++  interactiveDisabledClasses,
++  interactiveFocusClasses,
++  interactiveTransitionClasses,
++} from '../shared/interactive-base';
++
+ export const buttonVariants = cva(
+   [
+     'relative inline-flex items-center justify-center font-body font-medium',
+-    'rounded-sm transition-colors duration-fast ease-standard',
+-    'motion-reduce:transition-none',
+-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary',
+-    'focus-visible:ring-offset-2 focus-visible:ring-offset-background-primary',
+-    'disabled:pointer-events-none disabled:opacity-50',
+-    'aria-disabled:pointer-events-none aria-disabled:opacity-50',
++    'rounded-sm',
++    interactiveTransitionClasses,
++    interactiveFocusClasses,
++    interactiveDisabledClasses,
+   ].join(' '),
+   {
+     variants: {
+-      variant: {
+-        primary:
+-          'bg-accent-primary text-text-inverse hover:bg-accent-secondary active:bg-accent-primary',
+-        secondary:
+-          'border border-accent-primary bg-transparent text-accent-primary hover:bg-surface-hover active:bg-surface-elevated',
+-        outline:
+-          'border border-border-default bg-transparent text-text-primary hover:bg-surface-hover active:bg-surface-elevated',
+-        ghost:
+-          'bg-transparent text-text-primary hover:bg-surface-hover active:bg-surface-elevated',
+-        destructive:
+-          'bg-danger text-text-inverse hover:bg-surface-hover hover:text-danger active:bg-danger',
+-      },
++      variant: buttonVariantClasses,
+       size: {
+         xs: 'gap-1 px-2 py-1 text-xs',
+         sm: 'gap-1 px-3 py-2 text-sm',
+diff --git a/packages/ui/src/components/interactive/index.ts b/packages/ui/src/components/interactive/index.ts
+index ac33da3..74cf6e8 100644
+--- a/packages/ui/src/components/interactive/index.ts
++++ b/packages/ui/src/components/interactive/index.ts
+@@ -5,3 +5,27 @@ export type {
+   ButtonSize,
+   ButtonVariant,
+ } from './button';
++export { IconButton } from './icon-button';
++export type {
++  IconButtonOwnProps,
++  IconButtonProps,
++  IconButtonSize,
++  IconButtonVariant,
++} from './icon-button';
++export { Link } from './link';
++export type { LinkOwnProps, LinkProps, LinkVariant } from './link';
++export { Badge } from './badge';
++export type {
++  BadgeOwnProps,
++  BadgeProps,
++  BadgeSize,
++  BadgeVariant,
++} from './badge';
++export { Chip } from './chip';
++export type { ChipOwnProps, ChipProps, ChipVariant } from './chip';
++export { Divider } from './divider';
++export type {
++  DividerOrientation,
++  DividerOwnProps,
++  DividerProps,
++} from './divider';
