@@ -103,6 +103,41 @@ export const handbookContentRegistry = {
           description:
             'Visual separator with horizontal, vertical, and labeled options.',
         },
+        {
+          id: 'card',
+          title: 'Card',
+          href: '/components/card',
+          description:
+            'Generic container for grouped content with optional elevation.',
+        },
+        {
+          id: 'panel',
+          title: 'Panel',
+          href: '/components/panel',
+          description:
+            'Structured content section with compound header, content, and footer.',
+        },
+        {
+          id: 'callout',
+          title: 'Callout',
+          href: '/components/callout',
+          description:
+            'Highlighted informational block with semantic variants.',
+        },
+        {
+          id: 'metric-card',
+          title: 'MetricCard',
+          href: '/components/metric-card',
+          description:
+            'Portfolio statistics display for key metrics.',
+        },
+        {
+          id: 'code-block',
+          title: 'CodeBlock',
+          href: '/components/code-block',
+          description:
+            'Monospace code display with language label and copy placeholder.',
+        },
       ],
     },
     {

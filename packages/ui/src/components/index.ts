@@ -30,6 +30,33 @@ export {
 } from './interactive';
 export { Slot, type SlotProps } from './primitives';
 export {
+  Callout,
+  Card,
+  CodeBlock,
+  MetricCard,
+  Panel,
+  type CalloutComponent,
+  type CalloutDescriptionProps,
+  type CalloutOwnProps,
+  type CalloutProps,
+  type CalloutTitleProps,
+  type CalloutVariant,
+  type CardOwnProps,
+  type CardProps,
+  type CodeBlockOwnProps,
+  type CodeBlockProps,
+  type MetricCardOwnProps,
+  type MetricCardProps,
+  type PanelComponent,
+  type PanelContentProps,
+  type PanelDescriptionProps,
+  type PanelFooterProps,
+  type PanelHeaderProps,
+  type PanelOwnProps,
+  type PanelProps,
+  type PanelTitleProps,
+} from './surface';
+export {
   Code,
   Heading,
   Label,
