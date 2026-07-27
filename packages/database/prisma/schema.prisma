@@ -1,0 +1,131 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Profile {
+  id               String   @id @default(uuid()) @db.Uuid
+  name             String
+  title            String
+  heroHeadline     String
+  subtitle         String
+  valueProposition String
+  summary          String
+  yearsExperience  Int      @default(0)
+  location         String
+  timezone         String   @default("UTC")
+  availability     String   @default("available")
+  currentCompany   String
+  currentRole      String
+  resumeUrl        String
+  profileImage     String?
+  coverImage       String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Experience {
+  id             String         @id @default(uuid()) @db.Uuid
+  company        String
+  role           String
+  location       String?
+  employmentType EmploymentType @default(full_time)
+  companyLogo    String?
+  technologies   Json           @default("[]")
+  startDate      DateTime
+  endDate        DateTime?
+  current        Boolean        @default(false)
+  summary        String
+  displayOrder   Int            @default(0)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+model Project {
+  id             String        @id @default(uuid()) @db.Uuid
+  title          String
+  slug           String        @unique
+  description    String
+  problem        String
+  solution       String
+  businessImpact String
+  architecture   String?
+  role           String?
+  teamSize       Int?
+  duration       String?
+  repositoryUrl  String?
+  demoUrl        String?
+  thumbnail      String?
+  gallery        Json          @default("[]")
+  techStack      Json          @default("[]")
+  status         ProjectStatus @default(active)
+  featured       Boolean       @default(false)
+  featuredOrder  Int?
+  published      Boolean       @default(false)
+  displayOrder   Int           @default(0)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model Skill {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String
+  category     String
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Contact {
+  id        String   @id @default(uuid()) @db.Uuid
+  email     String
+  github    String
+  linkedin  String
+  website   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Setting {
+  id          String           @id @default(uuid()) @db.Uuid
+  key         String           @unique
+  value       String
+  type        SettingValueType @default(string)
+  group       String           @default("general")
+  description String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+enum ProjectStatus {
+  active
+  completed
+  archived
+}
+
+enum EmploymentType {
+  full_time
+  part_time
+  contract
+  freelance
+  internship
+}
+
+enum SettingValueType {
+  string
+  number
+  boolean
+  json
+}

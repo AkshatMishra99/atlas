@@ -26,6 +26,12 @@
       ],
       "@atlas/types/*": [
         "packages/types/*"
+      ],
+      "@atlas/database": [
+        "packages/database/src/index.ts"
+      ],
+      "@atlas/database/*": [
+        "packages/database/*"
       ]
     }
   }
