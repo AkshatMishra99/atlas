@@ -9,3 +9,4 @@ Engineering Work Orders for platform governance, documentation, tooling, and cro
 | EWO | Title | Status |
 |-----|-------|--------|
 | [EWO-ENG-001](./EWO-ENG-001-engineering-documentation-foundation.md) | Engineering Documentation Foundation | Complete |
+| [EWO-PLATFORM-001](./EWO-PLATFORM-001.md) | Portfolio Platform Foundation | Complete |

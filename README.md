@@ -48,6 +48,9 @@ into a single maintainable product.
 
 ```
 apps/
+  web/          Public portfolio
+  admin/        Internal CMS
+  handbook/     Design system documentation
 packages/
 content/
 docs/
@@ -56,6 +59,26 @@ journal/
 adr/
 .cursor/
 ```
+
+### Applications
+
+| App | Responsibility |
+|-----|----------------|
+| `@atlas/web` | Public portfolio site |
+| `@atlas/admin` | Internal CMS and portfolio platform administration |
+| `@atlas/handbook` | Design system and component documentation |
+
+### Workspace Packages
+
+| Package | Responsibility |
+|---------|----------------|
+| `@atlas/ui` | Design system, layout primitives, and shared UI components |
+| `@atlas/content` | Structured portfolio content consumed by the web application |
+| `@atlas/database` | PostgreSQL access via Prisma, repositories, and database-backed services |
+| `@atlas/config` | Shared Tailwind and build configuration |
+| `@atlas/types` | Shared TypeScript types |
+
+The portfolio application reads content through services and must not access the database directly. Database configuration, the Prisma client, repository implementations, and service interfaces live in `@atlas/database`.
 
 ---
 

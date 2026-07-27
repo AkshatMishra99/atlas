@@ -1,136 +1,3262 @@
-diff --git a/apps/web/app/globals.css b/apps/web/app/globals.css
-index d323fd7..5039f5b 100644
---- a/apps/web/app/globals.css
-+++ b/apps/web/app/globals.css
-@@ -1,3 +1,14 @@
- @import '@atlas/config/tailwind/styles.css';
+diff --git a/.env.example b/.env.example
+new file mode 100644
+index 0000000..b1af55c
+--- /dev/null
++++ b/.env.example
+@@ -0,0 +1,5 @@
++# Database
++DATABASE_URL="postgresql://user:password@localhost:5432/atlas?schema=public"
++
++# Authentication (reserved for future admin portal auth)
++AUTH_SECRET="replace-with-a-secure-random-secret"
+diff --git a/README.md b/README.md
+index 1e87a08..b945c88 100644
+--- a/README.md
++++ b/README.md
+@@ -48,6 +48,9 @@ into a single maintainable product.
  
- @source './app/**/*.{js,ts,jsx,tsx}';
-+@source '../components/**/*.{js,ts,jsx,tsx}';
+ ```
+ apps/
++  web/          Public portfolio
++  admin/        Internal CMS
++  handbook/     Design system documentation
+ packages/
+ content/
+ docs/
+@@ -57,6 +60,26 @@ adr/
+ .cursor/
+ ```
+ 
++### Applications
++
++| App | Responsibility |
++|-----|----------------|
++| `@atlas/web` | Public portfolio site |
++| `@atlas/admin` | Internal CMS and portfolio platform administration |
++| `@atlas/handbook` | Design system and component documentation |
++
++### Workspace Packages
++
++| Package | Responsibility |
++|---------|----------------|
++| `@atlas/ui` | Design system, layout primitives, and shared UI components |
++| `@atlas/content` | Structured portfolio content consumed by the web application |
++| `@atlas/database` | PostgreSQL access via Prisma, repositories, and database-backed services |
++| `@atlas/config` | Shared Tailwind and build configuration |
++| `@atlas/types` | Shared TypeScript types |
++
++The portfolio application reads content through services and must not access the database directly. Database configuration, the Prisma client, repository implementations, and service interfaces live in `@atlas/database`.
++
+ ---
+ 
+ ## Documentation
+diff --git a/apps/admin/.eslintrc.json b/apps/admin/.eslintrc.json
+new file mode 100644
+index 0000000..bffb357
+--- /dev/null
++++ b/apps/admin/.eslintrc.json
+@@ -0,0 +1,3 @@
++{
++  "extends": "next/core-web-vitals"
++}
+diff --git a/apps/admin/app/globals.css b/apps/admin/app/globals.css
+new file mode 100644
+index 0000000..35ac3fb
+--- /dev/null
++++ b/apps/admin/app/globals.css
+@@ -0,0 +1,22 @@
++@import '@atlas/config/tailwind/styles.css';
++
++@source './app/**/*.{js,ts,jsx,tsx}';
 +
 +html {
-+  scroll-behavior: smooth;
++  color-scheme: dark;
 +}
 +
-+@media (prefers-reduced-motion: reduce) {
-+  html {
-+    scroll-behavior: auto;
-+  }
++html[data-theme='light'] {
++  color-scheme: light;
 +}
-diff --git a/apps/web/app/layout.tsx b/apps/web/app/layout.tsx
-index cd09003..97a1220 100644
---- a/apps/web/app/layout.tsx
-+++ b/apps/web/app/layout.tsx
-@@ -1,11 +1,13 @@
- import type { Metadata } from 'next';
- 
--import { atlasThemeStylesheet } from '@atlas/ui';
-+import { profile } from '@atlas/content';
++
++body {
++  background-color: var(--color-background-primary);
++  color: var(--color-text-primary);
++  font-family: var(--font-family-body);
++  font-size: var(--font-size-base);
++  font-weight: var(--font-weight-regular);
++  line-height: 1.5;
++  -webkit-font-smoothing: antialiased;
++  -moz-osx-font-smoothing: grayscale;
++}
+diff --git a/apps/admin/app/layout.tsx b/apps/admin/app/layout.tsx
+new file mode 100644
+index 0000000..2e80110
+--- /dev/null
++++ b/apps/admin/app/layout.tsx
+@@ -0,0 +1,30 @@
++import type { Metadata } from 'next';
++
 +import { atlasFontClassName, atlasThemeStylesheet } from '@atlas/ui';
- 
- import './globals.css';
- 
- export const metadata: Metadata = {
--  title: 'Atlas',
-+  title: `${profile.name} — Portfolio`,
-+  description: profile.valueProposition,
- };
- 
- export default function RootLayout({
-@@ -14,11 +16,18 @@ export default function RootLayout({
-   children: React.ReactNode;
- }>) {
-   return (
--    <html lang="en">
++
++import './globals.css';
++
++export const metadata: Metadata = {
++  title: 'Atlas Admin',
++  description: 'Internal portfolio content management for Project Atlas.',
++};
++
++export default function RootLayout({
++  children,
++}: Readonly<{
++  children: React.ReactNode;
++}>) {
++  return (
 +    <html
 +      lang="en"
-+      className={atlasFontClassName}
 +      data-theme="dark"
++      className={atlasFontClassName}
 +      suppressHydrationWarning
 +    >
-       <head>
-         <style dangerouslySetInnerHTML={{ __html: atlasThemeStylesheet }} />
-       </head>
--      <body>{children}</body>
-+      <body className="bg-background-primary text-text-primary" suppressHydrationWarning>
-+        {children}
-+      </body>
-     </html>
-   );
- }
-diff --git a/apps/web/app/page.tsx b/apps/web/app/page.tsx
-index 4ee6665..ab45527 100644
---- a/apps/web/app/page.tsx
-+++ b/apps/web/app/page.tsx
-@@ -1,3 +1,32 @@
--export default function HomePage() {
--  return <main>Atlas</main>;
++      <head>
++        <style dangerouslySetInnerHTML={{ __html: atlasThemeStylesheet }} />
++      </head>
++      <body suppressHydrationWarning>{children}</body>
++    </html>
++  );
++}
+diff --git a/apps/admin/app/page.tsx b/apps/admin/app/page.tsx
+new file mode 100644
+index 0000000..4871efd
+--- /dev/null
++++ b/apps/admin/app/page.tsx
+@@ -0,0 +1,23 @@
 +import type { ReactElement } from 'react';
 +
-+import { portfolioContent } from '@atlas/content';
-+
-+import { PortfolioNav } from '../components/portfolio/portfolio-nav';
-+import { AboutSection } from '../components/portfolio/sections/about-section';
-+import { ContactSection } from '../components/portfolio/sections/contact-section';
-+import { ExperienceSection } from '../components/portfolio/sections/experience-section';
-+import { FooterSection } from '../components/portfolio/sections/footer-section';
-+import { HeroSection } from '../components/portfolio/sections/hero-section';
-+import { ProjectsSection } from '../components/portfolio/sections/projects-section';
-+import { SkillsSection } from '../components/portfolio/sections/skills-section';
-+
-+export default function HomePage(): ReactElement {
-+  const { profile, experience, projects, skills, contact, navigation } =
-+    portfolioContent;
-+
++export default function AdminPage(): ReactElement {
 +  return (
-+    <>
-+      <PortfolioNav items={navigation} name={profile.name} />
-+      <main>
-+        <HeroSection profile={profile} />
-+        <AboutSection profile={profile} />
-+        <ExperienceSection experience={experience} />
-+        <ProjectsSection projects={projects} />
-+        <SkillsSection skills={skills} />
-+        <ContactSection contact={contact} />
-+      </main>
-+      <FooterSection name={profile.name} />
-+    </>
++    <main className="flex min-h-screen items-center justify-center px-6 py-16">
++      <section
++        aria-labelledby="admin-heading"
++        className="w-full max-w-lg rounded-2xl border border-border-subtle bg-background-secondary p-10 text-center shadow-sm"
++      >
++        <p className="text-sm font-medium uppercase tracking-[0.2em] text-text-secondary">
++          Atlas Admin
++        </p>
++        <h1
++          id="admin-heading"
++          className="mt-4 text-3xl font-semibold tracking-tight text-text-primary"
++        >
++          Portfolio Platform
++        </h1>
++        <p className="mt-3 text-base text-text-secondary">Coming Soon</p>
++      </section>
++    </main>
 +  );
- }
++}
+diff --git a/apps/admin/next-env.d.ts b/apps/admin/next-env.d.ts
+new file mode 100644
+index 0000000..830fb59
+--- /dev/null
++++ b/apps/admin/next-env.d.ts
+@@ -0,0 +1,6 @@
++/// <reference types="next" />
++/// <reference types="next/image-types/global" />
++/// <reference path="./.next/types/routes.d.ts" />
++
++// NOTE: This file should not be edited
++// see https://nextjs.org/docs/app/api-reference/config/typescript for more information.
+diff --git a/apps/admin/next.config.ts b/apps/admin/next.config.ts
+new file mode 100644
+index 0000000..65e5466
+--- /dev/null
++++ b/apps/admin/next.config.ts
+@@ -0,0 +1,15 @@
++import path from "node:path";
++import { fileURLToPath } from "node:url";
++import type { NextConfig } from "next";
++
++const workspaceRoot = path.join(
++  path.dirname(fileURLToPath(import.meta.url)),
++  "../..",
++);
++
++const nextConfig: NextConfig = {
++  outputFileTracingRoot: workspaceRoot,
++  transpilePackages: ["@atlas/ui"],
++};
++
++export default nextConfig;
+diff --git a/apps/admin/package.json b/apps/admin/package.json
+new file mode 100644
+index 0000000..bd8515d
+--- /dev/null
++++ b/apps/admin/package.json
+@@ -0,0 +1,23 @@
++{
++  "name": "@atlas/admin",
++  "private": true,
++  "scripts": {
++    "dev": "next dev --turbopack --port 3002",
++    "build": "next build",
++    "lint": "next lint",
++    "typecheck": "tsc --noEmit"
++  },
++  "dependencies": {
++    "@atlas/config": "workspace:*",
++    "@atlas/database": "workspace:*",
++    "@atlas/ui": "workspace:*",
++    "next": "^15.1.0",
++    "react": "^19.0.0",
++    "react-dom": "^19.0.0"
++  },
++  "devDependencies": {
++    "@types/node": "^22.10.0",
++    "@types/react": "^19.0.0",
++    "@types/react-dom": "^19.0.0"
++  }
++}
+diff --git a/apps/admin/postcss.config.mjs b/apps/admin/postcss.config.mjs
+new file mode 100644
+index 0000000..dda95ac
+--- /dev/null
++++ b/apps/admin/postcss.config.mjs
+@@ -0,0 +1 @@
++export { default } from '@atlas/config/tailwind/postcss.config';
+diff --git a/apps/admin/tsconfig.json b/apps/admin/tsconfig.json
+new file mode 100644
+index 0000000..44c2129
+--- /dev/null
++++ b/apps/admin/tsconfig.json
+@@ -0,0 +1,11 @@
++{
++  "extends": "../../tsconfig.base.json",
++  "compilerOptions": {
++    "lib": ["dom", "dom.iterable", "esnext"],
++    "allowJs": true,
++    "noEmit": true,
++    "plugins": [{ "name": "next" }]
++  },
++  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
++  "exclude": ["node_modules"]
++}
+diff --git a/apps/handbook/.eslintrc.json b/apps/handbook/.eslintrc.json
+new file mode 100644
+index 0000000..bffb357
+--- /dev/null
++++ b/apps/handbook/.eslintrc.json
+@@ -0,0 +1,3 @@
++{
++  "extends": "next/core-web-vitals"
++}
+diff --git a/apps/web/.eslintrc.json b/apps/web/.eslintrc.json
+new file mode 100644
+index 0000000..bffb357
+--- /dev/null
++++ b/apps/web/.eslintrc.json
+@@ -0,0 +1,3 @@
++{
++  "extends": "next/core-web-vitals"
++}
+diff --git a/apps/web/lib/services/index.ts b/apps/web/lib/services/index.ts
+new file mode 100644
+index 0000000..5dc01cc
+--- /dev/null
++++ b/apps/web/lib/services/index.ts
+@@ -0,0 +1,39 @@
++import type {
++  ContactApplicationService,
++  ExperienceApplicationService,
++  ProfileApplicationService,
++  ProjectApplicationService,
++  SkillApplicationService,
++} from '@atlas/database';
++
++import {
++  staticContactService,
++  staticExperienceService,
++  staticProfileService,
++  staticProjectService,
++  staticSkillService,
++} from './static-content-services';
++
++export interface PortfolioServices {
++  readonly profile: ProfileApplicationService;
++  readonly experience: ExperienceApplicationService;
++  readonly project: ProjectApplicationService;
++  readonly skill: SkillApplicationService;
++  readonly contact: ContactApplicationService;
++}
++
++export const portfolioServices: PortfolioServices = {
++  profile: staticProfileService,
++  experience: staticExperienceService,
++  project: staticProjectService,
++  skill: staticSkillService,
++  contact: staticContactService,
++};
++
++export {
++  staticContactService,
++  staticExperienceService,
++  staticProfileService,
++  staticProjectService,
++  staticSkillService,
++} from './static-content-services';
+diff --git a/apps/web/lib/services/static-content-services.ts b/apps/web/lib/services/static-content-services.ts
+new file mode 100644
+index 0000000..fb93e01
+--- /dev/null
++++ b/apps/web/lib/services/static-content-services.ts
+@@ -0,0 +1,285 @@
++import type {
++  Contact,
++  CreateContactInput,
++  CreateExperienceInput,
++  CreateProfileInput,
++  CreateProjectInput,
++  CreateSkillInput,
++  Experience,
++  Profile,
++  Project,
++  ProjectStatus,
++  Skill,
++  UpdateContactInput,
++  UpdateExperienceInput,
++  UpdateProfileInput,
++  UpdateProjectInput,
++  UpdateSkillInput,
++} from '@atlas/database';
++import {
++  contact as staticContact,
++  experience as staticExperience,
++  profile as staticProfile,
++  projects as staticProjects,
++  skills as staticSkills,
++} from '@atlas/content';
++
++const STATIC_TIMESTAMP = new Date('2026-01-01T00:00:00.000Z');
++
++function notSupported(operation: string): never {
++  throw new Error(
++    `Static content services are read-only. ${operation} is not supported until database migration is complete.`,
++  );
++}
++
++function mapProjectStatus(status: string): ProjectStatus {
++  if (status === 'active' || status === 'completed' || status === 'archived') {
++    return status;
++  }
++
++  return 'active';
++}
++
++function parseYearsExperience(value: string): number {
++  const match = value.match(/\d+/);
++  return match ? Number.parseInt(match[0], 10) : 0;
++}
++
++function parseExperienceDates(duration: string): {
++  startDate: Date;
++  endDate: Date | null;
++  current: boolean;
++} {
++  const isCurrent = duration.toLowerCase().includes('present');
++  const years = duration.match(/\d{4}/g)?.map(Number) ?? [2020];
++
++  return {
++    startDate: new Date(`${years[0]}-01-01T00:00:00.000Z`),
++    endDate: isCurrent ? null : new Date(`${years[1] ?? years[0]}-12-31T00:00:00.000Z`),
++    current: isCurrent,
++  };
++}
++
++export function mapStaticProfile(): Profile {
++  return {
++    id: 'static-profile',
++    name: staticProfile.name,
++    title: staticProfile.title,
++    heroHeadline: staticProfile.valueProposition,
++    subtitle: staticProfile.title,
++    valueProposition: staticProfile.valueProposition,
++    summary: staticProfile.careerSummary,
++    yearsExperience: parseYearsExperience(staticProfile.yearsOfExperience),
++    location: staticProfile.location,
++    timezone: 'Asia/Kolkata',
++    availability: 'available',
++    currentCompany: staticProfile.currentEmployer,
++    currentRole: staticProfile.title,
++    resumeUrl: staticContact.resumeUrl,
++    profileImage: null,
++    coverImage: null,
++    createdAt: STATIC_TIMESTAMP,
++    updatedAt: STATIC_TIMESTAMP,
++  };
++}
++
++export function mapStaticExperience(): readonly Experience[] {
++  return staticExperience.map((entry, index) => {
++    const dates = parseExperienceDates(entry.duration);
++
++    return {
++      id: entry.id,
++      company: entry.company,
++      role: entry.position,
++      location: null,
++      employmentType: 'full-time',
++      companyLogo: null,
++      technologies: entry.techStack,
++      startDate: dates.startDate,
++      endDate: dates.endDate,
++      current: dates.current,
++      summary: entry.description,
++      displayOrder: index,
++      createdAt: STATIC_TIMESTAMP,
++      updatedAt: STATIC_TIMESTAMP,
++    };
++  });
++}
++
++export function mapStaticProjects(): readonly Project[] {
++  return staticProjects.map((entry, index) => ({
++    id: entry.id,
++    title: entry.name,
++    slug: entry.id,
++    description: entry.description,
++    problem: entry.contributions[0] ?? entry.description,
++    solution: entry.contributions[1] ?? entry.description,
++    businessImpact: entry.contributions[2] ?? entry.description,
++    architecture: null,
++    role: null,
++    teamSize: null,
++    duration: null,
++    repositoryUrl: entry.githubUrl ?? null,
++    demoUrl: entry.demoUrl ?? null,
++    thumbnail: null,
++    gallery: [],
++    techStack: entry.technologies,
++    status: mapProjectStatus(entry.status),
++    featured: index === 0,
++    featuredOrder: index === 0 ? 0 : null,
++    published: true,
++    displayOrder: index,
++    createdAt: STATIC_TIMESTAMP,
++    updatedAt: STATIC_TIMESTAMP,
++  }));
++}
++
++export function mapStaticSkills(): readonly Skill[] {
++  return staticSkills.flatMap((category, categoryIndex) =>
++    category.skills.map((skill, skillIndex) => ({
++      id: `${category.id}-${skill.toLowerCase().replace(/\s+/g, '-')}`,
++      name: skill,
++      category: category.name,
++      displayOrder: categoryIndex * 100 + skillIndex,
++      createdAt: STATIC_TIMESTAMP,
++      updatedAt: STATIC_TIMESTAMP,
++    })),
++  );
++}
++
++export function mapStaticContact(): Contact {
++  return {
++    id: 'static-contact',
++    email: staticContact.email,
++    github: staticContact.github,
++    linkedin: staticContact.linkedin,
++    website: null,
++    createdAt: STATIC_TIMESTAMP,
++    updatedAt: STATIC_TIMESTAMP,
++  };
++}
++
++export class StaticProfileService {
++  async getAll(): Promise<readonly Profile[]> {
++    return [mapStaticProfile()];
++  }
++
++  async getById(id: string): Promise<Profile | null> {
++    const profile = mapStaticProfile();
++    return profile.id === id ? profile : null;
++  }
++
++  async create(_data: CreateProfileInput): Promise<Profile> {
++    notSupported('Profile creation');
++  }
++
++  async update(_id: string, _data: UpdateProfileInput): Promise<Profile> {
++    notSupported('Profile updates');
++  }
++
++  async delete(_id: string): Promise<void> {
++    notSupported('Profile deletion');
++  }
++}
++
++export class StaticExperienceService {
++  async getAll(): Promise<readonly Experience[]> {
++    return mapStaticExperience();
++  }
++
++  async getById(id: string): Promise<Experience | null> {
++    return mapStaticExperience().find((entry) => entry.id === id) ?? null;
++  }
++
++  async create(_data: CreateExperienceInput): Promise<Experience> {
++    notSupported('Experience creation');
++  }
++
++  async update(
++    _id: string,
++    _data: UpdateExperienceInput,
++  ): Promise<Experience> {
++    notSupported('Experience updates');
++  }
++
++  async delete(_id: string): Promise<void> {
++    notSupported('Experience deletion');
++  }
++}
++
++export class StaticProjectService {
++  async getAll(): Promise<readonly Project[]> {
++    return mapStaticProjects();
++  }
++
++  async getById(id: string): Promise<Project | null> {
++    return mapStaticProjects().find((entry) => entry.id === id) ?? null;
++  }
++
++  async getBySlug(slug: string): Promise<Project | null> {
++    return mapStaticProjects().find((entry) => entry.slug === slug) ?? null;
++  }
++
++  async create(_data: CreateProjectInput): Promise<Project> {
++    notSupported('Project creation');
++  }
++
++  async update(_id: string, _data: UpdateProjectInput): Promise<Project> {
++    notSupported('Project updates');
++  }
++
++  async delete(_id: string): Promise<void> {
++    notSupported('Project deletion');
++  }
++}
++
++export class StaticSkillService {
++  async getAll(): Promise<readonly Skill[]> {
++    return mapStaticSkills();
++  }
++
++  async getById(id: string): Promise<Skill | null> {
++    return mapStaticSkills().find((entry) => entry.id === id) ?? null;
++  }
++
++  async create(_data: CreateSkillInput): Promise<Skill> {
++    notSupported('Skill creation');
++  }
++
++  async update(_id: string, _data: UpdateSkillInput): Promise<Skill> {
++    notSupported('Skill updates');
++  }
++
++  async delete(_id: string): Promise<void> {
++    notSupported('Skill deletion');
++  }
++}
++
++export class StaticContactService {
++  async getAll(): Promise<readonly Contact[]> {
++    return [mapStaticContact()];
++  }
++
++  async getById(id: string): Promise<Contact | null> {
++    const contact = mapStaticContact();
++    return contact.id === id ? contact : null;
++  }
++
++  async create(_data: CreateContactInput): Promise<Contact> {
++    notSupported('Contact creation');
++  }
++
++  async update(_id: string, _data: UpdateContactInput): Promise<Contact> {
++    notSupported('Contact updates');
++  }
++
++  async delete(_id: string): Promise<void> {
++    notSupported('Contact deletion');
++  }
++}
++
++export const staticProfileService = new StaticProfileService();
++export const staticExperienceService = new StaticExperienceService();
++export const staticProjectService = new StaticProjectService();
++export const staticSkillService = new StaticSkillService();
++export const staticContactService = new StaticContactService();
 diff --git a/apps/web/package.json b/apps/web/package.json
-index 3d88c70..2e89ce1 100644
+index 2e89ce1..25b17c6 100644
 --- a/apps/web/package.json
 +++ b/apps/web/package.json
-@@ -9,6 +9,7 @@
-   },
+@@ -10,6 +10,7 @@
    "dependencies": {
      "@atlas/config": "workspace:*",
-+    "@atlas/content": "workspace:*",
+     "@atlas/content": "workspace:*",
++    "@atlas/database": "workspace:*",
      "@atlas/ui": "workspace:*",
      "next": "^15.1.0",
      "react": "^19.0.0",
-diff --git a/packages/content/index.ts b/packages/content/index.ts
-index cb0ff5c..c030446 100644
---- a/packages/content/index.ts
-+++ b/packages/content/index.ts
-@@ -1 +1,19 @@
--export {};
+diff --git "a/engineering/ewos/PLATFORM/EWO-PLATFORM-001 \342\200\224 Database Foundation.md" "b/engineering/ewos/PLATFORM/EWO-PLATFORM-001 \342\200\224 Database Foundation.md"
+new file mode 100644
+index 0000000..f7c1fdf
+--- /dev/null
++++ "b/engineering/ewos/PLATFORM/EWO-PLATFORM-001 \342\200\224 Database Foundation.md"	
+@@ -0,0 +1,107 @@
++EWO-PLATFORM-001 — Database Foundation
++Objective
++
++Introduce a shared database package backed by Prisma and PostgreSQL (Neon) without affecting the current portfolio.
++
++The portfolio should continue using the existing static content package until the migration is complete.
++
++Workspace
++
++Create a new workspace package:
++
++packages/database
++Configure Prisma
++Initialize Prisma in packages/database.
++Configure PostgreSQL using DATABASE_URL.
++Export a singleton Prisma client.
++Ensure the package can be consumed by other workspace packages.
++Initial Prisma Schema
++
++Create models for:
++
++User
++Profile
++Experience
++Project
++Skill
++Contact
++Setting
++
++Each model should include:
++
++UUID primary key
++createdAt
++updatedAt
++
++Use sensible field types and relationships where appropriate.
++
++Repository Layer
++
++Create repositories for:
++
++Profile
++Experience
++Project
++Skill
++Contact
++
++Each repository should expose standard CRUD operations.
++
++Repositories should be independent of React and Next.js.
++
++Service Layer
++
++Create services that wrap repository operations.
++
++The services will become the future interface consumed by the portfolio and admin applications.
++
++For this milestone, services may return static data where appropriate, but the structure must support swapping to live database queries with minimal changes.
++
++Admin Scaffold
++
++Create a new application:
++
++apps/admin
++
++Do not place the admin inside apps/web.
++
++Configure it as a Next.js application within the existing Turborepo.
++
++Create a minimal homepage:
++
++Atlas Admin
++
++Portfolio Platform
++
++Coming Soon
++
++No authentication or CRUD yet.
++
++Shared Packages
++
++Ensure both:
++
++apps/web
++apps/admin
++
++can consume:
++
++@atlas/ui
++@atlas/database
++Existing Portfolio
++
++Do not modify the existing portfolio pages beyond what is necessary to support the new architecture.
++
++The portfolio should continue functioning exactly as it does today.
++
++Acceptance Criteria
++packages/database created.
++Prisma configured.
++Prisma client exported.
++Initial schema completed.
++Repository layer implemented.
++Service layer implemented.
++apps/admin scaffolded.
++Workspace builds successfully.
++Existing portfolio remains functional.
++TypeScript, lint, and build pass.
+\ No newline at end of file
+diff --git a/engineering/ewos/PLATFORM/EWO-PLATFORM-001.md b/engineering/ewos/PLATFORM/EWO-PLATFORM-001.md
+new file mode 100644
+index 0000000..77811c0
+--- /dev/null
++++ b/engineering/ewos/PLATFORM/EWO-PLATFORM-001.md
+@@ -0,0 +1,197 @@
++EWO-PLATFORM-001 — Portfolio Platform Foundation
++Objective
++
++Transform the Atlas portfolio from a static content-driven application into a dynamic platform backed by a PostgreSQL database, Prisma ORM, and an extensible repository architecture.
++
++This milestone establishes the foundation for an admin portal and future content management without modifying the existing portfolio UI.
++
++Architecture Goals
++
++The implementation must separate the application into clear layers:
++
++apps/
++  web/
++  admin/
++  handbook/
++
++packages/
++  database/
++  content/
++  ui/
++
++The portfolio should never access the database directly.
++
++All data access must flow through repositories and services.
++
++Create a New Shared Package
++
++Create a new workspace package:
++
++packages/database
++
++This package will own:
++
++Prisma schema
++Prisma client
++Database configuration
++Repository implementations
++Shared database utilities
++
++Export a single Prisma client instance.
++
++Database
++
++Use PostgreSQL with Neon.
++
++Configure Prisma for PostgreSQL.
++
++Create the initial Prisma schema with the following models:
++
++User
++
++Single administrator account.
++
++Fields:
++
++id
++email
++passwordHash
++createdAt
++updatedAt
++Profile
++
++Fields:
++
++name
++title
++valueProposition
++summary
++location
++resumeUrl
++avatar
++createdAt
++updatedAt
++Experience
++
++Fields:
++
++company
++role
++startDate
++endDate
++current
++summary
++displayOrder
++Project
++
++Fields:
++
++title
++slug
++description
++problem
++solution
++businessImpact
++status
++featured
++published
++displayOrder
++Skill
++
++Fields:
++
++name
++category
++displayOrder
++Contact
++
++Fields:
++
++email
++github
++linkedin
++website
++Setting
++
++Simple key/value configuration table for future extensibility.
++
++Repository Layer
++
++Create repositories for:
++
++ProfileRepository
++ExperienceRepository
++ProjectRepository
++SkillRepository
++ContactRepository
++
++Each repository should expose methods similar to:
++
++getAll
++getById
++create
++update
++delete
++
++Do not use repositories directly inside UI components.
++
++Service Layer
++
++Create services that compose repository operations.
++
++The portfolio pages should eventually consume services instead of static content.
++
++For now, services may return mock data until migration is complete.
++
++Content Migration Strategy
++
++Do not remove the existing @atlas/content package yet.
++
++Instead:
++
++Keep the current static content.
++Create repository and service interfaces.
++Prepare the application to swap implementations later.
++
++This allows incremental migration without breaking the portfolio.
++
++Admin Application
++
++Create the initial admin application at:
++
++apps/admin
++
++Display a simple authenticated placeholder page:
++
++Atlas Admin
++
++Portfolio Platform
++
++Coming Soon
++
++Do not implement CRUD yet.
++
++Environment
++
++Add support for:
++
++DATABASE_URL
++
++Prepare the project for future authentication secrets without implementing authentication in this milestone.
++
++Documentation
++
++Update the workspace documentation to include the new database package and describe its responsibility.
++
++Do not add new governance or process documentation.
++
++Acceptance Criteria
++✅ packages/database created.
++✅ Prisma configured for PostgreSQL.
++✅ Initial schema implemented.
++✅ Repository layer created.
++✅ Service layer created.
++✅ Admin application scaffolded.
++✅ Existing portfolio remains functional.
++✅ No UI regressions.
++✅ TypeScript, lint, and build pass.
+\ No newline at end of file
+diff --git a/engineering/ewos/PLATFORM/README.md b/engineering/ewos/PLATFORM/README.md
+index f3a5d3e..83e860a 100644
+--- a/engineering/ewos/PLATFORM/README.md
++++ b/engineering/ewos/PLATFORM/README.md
+@@ -9,3 +9,4 @@ Engineering Work Orders for platform governance, documentation, tooling, and cro
+ | EWO | Title | Status |
+ |-----|-------|--------|
+ | [EWO-ENG-001](./EWO-ENG-001-engineering-documentation-foundation.md) | Engineering Documentation Foundation | Complete |
++| [EWO-PLATFORM-001](./EWO-PLATFORM-001.md) | Portfolio Platform Foundation | Complete |
+diff --git a/output.txt b/output.txt
+deleted file mode 100644
+index 42fb00d..0000000
+--- a/output.txt
++++ /dev/null
+@@ -1,136 +0,0 @@
+-diff --git a/apps/web/app/globals.css b/apps/web/app/globals.css
+-index d323fd7..5039f5b 100644
+---- a/apps/web/app/globals.css
+-+++ b/apps/web/app/globals.css
+-@@ -1,3 +1,14 @@
+- @import '@atlas/config/tailwind/styles.css';
+- 
+- @source './app/**/*.{js,ts,jsx,tsx}';
+-+@source '../components/**/*.{js,ts,jsx,tsx}';
+-+
+-+html {
+-+  scroll-behavior: smooth;
+-+}
+-+
+-+@media (prefers-reduced-motion: reduce) {
+-+  html {
+-+    scroll-behavior: auto;
+-+  }
+-+}
+-diff --git a/apps/web/app/layout.tsx b/apps/web/app/layout.tsx
+-index cd09003..97a1220 100644
+---- a/apps/web/app/layout.tsx
+-+++ b/apps/web/app/layout.tsx
+-@@ -1,11 +1,13 @@
+- import type { Metadata } from 'next';
+- 
+--import { atlasThemeStylesheet } from '@atlas/ui';
+-+import { profile } from '@atlas/content';
+-+import { atlasFontClassName, atlasThemeStylesheet } from '@atlas/ui';
+- 
+- import './globals.css';
+- 
+- export const metadata: Metadata = {
+--  title: 'Atlas',
+-+  title: `${profile.name} — Portfolio`,
+-+  description: profile.valueProposition,
+- };
+- 
+- export default function RootLayout({
+-@@ -14,11 +16,18 @@ export default function RootLayout({
+-   children: React.ReactNode;
+- }>) {
+-   return (
+--    <html lang="en">
+-+    <html
+-+      lang="en"
+-+      className={atlasFontClassName}
+-+      data-theme="dark"
+-+      suppressHydrationWarning
+-+    >
+-       <head>
+-         <style dangerouslySetInnerHTML={{ __html: atlasThemeStylesheet }} />
+-       </head>
+--      <body>{children}</body>
+-+      <body className="bg-background-primary text-text-primary" suppressHydrationWarning>
+-+        {children}
+-+      </body>
+-     </html>
+-   );
+- }
+-diff --git a/apps/web/app/page.tsx b/apps/web/app/page.tsx
+-index 4ee6665..ab45527 100644
+---- a/apps/web/app/page.tsx
+-+++ b/apps/web/app/page.tsx
+-@@ -1,3 +1,32 @@
+--export default function HomePage() {
+--  return <main>Atlas</main>;
+-+import type { ReactElement } from 'react';
+-+
+-+import { portfolioContent } from '@atlas/content';
+-+
+-+import { PortfolioNav } from '../components/portfolio/portfolio-nav';
+-+import { AboutSection } from '../components/portfolio/sections/about-section';
+-+import { ContactSection } from '../components/portfolio/sections/contact-section';
+-+import { ExperienceSection } from '../components/portfolio/sections/experience-section';
+-+import { FooterSection } from '../components/portfolio/sections/footer-section';
+-+import { HeroSection } from '../components/portfolio/sections/hero-section';
+-+import { ProjectsSection } from '../components/portfolio/sections/projects-section';
+-+import { SkillsSection } from '../components/portfolio/sections/skills-section';
+-+
+-+export default function HomePage(): ReactElement {
+-+  const { profile, experience, projects, skills, contact, navigation } =
+-+    portfolioContent;
+-+
+-+  return (
+-+    <>
+-+      <PortfolioNav items={navigation} name={profile.name} />
+-+      <main>
+-+        <HeroSection profile={profile} />
+-+        <AboutSection profile={profile} />
+-+        <ExperienceSection experience={experience} />
+-+        <ProjectsSection projects={projects} />
+-+        <SkillsSection skills={skills} />
+-+        <ContactSection contact={contact} />
+-+      </main>
+-+      <FooterSection name={profile.name} />
+-+    </>
+-+  );
+- }
+-diff --git a/apps/web/package.json b/apps/web/package.json
+-index 3d88c70..2e89ce1 100644
+---- a/apps/web/package.json
+-+++ b/apps/web/package.json
+-@@ -9,6 +9,7 @@
+-   },
+-   "dependencies": {
+-     "@atlas/config": "workspace:*",
+-+    "@atlas/content": "workspace:*",
+-     "@atlas/ui": "workspace:*",
+-     "next": "^15.1.0",
+-     "react": "^19.0.0",
+-diff --git a/packages/content/index.ts b/packages/content/index.ts
+-index cb0ff5c..c030446 100644
+---- a/packages/content/index.ts
+-+++ b/packages/content/index.ts
+-@@ -1 +1,19 @@
+--export {};
+-+export {
+-+  contact,
+-+  experience,
+-+  navigation,
+-+  portfolioContent,
+-+  profile,
+-+  projects,
+-+  skills,
+-+  type ContactInfo,
+-+  type ExperienceEntry,
+-+  type NavItem,
+-+  type PortfolioContent,
+-+  type PortfolioProfile,
+-+  type ProjectEntry,
+-+  type ProjectLink,
+-+  type ProjectStatus,
+-+  type SkillCategory,
+-+  type SocialLink,
+-+} from '../../content/portfolio';
+diff --git a/package.json b/package.json
+index fa43740..e5a4a20 100644
+--- a/package.json
++++ b/package.json
+@@ -15,6 +15,8 @@
+     "clean": "turbo clean"
+   },
+   "devDependencies": {
++    "eslint": "^9.17.0",
++    "eslint-config-next": "^15.1.0",
+     "prettier": "^3.6.2",
+     "turbo": "^2.5.5",
+     "typescript": "^5.8.3"
+diff --git a/packages/database/README.md b/packages/database/README.md
+new file mode 100644
+index 0000000..cedaf28
+--- /dev/null
++++ b/packages/database/README.md
+@@ -0,0 +1,58 @@
++# @atlas/database
++
++Shared database layer for Project Atlas.
++
++## Responsibility
++
++This package owns:
++
++- Prisma schema and migrations (internal)
++- Database configuration helpers
++- Domain entities and service DTOs
++- Repository interfaces and Prisma-backed implementations
++- Domain services and application services
++
++Applications must not import Prisma types or the Prisma client. Data access flows through application services backed by domain services and repositories.
++
++## Environment
++
++| Variable | Purpose |
++|----------|---------|
++| `DATABASE_URL` | PostgreSQL connection string (Neon in production) |
++| `AUTH_SECRET` | Reserved for future admin authentication |
++
++Copy `.env.example` to `.env` at the repository root before running database commands locally.
++
++## Commands
++
++From the repository root:
++
++```bash
++pnpm --filter @atlas/database db:generate
++pnpm --filter @atlas/database db:push
++pnpm --filter @atlas/database db:migrate
++```
++
++## Architecture
++
++```
++UI / App Layer
++      ↓
++Application Services  (orchestration, slug generation, future revalidation)
++      ↓
++Domain Services       (entity-level operations)
++      ↓
++Repository Interfaces (injected Prisma implementations)
++      ↓
++Prisma Client         (internal only)
++      ↓
++PostgreSQL
++```
++
++### Public API
++
++Consumers import domain entities, DTOs (`CreateProjectInput`, `UpdateProjectInput`, etc.), and application service interfaces from `@atlas/database`.
++
++Prisma is an implementation detail confined to `repositories/prisma/` and `mappers/`.
++
++Static content services in `@atlas/web` implement the same application service interfaces using `@atlas/content` until the portfolio migration is complete.
+diff --git a/packages/database/package.json b/packages/database/package.json
+new file mode 100644
+index 0000000..27a61cf
+--- /dev/null
++++ b/packages/database/package.json
+@@ -0,0 +1,28 @@
++{
++  "name": "@atlas/database",
++  "private": true,
++  "type": "module",
++  "main": "./src/index.ts",
++  "types": "./src/index.ts",
++  "exports": {
++    ".": {
++      "types": "./src/index.ts",
++      "default": "./src/index.ts"
++    }
++  },
++  "scripts": {
++    "build": "node scripts/generate.mjs",
++    "typecheck": "tsc --noEmit",
++    "lint": "node -e \"process.exit(0)\"",
++    "db:generate": "node scripts/generate.mjs",
++    "db:push": "node scripts/run-prisma.mjs db push",
++    "db:migrate": "node scripts/run-prisma.mjs migrate dev"
++  },
++  "dependencies": {
++    "@prisma/client": "^6.12.0"
++  },
++  "devDependencies": {
++    "@types/node": "^22.10.0",
++    "prisma": "^6.12.0"
++  }
++}
+diff --git a/packages/database/prisma/schema.prisma b/packages/database/prisma/schema.prisma
+new file mode 100644
+index 0000000..35360e3
+--- /dev/null
++++ b/packages/database/prisma/schema.prisma
+@@ -0,0 +1,131 @@
++generator client {
++  provider = "prisma-client-js"
++}
++
++datasource db {
++  provider = "postgresql"
++  url      = env("DATABASE_URL")
++}
++
++model User {
++  id           String   @id @default(uuid()) @db.Uuid
++  email        String   @unique
++  passwordHash String
++  createdAt    DateTime @default(now())
++  updatedAt    DateTime @updatedAt
++}
++
++model Profile {
++  id               String   @id @default(uuid()) @db.Uuid
++  name             String
++  title            String
++  heroHeadline     String
++  subtitle         String
++  valueProposition String
++  summary          String
++  yearsExperience  Int      @default(0)
++  location         String
++  timezone         String   @default("UTC")
++  availability     String   @default("available")
++  currentCompany   String
++  currentRole      String
++  resumeUrl        String
++  profileImage     String?
++  coverImage       String?
++  createdAt        DateTime @default(now())
++  updatedAt        DateTime @updatedAt
++}
++
++model Experience {
++  id             String         @id @default(uuid()) @db.Uuid
++  company        String
++  role           String
++  location       String?
++  employmentType EmploymentType @default(full_time)
++  companyLogo    String?
++  technologies   Json           @default("[]")
++  startDate      DateTime
++  endDate        DateTime?
++  current        Boolean        @default(false)
++  summary        String
++  displayOrder   Int            @default(0)
++  createdAt      DateTime       @default(now())
++  updatedAt      DateTime       @updatedAt
++}
++
++model Project {
++  id             String        @id @default(uuid()) @db.Uuid
++  title          String
++  slug           String        @unique
++  description    String
++  problem        String
++  solution       String
++  businessImpact String
++  architecture   String?
++  role           String?
++  teamSize       Int?
++  duration       String?
++  repositoryUrl  String?
++  demoUrl        String?
++  thumbnail      String?
++  gallery        Json          @default("[]")
++  techStack      Json          @default("[]")
++  status         ProjectStatus @default(active)
++  featured       Boolean       @default(false)
++  featuredOrder  Int?
++  published      Boolean       @default(false)
++  displayOrder   Int           @default(0)
++  createdAt      DateTime      @default(now())
++  updatedAt      DateTime      @updatedAt
++}
++
++model Skill {
++  id           String   @id @default(uuid()) @db.Uuid
++  name         String
++  category     String
++  displayOrder Int      @default(0)
++  createdAt    DateTime @default(now())
++  updatedAt    DateTime @updatedAt
++}
++
++model Contact {
++  id        String   @id @default(uuid()) @db.Uuid
++  email     String
++  github    String
++  linkedin  String
++  website   String?
++  createdAt DateTime @default(now())
++  updatedAt DateTime @updatedAt
++}
++
++model Setting {
++  id          String           @id @default(uuid()) @db.Uuid
++  key         String           @unique
++  value       String
++  type        SettingValueType @default(string)
++  group       String           @default("general")
++  description String?
++  createdAt   DateTime         @default(now())
++  updatedAt   DateTime         @updatedAt
++}
++
++enum ProjectStatus {
++  active
++  completed
++  archived
++}
++
++enum EmploymentType {
++  full_time
++  part_time
++  contract
++  freelance
++  internship
++}
++
++enum SettingValueType {
++  string
++  number
++  boolean
++  json
++}
+diff --git a/packages/database/scripts/generate.mjs b/packages/database/scripts/generate.mjs
+new file mode 100644
+index 0000000..65b859b
+--- /dev/null
++++ b/packages/database/scripts/generate.mjs
+@@ -0,0 +1,18 @@
++import { spawnSync } from 'node:child_process';
++
++import { loadDatabaseEnv } from './load-env.mjs';
++
++loadDatabaseEnv();
++
++if (!process.env.DATABASE_URL) {
++  process.env.DATABASE_URL =
++    'postgresql://placeholder:placeholder@localhost:5432/atlas?schema=public';
++}
++
++const result = spawnSync('prisma', ['generate'], {
++  stdio: 'inherit',
++  shell: true,
++  env: process.env,
++});
++
++process.exit(result.status ?? 1);
+diff --git a/packages/database/scripts/load-env.mjs b/packages/database/scripts/load-env.mjs
+new file mode 100644
+index 0000000..cb181cc
+--- /dev/null
++++ b/packages/database/scripts/load-env.mjs
+@@ -0,0 +1,77 @@
++import { existsSync, readFileSync } from 'node:fs';
++import { dirname, resolve } from 'node:path';
++import { fileURLToPath } from 'node:url';
++
++const scriptDirectory = dirname(fileURLToPath(import.meta.url));
++const packageRoot = resolve(scriptDirectory, '..');
++const repositoryRoot = resolve(packageRoot, '../..');
++
++function parseEnvLine(line) {
++  const trimmed = line.trim();
++
++  if (!trimmed || trimmed.startsWith('#')) {
++    return null;
++  }
++
++  const separatorIndex = trimmed.indexOf('=');
++
++  if (separatorIndex === -1) {
++    return null;
++  }
++
++  const key = trimmed.slice(0, separatorIndex).trim();
++  let value = trimmed.slice(separatorIndex + 1).trim();
++
++  if (
++    (value.startsWith('"') && value.endsWith('"')) ||
++    (value.startsWith("'") && value.endsWith("'"))
++  ) {
++    value = value.slice(1, -1);
++  }
++
++  return { key, value };
++}
++
++function loadEnvFile(filePath) {
++  if (!existsSync(filePath)) {
++    return;
++  }
++
++  const content = readFileSync(filePath, 'utf8');
++
++  for (const line of content.split('\n')) {
++    const parsed = parseEnvLine(line);
++
++    if (!parsed || parsed.key in process.env) {
++      continue;
++    }
++
++    process.env[parsed.key] = parsed.value;
++  }
++}
++
++export function loadDatabaseEnv() {
++  loadEnvFile(resolve(repositoryRoot, '.env'));
++  loadEnvFile(resolve(repositoryRoot, '.env.local'));
++  loadEnvFile(resolve(packageRoot, '.env'));
++}
++
++export function requireDatabaseUrl() {
++  loadDatabaseEnv();
++
++  if (!process.env.DATABASE_URL) {
++    console.error(
++      [
++        'DATABASE_URL is not set.',
++        '',
++        'Add it to one of these files:',
++        `  ${resolve(repositoryRoot, '.env')}`,
++        `  ${resolve(repositoryRoot, '.env.local')}`,
++        `  ${resolve(packageRoot, '.env')}`,
++        '',
++        'The variable name must be exactly DATABASE_URL.',
++      ].join('\n'),
++    );
++    process.exit(1);
++  }
++}
+diff --git a/packages/database/scripts/run-prisma.mjs b/packages/database/scripts/run-prisma.mjs
+new file mode 100644
+index 0000000..d8f7a9e
+--- /dev/null
++++ b/packages/database/scripts/run-prisma.mjs
+@@ -0,0 +1,20 @@
++import { spawnSync } from 'node:child_process';
++
++import { requireDatabaseUrl } from './load-env.mjs';
++
++requireDatabaseUrl();
++
++const prismaArgs = process.argv.slice(2);
++
++if (prismaArgs.length === 0) {
++  console.error('Usage: node scripts/run-prisma.mjs <prisma-command> [args...]');
++  process.exit(1);
++}
++
++const result = spawnSync('prisma', prismaArgs, {
++  stdio: 'inherit',
++  shell: true,
++  env: process.env,
++});
++
++process.exit(result.status ?? 1);
+diff --git a/packages/database/src/application-services/container.ts b/packages/database/src/application-services/container.ts
+new file mode 100644
+index 0000000..bc9d9d2
+--- /dev/null
++++ b/packages/database/src/application-services/container.ts
+@@ -0,0 +1,79 @@
++import { prisma } from '../client';
++import {
++  ContactDomainService,
++  ExperienceDomainService,
++  ProfileDomainService,
++  ProjectDomainService,
++  SkillDomainService,
++} from '../domain-services';
++import { PrismaContactRepository } from '../repositories/prisma/contact.repository';
++import { PrismaExperienceRepository } from '../repositories/prisma/experience.repository';
++import { PrismaProfileRepository } from '../repositories/prisma/profile.repository';
++import { PrismaProjectRepository } from '../repositories/prisma/project.repository';
++import { PrismaSkillRepository } from '../repositories/prisma/skill.repository';
++import {
++  ContactApplicationServiceImpl,
++  ExperienceApplicationServiceImpl,
++  ProfileApplicationServiceImpl,
++  ProjectApplicationServiceImpl,
++  SkillApplicationServiceImpl,
++} from './implementations';
++
++const profileRepository = new PrismaProfileRepository(prisma);
++const experienceRepository = new PrismaExperienceRepository(prisma);
++const projectRepository = new PrismaProjectRepository(prisma);
++const skillRepository = new PrismaSkillRepository(prisma);
++const contactRepository = new PrismaContactRepository(prisma);
++
++const profileDomainService = new ProfileDomainService(profileRepository);
++const experienceDomainService = new ExperienceDomainService(experienceRepository);
++const projectDomainService = new ProjectDomainService(projectRepository);
++const skillDomainService = new SkillDomainService(skillRepository);
++const contactDomainService = new ContactDomainService(contactRepository);
++
++export const profileApplicationService = new ProfileApplicationServiceImpl(
++  profileDomainService,
++);
++export const experienceApplicationService = new ExperienceApplicationServiceImpl(
++  experienceDomainService,
++);
++export const projectApplicationService = new ProjectApplicationServiceImpl(
++  projectDomainService,
++);
++export const skillApplicationService = new SkillApplicationServiceImpl(
++  skillDomainService,
++);
++export const contactApplicationService = new ContactApplicationServiceImpl(
++  contactDomainService,
++);
++
++/** @deprecated Use profileApplicationService */
++export const prismaProfileService = profileApplicationService;
++
++/** @deprecated Use experienceApplicationService */
++export const prismaExperienceService = experienceApplicationService;
++
++/** @deprecated Use projectApplicationService */
++export const prismaProjectService = projectApplicationService;
++
++/** @deprecated Use skillApplicationService */
++export const prismaSkillService = skillApplicationService;
++
++/** @deprecated Use contactApplicationService */
++export const prismaContactService = contactApplicationService;
++
 +export {
-+  contact,
-+  experience,
-+  navigation,
-+  portfolioContent,
-+  profile,
-+  projects,
-+  skills,
-+  type ContactInfo,
-+  type ExperienceEntry,
-+  type NavItem,
-+  type PortfolioContent,
-+  type PortfolioProfile,
-+  type ProjectEntry,
-+  type ProjectLink,
-+  type ProjectStatus,
-+  type SkillCategory,
-+  type SocialLink,
-+} from '../../content/portfolio';
++  contactRepository,
++  experienceRepository,
++  profileRepository,
++  projectRepository,
++  skillRepository,
++};
++
++export {
++  contactDomainService,
++  experienceDomainService,
++  profileDomainService,
++  projectDomainService,
++  skillDomainService,
++};
+diff --git a/packages/database/src/application-services/implementations.ts b/packages/database/src/application-services/implementations.ts
+new file mode 100644
+index 0000000..f190a1d
+--- /dev/null
++++ b/packages/database/src/application-services/implementations.ts
+@@ -0,0 +1,175 @@
++import type {
++  Contact,
++  Experience,
++  Profile,
++  Project,
++  Skill,
++} from '../domain/entities';
++import type {
++  CreateContactInput,
++  CreateExperienceInput,
++  CreateProfileInput,
++  CreateProjectInput,
++  CreateSkillInput,
++  UpdateContactInput,
++  UpdateExperienceInput,
++  UpdateProfileInput,
++  UpdateProjectInput,
++  UpdateSkillInput,
++} from '../dtos';
++import type {
++  ContactDomainService,
++  ExperienceDomainService,
++  ProfileDomainService,
++  ProjectDomainService,
++  SkillDomainService,
++} from '../domain-services';
++import type {
++  ContactApplicationService,
++  ExperienceApplicationService,
++  ProfileApplicationService,
++  ProjectApplicationService,
++  SkillApplicationService,
++} from './interfaces';
++import { resolveUniqueSlug, slugify } from './utils';
++
++export class ProfileApplicationServiceImpl implements ProfileApplicationService {
++  constructor(private readonly domainService: ProfileDomainService) {}
++
++  getAll(): Promise<readonly Profile[]> {
++    return this.domainService.getAll();
++  }
++
++  getById(id: string): Promise<Profile | null> {
++    return this.domainService.getById(id);
++  }
++
++  create(data: CreateProfileInput): Promise<Profile> {
++    return this.domainService.create(data);
++  }
++
++  update(id: string, data: UpdateProfileInput): Promise<Profile> {
++    return this.domainService.update(id, data);
++  }
++
++  delete(id: string): Promise<void> {
++    return this.domainService.delete(id);
++  }
++}
++
++export class ExperienceApplicationServiceImpl
++  implements ExperienceApplicationService
++{
++  constructor(private readonly domainService: ExperienceDomainService) {}
++
++  getAll(): Promise<readonly Experience[]> {
++    return this.domainService.getAll();
++  }
++
++  getById(id: string): Promise<Experience | null> {
++    return this.domainService.getById(id);
++  }
++
++  create(data: CreateExperienceInput): Promise<Experience> {
++    return this.domainService.create(data);
++  }
++
++  update(id: string, data: UpdateExperienceInput): Promise<Experience> {
++    return this.domainService.update(id, data);
++  }
++
++  delete(id: string): Promise<void> {
++    return this.domainService.delete(id);
++  }
++}
++
++export class ProjectApplicationServiceImpl implements ProjectApplicationService {
++  constructor(private readonly domainService: ProjectDomainService) {}
++
++  getAll(): Promise<readonly Project[]> {
++    return this.domainService.getAll();
++  }
++
++  getById(id: string): Promise<Project | null> {
++    return this.domainService.getById(id);
++  }
++
++  getBySlug(slug: string): Promise<Project | null> {
++    return this.domainService.getBySlug(slug);
++  }
++
++  async create(data: CreateProjectInput): Promise<Project> {
++    const baseSlug = slugify(data.slug ?? data.title);
++    const slug = await resolveUniqueSlug(baseSlug, async (candidate) => {
++      const existing = await this.domainService.getBySlug(candidate);
++      return existing === null;
++    });
++
++    return this.domainService.create({ ...data, slug });
++  }
++
++  async update(id: string, data: UpdateProjectInput): Promise<Project> {
++    if (data.slug === undefined) {
++      return this.domainService.update(id, data);
++    }
++
++    const slug = await resolveUniqueSlug(slugify(data.slug), async (candidate) => {
++      const existing = await this.domainService.getBySlug(candidate);
++      return existing === null || existing.id === id;
++    });
++
++    return this.domainService.update(id, { ...data, slug });
++  }
++
++  delete(id: string): Promise<void> {
++    return this.domainService.delete(id);
++  }
++}
++
++export class SkillApplicationServiceImpl implements SkillApplicationService {
++  constructor(private readonly domainService: SkillDomainService) {}
++
++  getAll(): Promise<readonly Skill[]> {
++    return this.domainService.getAll();
++  }
++
++  getById(id: string): Promise<Skill | null> {
++    return this.domainService.getById(id);
++  }
++
++  create(data: CreateSkillInput): Promise<Skill> {
++    return this.domainService.create(data);
++  }
++
++  update(id: string, data: UpdateSkillInput): Promise<Skill> {
++    return this.domainService.update(id, data);
++  }
++
++  delete(id: string): Promise<void> {
++    return this.domainService.delete(id);
++  }
++}
++
++export class ContactApplicationServiceImpl implements ContactApplicationService {
++  constructor(private readonly domainService: ContactDomainService) {}
++
++  getAll(): Promise<readonly Contact[]> {
++    return this.domainService.getAll();
++  }
++
++  getById(id: string): Promise<Contact | null> {
++    return this.domainService.getById(id);
++  }
++
++  create(data: CreateContactInput): Promise<Contact> {
++    return this.domainService.create(data);
++  }
++
++  update(id: string, data: UpdateContactInput): Promise<Contact> {
++    return this.domainService.update(id, data);
++  }
++
++  delete(id: string): Promise<void> {
++    return this.domainService.delete(id);
++  }
++}
+diff --git a/packages/database/src/application-services/index.ts b/packages/database/src/application-services/index.ts
+new file mode 100644
+index 0000000..e67f822
+--- /dev/null
++++ b/packages/database/src/application-services/index.ts
+@@ -0,0 +1,36 @@
++export type {
++  ContactApplicationService,
++  ContactService,
++  ExperienceApplicationService,
++  ExperienceService,
++  ProfileApplicationService,
++  ProfileService,
++  ProjectApplicationService,
++  ProjectService,
++  SkillApplicationService,
++  SkillService,
++} from './interfaces';
++export {
++  ContactApplicationServiceImpl,
++  ExperienceApplicationServiceImpl,
++  ProfileApplicationServiceImpl,
++  ProjectApplicationServiceImpl,
++  SkillApplicationServiceImpl,
++} from './implementations';
++export {
++  contactApplicationService,
++  contactDomainService,
++  contactRepository,
++  experienceApplicationService,
++  experienceDomainService,
++  experienceRepository,
++  profileApplicationService,
++  profileDomainService,
++  profileRepository,
++  projectApplicationService,
++  projectDomainService,
++  projectRepository,
++  skillApplicationService,
++  skillDomainService,
++  skillRepository,
++} from './container';
+diff --git a/packages/database/src/application-services/interfaces.ts b/packages/database/src/application-services/interfaces.ts
+new file mode 100644
+index 0000000..62abaca
+--- /dev/null
++++ b/packages/database/src/application-services/interfaces.ts
+@@ -0,0 +1,68 @@
++import type {
++  Contact,
++  Experience,
++  Profile,
++  Project,
++  Skill,
++} from '../domain/entities';
++import type {
++  CreateContactInput,
++  CreateExperienceInput,
++  CreateProfileInput,
++  CreateProjectInput,
++  CreateSkillInput,
++  UpdateContactInput,
++  UpdateExperienceInput,
++  UpdateProfileInput,
++  UpdateProjectInput,
++  UpdateSkillInput,
++} from '../dtos';
++import type { CrudRepository } from '../repositories/interfaces';
++
++export interface ProfileApplicationService
++  extends CrudRepository<
++    Profile,
++    CreateProfileInput,
++    UpdateProfileInput
++  > {}
++
++export interface ExperienceApplicationService
++  extends CrudRepository<
++    Experience,
++    CreateExperienceInput,
++    UpdateExperienceInput
++  > {}
++
++export interface ProjectApplicationService
++  extends CrudRepository<
++    Project,
++    CreateProjectInput,
++    UpdateProjectInput
++  > {
++  getBySlug(slug: string): Promise<Project | null>;
++}
++
++export interface SkillApplicationService
++  extends CrudRepository<Skill, CreateSkillInput, UpdateSkillInput> {}
++
++export interface ContactApplicationService
++  extends CrudRepository<
++    Contact,
++    CreateContactInput,
++    UpdateContactInput
++  > {}
++
++/** @deprecated Use ProfileApplicationService */
++export type ProfileService = ProfileApplicationService;
++
++/** @deprecated Use ExperienceApplicationService */
++export type ExperienceService = ExperienceApplicationService;
++
++/** @deprecated Use ProjectApplicationService */
++export type ProjectService = ProjectApplicationService;
++
++/** @deprecated Use SkillApplicationService */
++export type SkillService = SkillApplicationService;
++
++/** @deprecated Use ContactApplicationService */
++export type ContactService = ContactApplicationService;
+diff --git a/packages/database/src/application-services/utils.ts b/packages/database/src/application-services/utils.ts
+new file mode 100644
+index 0000000..29474c6
+--- /dev/null
++++ b/packages/database/src/application-services/utils.ts
+@@ -0,0 +1,22 @@
++export function slugify(value: string): string {
++  return value
++    .trim()
++    .toLowerCase()
++    .replace(/[^a-z0-9]+/g, '-')
++    .replace(/^-+|-+$/g, '');
++}
++
++export async function resolveUniqueSlug(
++  baseSlug: string,
++  isAvailable: (slug: string) => Promise<boolean>,
++): Promise<string> {
++  let slug = baseSlug;
++  let suffix = 1;
++
++  while (!(await isAvailable(slug))) {
++    slug = `${baseSlug}-${suffix}`;
++    suffix += 1;
++  }
++
++  return slug;
++}
+diff --git a/packages/database/src/client.ts b/packages/database/src/client.ts
+new file mode 100644
+index 0000000..f9d044d
+--- /dev/null
++++ b/packages/database/src/client.ts
+@@ -0,0 +1,18 @@
++import { PrismaClient } from '@prisma/client';
++
++const globalForPrisma = globalThis as unknown as {
++  prisma: PrismaClient | undefined;
++};
++
++export const prisma =
++  globalForPrisma.prisma ??
++  new PrismaClient({
++    log:
++      process.env.NODE_ENV === 'development'
++        ? ['query', 'error', 'warn']
++        : ['error'],
++  });
++
++if (process.env.NODE_ENV !== 'production') {
++  globalForPrisma.prisma = prisma;
++}
+diff --git a/packages/database/src/config.ts b/packages/database/src/config.ts
+new file mode 100644
+index 0000000..a2d5222
+--- /dev/null
++++ b/packages/database/src/config.ts
+@@ -0,0 +1,27 @@
++export interface DatabaseConfig {
++  readonly url: string;
++}
++
++export function getDatabaseConfig(): DatabaseConfig {
++  const url = process.env.DATABASE_URL;
++
++  if (!url) {
++    throw new Error('DATABASE_URL environment variable is not set');
++  }
++
++  return { url };
++}
++
++export interface AuthConfig {
++  readonly secret: string | undefined;
++}
++
++export function getAuthConfig(): AuthConfig {
++  return {
++    secret: process.env.AUTH_SECRET,
++  };
++}
++
++export function isDatabaseConfigured(): boolean {
++  return Boolean(process.env.DATABASE_URL);
++}
+diff --git a/packages/database/src/domain-services/index.ts b/packages/database/src/domain-services/index.ts
+new file mode 100644
+index 0000000..97ceec3
+--- /dev/null
++++ b/packages/database/src/domain-services/index.ts
+@@ -0,0 +1,150 @@
++import type {
++  Contact,
++  Experience,
++  Profile,
++  Project,
++  Skill,
++} from '../domain/entities';
++import type {
++  CreateContactInput,
++  CreateExperienceInput,
++  CreateProfileInput,
++  CreateProjectInput,
++  CreateSkillInput,
++  UpdateContactInput,
++  UpdateExperienceInput,
++  UpdateProfileInput,
++  UpdateProjectInput,
++  UpdateSkillInput,
++} from '../dtos';
++import type {
++  ContactRepository,
++  ExperienceRepository,
++  ProfileRepository,
++  ProjectRepository,
++  SkillRepository,
++} from '../repositories/interfaces';
++
++export class ProfileDomainService {
++  constructor(private readonly repository: ProfileRepository) {}
++
++  getAll(): Promise<readonly Profile[]> {
++    return this.repository.getAll();
++  }
++
++  getById(id: string): Promise<Profile | null> {
++    return this.repository.getById(id);
++  }
++
++  create(data: CreateProfileInput): Promise<Profile> {
++    return this.repository.create(data);
++  }
++
++  update(id: string, data: UpdateProfileInput): Promise<Profile> {
++    return this.repository.update(id, data);
++  }
++
++  delete(id: string): Promise<void> {
++    return this.repository.delete(id);
++  }
++}
++
++export class ExperienceDomainService {
++  constructor(private readonly repository: ExperienceRepository) {}
++
++  getAll(): Promise<readonly Experience[]> {
++    return this.repository.getAll();
++  }
++
++  getById(id: string): Promise<Experience | null> {
++    return this.repository.getById(id);
++  }
++
++  create(data: CreateExperienceInput): Promise<Experience> {
++    return this.repository.create(data);
++  }
++
++  update(id: string, data: UpdateExperienceInput): Promise<Experience> {
++    return this.repository.update(id, data);
++  }
++
++  delete(id: string): Promise<void> {
++    return this.repository.delete(id);
++  }
++}
++
++export class ProjectDomainService {
++  constructor(private readonly repository: ProjectRepository) {}
++
++  getAll(): Promise<readonly Project[]> {
++    return this.repository.getAll();
++  }
++
++  getById(id: string): Promise<Project | null> {
++    return this.repository.getById(id);
++  }
++
++  getBySlug(slug: string): Promise<Project | null> {
++    return this.repository.getBySlug(slug);
++  }
++
++  create(data: CreateProjectInput & { readonly slug: string }): Promise<Project> {
++    return this.repository.create(data);
++  }
++
++  update(id: string, data: UpdateProjectInput): Promise<Project> {
++    return this.repository.update(id, data);
++  }
++
++  delete(id: string): Promise<void> {
++    return this.repository.delete(id);
++  }
++}
++
++export class SkillDomainService {
++  constructor(private readonly repository: SkillRepository) {}
++
++  getAll(): Promise<readonly Skill[]> {
++    return this.repository.getAll();
++  }
++
++  getById(id: string): Promise<Skill | null> {
++    return this.repository.getById(id);
++  }
++
++  create(data: CreateSkillInput): Promise<Skill> {
++    return this.repository.create(data);
++  }
++
++  update(id: string, data: UpdateSkillInput): Promise<Skill> {
++    return this.repository.update(id, data);
++  }
++
++  delete(id: string): Promise<void> {
++    return this.repository.delete(id);
++  }
++}
++
++export class ContactDomainService {
++  constructor(private readonly repository: ContactRepository) {}
++
++  getAll(): Promise<readonly Contact[]> {
++    return this.repository.getAll();
++  }
++
++  getById(id: string): Promise<Contact | null> {
++    return this.repository.getById(id);
++  }
++
++  create(data: CreateContactInput): Promise<Contact> {
++    return this.repository.create(data);
++  }
++
++  update(id: string, data: UpdateContactInput): Promise<Contact> {
++    return this.repository.update(id, data);
++  }
++
++  delete(id: string): Promise<void> {
++    return this.repository.delete(id);
++  }
++}
+diff --git a/packages/database/src/domain/entities.ts b/packages/database/src/domain/entities.ts
+new file mode 100644
+index 0000000..efe618d
+--- /dev/null
++++ b/packages/database/src/domain/entities.ts
+@@ -0,0 +1,111 @@
++export type ProjectStatus = 'active' | 'completed' | 'archived';
++
++export type EmploymentType =
++  | 'full-time'
++  | 'part-time'
++  | 'contract'
++  | 'freelance'
++  | 'internship';
++
++export type SettingValueType = 'string' | 'number' | 'boolean' | 'json';
++
++export interface Profile {
++  readonly id: string;
++  readonly name: string;
++  readonly title: string;
++  readonly heroHeadline: string;
++  readonly subtitle: string;
++  readonly valueProposition: string;
++  readonly summary: string;
++  readonly yearsExperience: number;
++  readonly location: string;
++  readonly timezone: string;
++  readonly availability: string;
++  readonly currentCompany: string;
++  readonly currentRole: string;
++  readonly resumeUrl: string;
++  readonly profileImage: string | null;
++  readonly coverImage: string | null;
++  readonly createdAt: Date;
++  readonly updatedAt: Date;
++}
++
++export interface Experience {
++  readonly id: string;
++  readonly company: string;
++  readonly role: string;
++  readonly location: string | null;
++  readonly employmentType: EmploymentType;
++  readonly companyLogo: string | null;
++  readonly technologies: readonly string[];
++  readonly startDate: Date;
++  readonly endDate: Date | null;
++  readonly current: boolean;
++  readonly summary: string;
++  readonly displayOrder: number;
++  readonly createdAt: Date;
++  readonly updatedAt: Date;
++}
++
++export interface Project {
++  readonly id: string;
++  readonly title: string;
++  readonly slug: string;
++  readonly description: string;
++  readonly problem: string;
++  readonly solution: string;
++  readonly businessImpact: string;
++  readonly architecture: string | null;
++  readonly role: string | null;
++  readonly teamSize: number | null;
++  readonly duration: string | null;
++  readonly repositoryUrl: string | null;
++  readonly demoUrl: string | null;
++  readonly thumbnail: string | null;
++  readonly gallery: readonly string[];
++  readonly techStack: readonly string[];
++  readonly status: ProjectStatus;
++  readonly featured: boolean;
++  readonly featuredOrder: number | null;
++  readonly published: boolean;
++  readonly displayOrder: number;
++  readonly createdAt: Date;
++  readonly updatedAt: Date;
++}
++
++export interface Skill {
++  readonly id: string;
++  readonly name: string;
++  readonly category: string;
++  readonly displayOrder: number;
++  readonly createdAt: Date;
++  readonly updatedAt: Date;
++}
++
++export interface Contact {
++  readonly id: string;
++  readonly email: string;
++  readonly github: string;
++  readonly linkedin: string;
++  readonly website: string | null;
++  readonly createdAt: Date;
++  readonly updatedAt: Date;
++}
++
++export interface Setting {
++  readonly id: string;
++  readonly key: string;
++  readonly value: string;
++  readonly type: SettingValueType;
++  readonly group: string;
++  readonly description: string | null;
++  readonly createdAt: Date;
++  readonly updatedAt: Date;
++}
++
++export interface User {
++  readonly id: string;
++  readonly email: string;
++  readonly createdAt: Date;
++  readonly updatedAt: Date;
++}
+diff --git a/packages/database/src/domain/index.ts b/packages/database/src/domain/index.ts
+new file mode 100644
+index 0000000..185236b
+--- /dev/null
++++ b/packages/database/src/domain/index.ts
+@@ -0,0 +1,12 @@
++export type {
++  Contact,
++  EmploymentType,
++  Experience,
++  Profile,
++  Project,
++  ProjectStatus,
++  Setting,
++  SettingValueType,
++  Skill,
++  User,
++} from './entities';
+diff --git a/packages/database/src/dtos/index.ts b/packages/database/src/dtos/index.ts
+new file mode 100644
+index 0000000..becc8de
+--- /dev/null
++++ b/packages/database/src/dtos/index.ts
+@@ -0,0 +1,153 @@
++import type { EmploymentType, ProjectStatus, SettingValueType } from '../domain/entities';
++
++export interface CreateProfileInput {
++  readonly name: string;
++  readonly title: string;
++  readonly heroHeadline: string;
++  readonly subtitle: string;
++  readonly valueProposition: string;
++  readonly summary: string;
++  readonly yearsExperience: number;
++  readonly location: string;
++  readonly timezone: string;
++  readonly availability: string;
++  readonly currentCompany: string;
++  readonly currentRole: string;
++  readonly resumeUrl: string;
++  readonly profileImage?: string | null;
++  readonly coverImage?: string | null;
++}
++
++export interface UpdateProfileInput {
++  readonly name?: string;
++  readonly title?: string;
++  readonly heroHeadline?: string;
++  readonly subtitle?: string;
++  readonly valueProposition?: string;
++  readonly summary?: string;
++  readonly yearsExperience?: number;
++  readonly location?: string;
++  readonly timezone?: string;
++  readonly availability?: string;
++  readonly currentCompany?: string;
++  readonly currentRole?: string;
++  readonly resumeUrl?: string;
++  readonly profileImage?: string | null;
++  readonly coverImage?: string | null;
++}
++
++export interface CreateExperienceInput {
++  readonly company: string;
++  readonly role: string;
++  readonly location?: string | null;
++  readonly employmentType: EmploymentType;
++  readonly companyLogo?: string | null;
++  readonly technologies?: readonly string[];
++  readonly startDate: Date;
++  readonly endDate?: Date | null;
++  readonly current?: boolean;
++  readonly summary: string;
++  readonly displayOrder?: number;
++}
++
++export interface UpdateExperienceInput {
++  readonly company?: string;
++  readonly role?: string;
++  readonly location?: string | null;
++  readonly employmentType?: EmploymentType;
++  readonly companyLogo?: string | null;
++  readonly technologies?: readonly string[];
++  readonly startDate?: Date;
++  readonly endDate?: Date | null;
++  readonly current?: boolean;
++  readonly summary?: string;
++  readonly displayOrder?: number;
++}
++
++export interface CreateProjectInput {
++  readonly title: string;
++  readonly slug?: string;
++  readonly description: string;
++  readonly problem: string;
++  readonly solution: string;
++  readonly businessImpact: string;
++  readonly architecture?: string | null;
++  readonly role?: string | null;
++  readonly teamSize?: number | null;
++  readonly duration?: string | null;
++  readonly repositoryUrl?: string | null;
++  readonly demoUrl?: string | null;
++  readonly thumbnail?: string | null;
++  readonly gallery?: readonly string[];
++  readonly techStack?: readonly string[];
++  readonly status?: ProjectStatus;
++  readonly featured?: boolean;
++  readonly featuredOrder?: number | null;
++  readonly published?: boolean;
++  readonly displayOrder?: number;
++}
++
++export interface UpdateProjectInput {
++  readonly title?: string;
++  readonly slug?: string;
++  readonly description?: string;
++  readonly problem?: string;
++  readonly solution?: string;
++  readonly businessImpact?: string;
++  readonly architecture?: string | null;
++  readonly role?: string | null;
++  readonly teamSize?: number | null;
++  readonly duration?: string | null;
++  readonly repositoryUrl?: string | null;
++  readonly demoUrl?: string | null;
++  readonly thumbnail?: string | null;
++  readonly gallery?: readonly string[];
++  readonly techStack?: readonly string[];
++  readonly status?: ProjectStatus;
++  readonly featured?: boolean;
++  readonly featuredOrder?: number | null;
++  readonly published?: boolean;
++  readonly displayOrder?: number;
++}
++
++export interface CreateSkillInput {
++  readonly name: string;
++  readonly category: string;
++  readonly displayOrder?: number;
++}
++
++export interface UpdateSkillInput {
++  readonly name?: string;
++  readonly category?: string;
++  readonly displayOrder?: number;
++}
++
++export interface CreateContactInput {
++  readonly email: string;
++  readonly github: string;
++  readonly linkedin: string;
++  readonly website?: string | null;
++}
++
++export interface UpdateContactInput {
++  readonly email?: string;
++  readonly github?: string;
++  readonly linkedin?: string;
++  readonly website?: string | null;
++}
++
++export interface CreateSettingInput {
++  readonly key: string;
++  readonly value: string;
++  readonly type?: SettingValueType;
++  readonly group?: string;
++  readonly description?: string | null;
++}
++
++export interface UpdateSettingInput {
++  readonly key?: string;
++  readonly value?: string;
++  readonly type?: SettingValueType;
++  readonly group?: string;
++  readonly description?: string | null;
++}
+diff --git a/packages/database/src/index.ts b/packages/database/src/index.ts
+new file mode 100644
+index 0000000..844e872
+--- /dev/null
++++ b/packages/database/src/index.ts
+@@ -0,0 +1,81 @@
++export {
++  getAuthConfig,
++  getDatabaseConfig,
++  isDatabaseConfigured,
++  type AuthConfig,
++  type DatabaseConfig,
++} from './config';
++export type {
++  Contact,
++  EmploymentType,
++  Experience,
++  Profile,
++  Project,
++  ProjectStatus,
++  Setting,
++  SettingValueType,
++  Skill,
++  User,
++} from './domain';
++export type {
++  CreateContactInput,
++  CreateExperienceInput,
++  CreateProfileInput,
++  CreateProjectInput,
++  CreateSettingInput,
++  CreateSkillInput,
++  UpdateContactInput,
++  UpdateExperienceInput,
++  UpdateProfileInput,
++  UpdateProjectInput,
++  UpdateSettingInput,
++  UpdateSkillInput,
++} from './dtos';
++export type {
++  ContactApplicationService,
++  ContactService,
++  ExperienceApplicationService,
++  ExperienceService,
++  ProfileApplicationService,
++  ProfileService,
++  ProjectApplicationService,
++  ProjectService,
++  SkillApplicationService,
++  SkillService,
++} from './application-services/interfaces';
++export {
++  contactApplicationService,
++  experienceApplicationService,
++  profileApplicationService,
++  projectApplicationService,
++  skillApplicationService,
++} from './application-services/container';
++export type {
++  ContactRepository,
++  CrudRepository,
++  ExperienceRepository,
++  ProfileRepository,
++  ProjectRepository,
++  SkillRepository,
++} from './repositories/interfaces';
++export {
++  ContactDomainService,
++  ExperienceDomainService,
++  ProfileDomainService,
++  ProjectDomainService,
++  SkillDomainService,
++} from './domain-services';
++export {
++  ContactApplicationServiceImpl,
++  ExperienceApplicationServiceImpl,
++  ProfileApplicationServiceImpl,
++  ProjectApplicationServiceImpl,
++  SkillApplicationServiceImpl,
++} from './application-services/implementations';
++export {
++  PrismaContactRepository,
++  PrismaExperienceRepository,
++  PrismaProfileRepository,
++  PrismaProjectRepository,
++  PrismaSkillRepository,
++} from './repositories/prisma';
+diff --git a/packages/database/src/mappers/index.ts b/packages/database/src/mappers/index.ts
+new file mode 100644
+index 0000000..69f3baa
+--- /dev/null
++++ b/packages/database/src/mappers/index.ts
+@@ -0,0 +1,415 @@
++import type {
++  Contact as PrismaContact,
++  EmploymentType as PrismaEmploymentType,
++  Experience as PrismaExperience,
++  Profile as PrismaProfile,
++  Project as PrismaProject,
++  ProjectStatus as PrismaProjectStatus,
++  Setting as PrismaSetting,
++  SettingValueType as PrismaSettingValueType,
++  Skill as PrismaSkill,
++} from '@prisma/client';
++
++import type {
++  Contact,
++  EmploymentType,
++  Experience,
++  Profile,
++  Project,
++  ProjectStatus,
++  Setting,
++  SettingValueType,
++  Skill,
++} from '../domain/entities';
++import type {
++  CreateContactInput,
++  CreateExperienceInput,
++  CreateProfileInput,
++  CreateProjectInput,
++  CreateSettingInput,
++  CreateSkillInput,
++  UpdateContactInput,
++  UpdateExperienceInput,
++  UpdateProfileInput,
++  UpdateProjectInput,
++  UpdateSettingInput,
++  UpdateSkillInput,
++} from '../dtos';
++
++function parseStringArray(value: unknown): readonly string[] {
++  if (!Array.isArray(value)) {
++    return [];
++  }
++
++  return value.filter((item): item is string => typeof item === 'string');
++}
++
++const EMPLOYMENT_TYPE_TO_DOMAIN: Record<
++  PrismaEmploymentType,
++  EmploymentType
++> = {
++  full_time: 'full-time',
++  part_time: 'part-time',
++  contract: 'contract',
++  freelance: 'freelance',
++  internship: 'internship',
++};
++
++const EMPLOYMENT_TYPE_TO_PRISMA: Record<
++  EmploymentType,
++  PrismaEmploymentType
++> = {
++  'full-time': 'full_time',
++  'part-time': 'part_time',
++  contract: 'contract',
++  freelance: 'freelance',
++  internship: 'internship',
++};
++
++const SETTING_TYPE_TO_DOMAIN: Record<
++  PrismaSettingValueType,
++  SettingValueType
++> = {
++  string: 'string',
++  number: 'number',
++  boolean: 'boolean',
++  json: 'json',
++};
++
++const SETTING_TYPE_TO_PRISMA: Record<
++  SettingValueType,
++  PrismaSettingValueType
++> = {
++  string: 'string',
++  number: 'number',
++  boolean: 'boolean',
++  json: 'json',
++};
++
++export function toDomainProfile(record: PrismaProfile): Profile {
++  return {
++    id: record.id,
++    name: record.name,
++    title: record.title,
++    heroHeadline: record.heroHeadline,
++    subtitle: record.subtitle,
++    valueProposition: record.valueProposition,
++    summary: record.summary,
++    yearsExperience: record.yearsExperience,
++    location: record.location,
++    timezone: record.timezone,
++    availability: record.availability,
++    currentCompany: record.currentCompany,
++    currentRole: record.currentRole,
++    resumeUrl: record.resumeUrl,
++    profileImage: record.profileImage,
++    coverImage: record.coverImage,
++    createdAt: record.createdAt,
++    updatedAt: record.updatedAt,
++  };
++}
++
++export function toPrismaProfileCreate(input: CreateProfileInput) {
++  return {
++    name: input.name,
++    title: input.title,
++    heroHeadline: input.heroHeadline,
++    subtitle: input.subtitle,
++    valueProposition: input.valueProposition,
++    summary: input.summary,
++    yearsExperience: input.yearsExperience,
++    location: input.location,
++    timezone: input.timezone,
++    availability: input.availability,
++    currentCompany: input.currentCompany,
++    currentRole: input.currentRole,
++    resumeUrl: input.resumeUrl,
++    profileImage: input.profileImage ?? null,
++    coverImage: input.coverImage ?? null,
++  };
++}
++
++export function toPrismaProfileUpdate(input: UpdateProfileInput) {
++  return {
++    ...(input.name !== undefined ? { name: input.name } : {}),
++    ...(input.title !== undefined ? { title: input.title } : {}),
++    ...(input.heroHeadline !== undefined
++      ? { heroHeadline: input.heroHeadline }
++      : {}),
++    ...(input.subtitle !== undefined ? { subtitle: input.subtitle } : {}),
++    ...(input.valueProposition !== undefined
++      ? { valueProposition: input.valueProposition }
++      : {}),
++    ...(input.summary !== undefined ? { summary: input.summary } : {}),
++    ...(input.yearsExperience !== undefined
++      ? { yearsExperience: input.yearsExperience }
++      : {}),
++    ...(input.location !== undefined ? { location: input.location } : {}),
++    ...(input.timezone !== undefined ? { timezone: input.timezone } : {}),
++    ...(input.availability !== undefined
++      ? { availability: input.availability }
++      : {}),
++    ...(input.currentCompany !== undefined
++      ? { currentCompany: input.currentCompany }
++      : {}),
++    ...(input.currentRole !== undefined
++      ? { currentRole: input.currentRole }
++      : {}),
++    ...(input.resumeUrl !== undefined ? { resumeUrl: input.resumeUrl } : {}),
++    ...(input.profileImage !== undefined
++      ? { profileImage: input.profileImage }
++      : {}),
++    ...(input.coverImage !== undefined ? { coverImage: input.coverImage } : {}),
++  };
++}
++
++export function toDomainExperience(record: PrismaExperience): Experience {
++  return {
++    id: record.id,
++    company: record.company,
++    role: record.role,
++    location: record.location,
++    employmentType: EMPLOYMENT_TYPE_TO_DOMAIN[record.employmentType],
++    companyLogo: record.companyLogo,
++    technologies: parseStringArray(record.technologies),
++    startDate: record.startDate,
++    endDate: record.endDate,
++    current: record.current,
++    summary: record.summary,
++    displayOrder: record.displayOrder,
++    createdAt: record.createdAt,
++    updatedAt: record.updatedAt,
++  };
++}
++
++export function toPrismaExperienceCreate(input: CreateExperienceInput) {
++  return {
++    company: input.company,
++    role: input.role,
++    location: input.location ?? null,
++    employmentType: EMPLOYMENT_TYPE_TO_PRISMA[input.employmentType],
++    companyLogo: input.companyLogo ?? null,
++    technologies: [...(input.technologies ?? [])],
++    startDate: input.startDate,
++    endDate: input.endDate ?? null,
++    current: input.current ?? false,
++    summary: input.summary,
++    displayOrder: input.displayOrder ?? 0,
++  };
++}
++
++export function toPrismaExperienceUpdate(input: UpdateExperienceInput) {
++  return {
++    ...(input.company !== undefined ? { company: input.company } : {}),
++    ...(input.role !== undefined ? { role: input.role } : {}),
++    ...(input.location !== undefined ? { location: input.location } : {}),
++    ...(input.employmentType !== undefined
++      ? { employmentType: EMPLOYMENT_TYPE_TO_PRISMA[input.employmentType] }
++      : {}),
++    ...(input.companyLogo !== undefined
++      ? { companyLogo: input.companyLogo }
++      : {}),
++    ...(input.technologies !== undefined
++      ? { technologies: [...input.technologies] }
++      : {}),
++    ...(input.startDate !== undefined ? { startDate: input.startDate } : {}),
++    ...(input.endDate !== undefined ? { endDate: input.endDate } : {}),
++    ...(input.current !== undefined ? { current: input.current } : {}),
++    ...(input.summary !== undefined ? { summary: input.summary } : {}),
++    ...(input.displayOrder !== undefined
++      ? { displayOrder: input.displayOrder }
++      : {}),
++  };
++}
++
++export function toDomainProject(record: PrismaProject): Project {
++  return {
++    id: record.id,
++    title: record.title,
++    slug: record.slug,
++    description: record.description,
++    problem: record.problem,
++    solution: record.solution,
++    businessImpact: record.businessImpact,
++    architecture: record.architecture,
++    role: record.role,
++    teamSize: record.teamSize,
++    duration: record.duration,
++    repositoryUrl: record.repositoryUrl,
++    demoUrl: record.demoUrl,
++    thumbnail: record.thumbnail,
++    gallery: parseStringArray(record.gallery),
++    techStack: parseStringArray(record.techStack),
++    status: record.status as ProjectStatus,
++    featured: record.featured,
++    featuredOrder: record.featuredOrder,
++    published: record.published,
++    displayOrder: record.displayOrder,
++    createdAt: record.createdAt,
++    updatedAt: record.updatedAt,
++  };
++}
++
++export function toPrismaProjectCreate(
++  input: CreateProjectInput & { readonly slug: string },
++) {
++  return {
++    title: input.title,
++    slug: input.slug,
++    description: input.description,
++    problem: input.problem,
++    solution: input.solution,
++    businessImpact: input.businessImpact,
++    architecture: input.architecture ?? null,
++    role: input.role ?? null,
++    teamSize: input.teamSize ?? null,
++    duration: input.duration ?? null,
++    repositoryUrl: input.repositoryUrl ?? null,
++    demoUrl: input.demoUrl ?? null,
++    thumbnail: input.thumbnail ?? null,
++    gallery: [...(input.gallery ?? [])],
++    techStack: [...(input.techStack ?? [])],
++    status: (input.status ?? 'active') as PrismaProjectStatus,
++    featured: input.featured ?? false,
++    featuredOrder: input.featuredOrder ?? null,
++    published: input.published ?? false,
++    displayOrder: input.displayOrder ?? 0,
++  };
++}
++
++export function toPrismaProjectUpdate(input: UpdateProjectInput) {
++  return {
++    ...(input.title !== undefined ? { title: input.title } : {}),
++    ...(input.slug !== undefined ? { slug: input.slug } : {}),
++    ...(input.description !== undefined
++      ? { description: input.description }
++      : {}),
++    ...(input.problem !== undefined ? { problem: input.problem } : {}),
++    ...(input.solution !== undefined ? { solution: input.solution } : {}),
++    ...(input.businessImpact !== undefined
++      ? { businessImpact: input.businessImpact }
++      : {}),
++    ...(input.architecture !== undefined
++      ? { architecture: input.architecture }
++      : {}),
++    ...(input.role !== undefined ? { role: input.role } : {}),
++    ...(input.teamSize !== undefined ? { teamSize: input.teamSize } : {}),
++    ...(input.duration !== undefined ? { duration: input.duration } : {}),
++    ...(input.repositoryUrl !== undefined
++      ? { repositoryUrl: input.repositoryUrl }
++      : {}),
++    ...(input.demoUrl !== undefined ? { demoUrl: input.demoUrl } : {}),
++    ...(input.thumbnail !== undefined ? { thumbnail: input.thumbnail } : {}),
++    ...(input.gallery !== undefined ? { gallery: [...input.gallery] } : {}),
++    ...(input.techStack !== undefined
++      ? { techStack: [...input.techStack] }
++      : {}),
++    ...(input.status !== undefined
++      ? { status: input.status as PrismaProjectStatus }
++      : {}),
++    ...(input.featured !== undefined ? { featured: input.featured } : {}),
++    ...(input.featuredOrder !== undefined
++      ? { featuredOrder: input.featuredOrder }
++      : {}),
++    ...(input.published !== undefined ? { published: input.published } : {}),
++    ...(input.displayOrder !== undefined
++      ? { displayOrder: input.displayOrder }
++      : {}),
++  };
++}
++
++export function toDomainSkill(record: PrismaSkill): Skill {
++  return {
++    id: record.id,
++    name: record.name,
++    category: record.category,
++    displayOrder: record.displayOrder,
++    createdAt: record.createdAt,
++    updatedAt: record.updatedAt,
++  };
++}
++
++export function toPrismaSkillCreate(input: CreateSkillInput) {
++  return {
++    name: input.name,
++    category: input.category,
++    displayOrder: input.displayOrder ?? 0,
++  };
++}
++
++export function toPrismaSkillUpdate(input: UpdateSkillInput) {
++  return {
++    ...(input.name !== undefined ? { name: input.name } : {}),
++    ...(input.category !== undefined ? { category: input.category } : {}),
++    ...(input.displayOrder !== undefined
++      ? { displayOrder: input.displayOrder }
++      : {}),
++  };
++}
++
++export function toDomainContact(record: PrismaContact): Contact {
++  return {
++    id: record.id,
++    email: record.email,
++    github: record.github,
++    linkedin: record.linkedin,
++    website: record.website,
++    createdAt: record.createdAt,
++    updatedAt: record.updatedAt,
++  };
++}
++
++export function toPrismaContactCreate(input: CreateContactInput) {
++  return {
++    email: input.email,
++    github: input.github,
++    linkedin: input.linkedin,
++    website: input.website ?? null,
++  };
++}
++
++export function toPrismaContactUpdate(input: UpdateContactInput) {
++  return {
++    ...(input.email !== undefined ? { email: input.email } : {}),
++    ...(input.github !== undefined ? { github: input.github } : {}),
++    ...(input.linkedin !== undefined ? { linkedin: input.linkedin } : {}),
++    ...(input.website !== undefined ? { website: input.website } : {}),
++  };
++}
++
++export function toDomainSetting(record: PrismaSetting): Setting {
++  return {
++    id: record.id,
++    key: record.key,
++    value: record.value,
++    type: SETTING_TYPE_TO_DOMAIN[record.type],
++    group: record.group,
++    description: record.description,
++    createdAt: record.createdAt,
++    updatedAt: record.updatedAt,
++  };
++}
++
++export function toPrismaSettingCreate(input: CreateSettingInput) {
++  return {
++    key: input.key,
++    value: input.value,
++    type: SETTING_TYPE_TO_PRISMA[input.type ?? 'string'],
++    group: input.group ?? 'general',
++    description: input.description ?? null,
++  };
++}
++
++export function toPrismaSettingUpdate(input: UpdateSettingInput) {
++  return {
++    ...(input.key !== undefined ? { key: input.key } : {}),
++    ...(input.value !== undefined ? { value: input.value } : {}),
++    ...(input.type !== undefined
++      ? { type: SETTING_TYPE_TO_PRISMA[input.type] }
++      : {}),
++    ...(input.group !== undefined ? { group: input.group } : {}),
++    ...(input.description !== undefined
++      ? { description: input.description }
++      : {}),
++  };
++}
+diff --git a/packages/database/src/repositories/interfaces.ts b/packages/database/src/repositories/interfaces.ts
+new file mode 100644
+index 0000000..8c077cd
+--- /dev/null
++++ b/packages/database/src/repositories/interfaces.ts
+@@ -0,0 +1,56 @@
++import type {
++  Contact,
++  Experience,
++  Profile,
++  Project,
++  Skill,
++} from '../domain/entities';
++import type {
++  CreateContactInput,
++  CreateExperienceInput,
++  CreateProfileInput,
++  CreateProjectInput,
++  CreateSkillInput,
++  UpdateContactInput,
++  UpdateExperienceInput,
++  UpdateProfileInput,
++  UpdateProjectInput,
++  UpdateSkillInput,
++} from '../dtos';
++
++export interface CrudRepository<
++  TEntity,
++  TCreateInput,
++  TUpdateInput,
++> {
++  getAll(): Promise<readonly TEntity[]>;
++  getById(id: string): Promise<TEntity | null>;
++  create(data: TCreateInput): Promise<TEntity>;
++  update(id: string, data: TUpdateInput): Promise<TEntity>;
++  delete(id: string): Promise<void>;
++}
++
++export interface ProfileRepository
++  extends CrudRepository<Profile, CreateProfileInput, UpdateProfileInput> {}
++
++export interface ExperienceRepository
++  extends CrudRepository<
++    Experience,
++    CreateExperienceInput,
++    UpdateExperienceInput
++  > {}
++
++export interface ProjectRepository
++  extends Omit<
++    CrudRepository<Project, CreateProjectInput, UpdateProjectInput>,
++    'create'
++  > {
++  create(data: CreateProjectInput & { readonly slug: string }): Promise<Project>;
++  getBySlug(slug: string): Promise<Project | null>;
++}
++
++export interface SkillRepository
++  extends CrudRepository<Skill, CreateSkillInput, UpdateSkillInput> {}
++
++export interface ContactRepository
++  extends CrudRepository<Contact, CreateContactInput, UpdateContactInput> {}
+diff --git a/packages/database/src/repositories/prisma/contact.repository.ts b/packages/database/src/repositories/prisma/contact.repository.ts
+new file mode 100644
+index 0000000..edc1763
+--- /dev/null
++++ b/packages/database/src/repositories/prisma/contact.repository.ts
+@@ -0,0 +1,48 @@
++import type { PrismaClient } from '@prisma/client';
++
++import type { Contact } from '../../domain/entities';
++import type { CreateContactInput, UpdateContactInput } from '../../dtos';
++import {
++  toDomainContact,
++  toPrismaContactCreate,
++  toPrismaContactUpdate,
++} from '../../mappers';
++import type { ContactRepository } from '../interfaces';
++
++export class PrismaContactRepository implements ContactRepository {
++  constructor(private readonly db: PrismaClient) {}
++
++  async getAll(): Promise<readonly Contact[]> {
++    const records = await this.db.contact.findMany({
++      orderBy: { createdAt: 'asc' },
++    });
++
++    return records.map(toDomainContact);
++  }
++
++  async getById(id: string): Promise<Contact | null> {
++    const record = await this.db.contact.findUnique({ where: { id } });
++    return record ? toDomainContact(record) : null;
++  }
++
++  async create(data: CreateContactInput): Promise<Contact> {
++    const record = await this.db.contact.create({
++      data: toPrismaContactCreate(data),
++    });
++
++    return toDomainContact(record);
++  }
++
++  async update(id: string, data: UpdateContactInput): Promise<Contact> {
++    const record = await this.db.contact.update({
++      where: { id },
++      data: toPrismaContactUpdate(data),
++    });
++
++    return toDomainContact(record);
++  }
++
++  async delete(id: string): Promise<void> {
++    await this.db.contact.delete({ where: { id } });
++  }
++}
+diff --git a/packages/database/src/repositories/prisma/experience.repository.ts b/packages/database/src/repositories/prisma/experience.repository.ts
+new file mode 100644
+index 0000000..f8f88be
+--- /dev/null
++++ b/packages/database/src/repositories/prisma/experience.repository.ts
+@@ -0,0 +1,48 @@
++import type { PrismaClient } from '@prisma/client';
++
++import type { Experience } from '../../domain/entities';
++import type { CreateExperienceInput, UpdateExperienceInput } from '../../dtos';
++import {
++  toDomainExperience,
++  toPrismaExperienceCreate,
++  toPrismaExperienceUpdate,
++} from '../../mappers';
++import type { ExperienceRepository } from '../interfaces';
++
++export class PrismaExperienceRepository implements ExperienceRepository {
++  constructor(private readonly db: PrismaClient) {}
++
++  async getAll(): Promise<readonly Experience[]> {
++    const records = await this.db.experience.findMany({
++      orderBy: { displayOrder: 'asc' },
++    });
++
++    return records.map(toDomainExperience);
++  }
++
++  async getById(id: string): Promise<Experience | null> {
++    const record = await this.db.experience.findUnique({ where: { id } });
++    return record ? toDomainExperience(record) : null;
++  }
++
++  async create(data: CreateExperienceInput): Promise<Experience> {
++    const record = await this.db.experience.create({
++      data: toPrismaExperienceCreate(data),
++    });
++
++    return toDomainExperience(record);
++  }
++
++  async update(id: string, data: UpdateExperienceInput): Promise<Experience> {
++    const record = await this.db.experience.update({
++      where: { id },
++      data: toPrismaExperienceUpdate(data),
++    });
++
++    return toDomainExperience(record);
++  }
++
++  async delete(id: string): Promise<void> {
++    await this.db.experience.delete({ where: { id } });
++  }
++}
+diff --git a/packages/database/src/repositories/prisma/index.ts b/packages/database/src/repositories/prisma/index.ts
+new file mode 100644
+index 0000000..31129e8
+--- /dev/null
++++ b/packages/database/src/repositories/prisma/index.ts
+@@ -0,0 +1,5 @@
++export { PrismaContactRepository } from './contact.repository';
++export { PrismaExperienceRepository } from './experience.repository';
++export { PrismaProfileRepository } from './profile.repository';
++export { PrismaProjectRepository } from './project.repository';
++export { PrismaSkillRepository } from './skill.repository';
+diff --git a/packages/database/src/repositories/prisma/profile.repository.ts b/packages/database/src/repositories/prisma/profile.repository.ts
+new file mode 100644
+index 0000000..ff3987b
+--- /dev/null
++++ b/packages/database/src/repositories/prisma/profile.repository.ts
+@@ -0,0 +1,48 @@
++import type { PrismaClient } from '@prisma/client';
++
++import type { Profile } from '../../domain/entities';
++import type { CreateProfileInput, UpdateProfileInput } from '../../dtos';
++import {
++  toDomainProfile,
++  toPrismaProfileCreate,
++  toPrismaProfileUpdate,
++} from '../../mappers';
++import type { ProfileRepository } from '../interfaces';
++
++export class PrismaProfileRepository implements ProfileRepository {
++  constructor(private readonly db: PrismaClient) {}
++
++  async getAll(): Promise<readonly Profile[]> {
++    const records = await this.db.profile.findMany({
++      orderBy: { createdAt: 'asc' },
++    });
++
++    return records.map(toDomainProfile);
++  }
++
++  async getById(id: string): Promise<Profile | null> {
++    const record = await this.db.profile.findUnique({ where: { id } });
++    return record ? toDomainProfile(record) : null;
++  }
++
++  async create(data: CreateProfileInput): Promise<Profile> {
++    const record = await this.db.profile.create({
++      data: toPrismaProfileCreate(data),
++    });
++
++    return toDomainProfile(record);
++  }
++
++  async update(id: string, data: UpdateProfileInput): Promise<Profile> {
++    const record = await this.db.profile.update({
++      where: { id },
++      data: toPrismaProfileUpdate(data),
++    });
++
++    return toDomainProfile(record);
++  }
++
++  async delete(id: string): Promise<void> {
++    await this.db.profile.delete({ where: { id } });
++  }
++}
+diff --git a/packages/database/src/repositories/prisma/project.repository.ts b/packages/database/src/repositories/prisma/project.repository.ts
+new file mode 100644
+index 0000000..6756c66
+--- /dev/null
++++ b/packages/database/src/repositories/prisma/project.repository.ts
+@@ -0,0 +1,53 @@
++import type { PrismaClient } from '@prisma/client';
++
++import type { Project } from '../../domain/entities';
++import type { CreateProjectInput, UpdateProjectInput } from '../../dtos';
++import {
++  toDomainProject,
++  toPrismaProjectCreate,
++  toPrismaProjectUpdate,
++} from '../../mappers';
++import type { ProjectRepository } from '../interfaces';
++
++export class PrismaProjectRepository implements ProjectRepository {
++  constructor(private readonly db: PrismaClient) {}
++
++  async getAll(): Promise<readonly Project[]> {
++    const records = await this.db.project.findMany({
++      orderBy: { displayOrder: 'asc' },
++    });
++
++    return records.map(toDomainProject);
++  }
++
++  async getById(id: string): Promise<Project | null> {
++    const record = await this.db.project.findUnique({ where: { id } });
++    return record ? toDomainProject(record) : null;
++  }
++
++  async getBySlug(slug: string): Promise<Project | null> {
++    const record = await this.db.project.findUnique({ where: { slug } });
++    return record ? toDomainProject(record) : null;
++  }
++
++  async create(data: CreateProjectInput & { readonly slug: string }): Promise<Project> {
++    const record = await this.db.project.create({
++      data: toPrismaProjectCreate(data),
++    });
++
++    return toDomainProject(record);
++  }
++
++  async update(id: string, data: UpdateProjectInput): Promise<Project> {
++    const record = await this.db.project.update({
++      where: { id },
++      data: toPrismaProjectUpdate(data),
++    });
++
++    return toDomainProject(record);
++  }
++
++  async delete(id: string): Promise<void> {
++    await this.db.project.delete({ where: { id } });
++  }
++}
+diff --git a/packages/database/src/repositories/prisma/skill.repository.ts b/packages/database/src/repositories/prisma/skill.repository.ts
+new file mode 100644
+index 0000000..74a4214
+--- /dev/null
++++ b/packages/database/src/repositories/prisma/skill.repository.ts
+@@ -0,0 +1,48 @@
++import type { PrismaClient } from '@prisma/client';
++
++import type { Skill } from '../../domain/entities';
++import type { CreateSkillInput, UpdateSkillInput } from '../../dtos';
++import {
++  toDomainSkill,
++  toPrismaSkillCreate,
++  toPrismaSkillUpdate,
++} from '../../mappers';
++import type { SkillRepository } from '../interfaces';
++
++export class PrismaSkillRepository implements SkillRepository {
++  constructor(private readonly db: PrismaClient) {}
++
++  async getAll(): Promise<readonly Skill[]> {
++    const records = await this.db.skill.findMany({
++      orderBy: { displayOrder: 'asc' },
++    });
++
++    return records.map(toDomainSkill);
++  }
++
++  async getById(id: string): Promise<Skill | null> {
++    const record = await this.db.skill.findUnique({ where: { id } });
++    return record ? toDomainSkill(record) : null;
++  }
++
++  async create(data: CreateSkillInput): Promise<Skill> {
++    const record = await this.db.skill.create({
++      data: toPrismaSkillCreate(data),
++    });
++
++    return toDomainSkill(record);
++  }
++
++  async update(id: string, data: UpdateSkillInput): Promise<Skill> {
++    const record = await this.db.skill.update({
++      where: { id },
++      data: toPrismaSkillUpdate(data),
++    });
++
++    return toDomainSkill(record);
++  }
++
++  async delete(id: string): Promise<void> {
++    await this.db.skill.delete({ where: { id } });
++  }
++}
+diff --git a/packages/database/tsconfig.json b/packages/database/tsconfig.json
+new file mode 100644
+index 0000000..adcdbb0
+--- /dev/null
++++ b/packages/database/tsconfig.json
+@@ -0,0 +1,10 @@
++{
++  "extends": "../../tsconfig.base.json",
++  "compilerOptions": {
++    "noEmit": true,
++    "rootDir": "src",
++    "types": ["node"]
++  },
++  "include": ["src/**/*.ts"],
++  "exclude": ["node_modules"]
++}
+diff --git a/tsconfig.base.json b/tsconfig.base.json
+index be061f7..9d6ce84 100644
+--- a/tsconfig.base.json
++++ b/tsconfig.base.json
+@@ -26,6 +26,12 @@
+       ],
+       "@atlas/types/*": [
+         "packages/types/*"
++      ],
++      "@atlas/database": [
++        "packages/database/src/index.ts"
++      ],
++      "@atlas/database/*": [
++        "packages/database/*"
+       ]
+     }
+   }
