@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 
-import { atlasThemeStylesheet } from '@atlas/ui';
+import { profile } from '@atlas/content';
+import { atlasFontClassName, atlasThemeStylesheet } from '@atlas/ui';
 
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Atlas',
+  title: `${profile.name} — Portfolio`,
+  description: profile.valueProposition,
 };
 
 export default function RootLayout({
@@ -14,11 +16,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={atlasFontClassName}
+      data-theme="dark"
+      suppressHydrationWarning
+    >
       <head>
         <style dangerouslySetInnerHTML={{ __html: atlasThemeStylesheet }} />
       </head>
-      <body>{children}</body>
+      <body className="bg-background-primary text-text-primary" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

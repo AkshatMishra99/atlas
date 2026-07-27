@@ -1,1 +1,19 @@
-export {};
+export {
+  contact,
+  experience,
+  navigation,
+  portfolioContent,
+  profile,
+  projects,
+  skills,
+  type ContactInfo,
+  type ExperienceEntry,
+  type NavItem,
+  type PortfolioContent,
+  type PortfolioProfile,
+  type ProjectEntry,
+  type ProjectLink,
+  type ProjectStatus,
+  type SkillCategory,
+  type SocialLink,
+} from '../../content/portfolio';
