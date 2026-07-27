@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@atlas/config": "workspace:*",
+    "@atlas/content": "workspace:*",
     "@atlas/ui": "workspace:*",
     "next": "^15.1.0",
     "react": "^19.0.0",

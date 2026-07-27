@@ -1,0 +1,136 @@
+diff --git a/apps/web/app/globals.css b/apps/web/app/globals.css
+index d323fd7..5039f5b 100644
+--- a/apps/web/app/globals.css
++++ b/apps/web/app/globals.css
+@@ -1,3 +1,14 @@
+ @import '@atlas/config/tailwind/styles.css';
+ 
+ @source './app/**/*.{js,ts,jsx,tsx}';
++@source '../components/**/*.{js,ts,jsx,tsx}';
++
++html {
++  scroll-behavior: smooth;
++}
++
++@media (prefers-reduced-motion: reduce) {
++  html {
++    scroll-behavior: auto;
++  }
++}
+diff --git a/apps/web/app/layout.tsx b/apps/web/app/layout.tsx
+index cd09003..97a1220 100644
+--- a/apps/web/app/layout.tsx
++++ b/apps/web/app/layout.tsx
+@@ -1,11 +1,13 @@
+ import type { Metadata } from 'next';
+ 
+-import { atlasThemeStylesheet } from '@atlas/ui';
++import { profile } from '@atlas/content';
++import { atlasFontClassName, atlasThemeStylesheet } from '@atlas/ui';
+ 
+ import './globals.css';
+ 
+ export const metadata: Metadata = {
+-  title: 'Atlas',
++  title: `${profile.name} — Portfolio`,
++  description: profile.valueProposition,
+ };
+ 
+ export default function RootLayout({
+@@ -14,11 +16,18 @@ export default function RootLayout({
+   children: React.ReactNode;
+ }>) {
+   return (
+-    <html lang="en">
++    <html
++      lang="en"
++      className={atlasFontClassName}
++      data-theme="dark"
++      suppressHydrationWarning
++    >
+       <head>
+         <style dangerouslySetInnerHTML={{ __html: atlasThemeStylesheet }} />
+       </head>
+-      <body>{children}</body>
++      <body className="bg-background-primary text-text-primary" suppressHydrationWarning>
++        {children}
++      </body>
+     </html>
+   );
+ }
+diff --git a/apps/web/app/page.tsx b/apps/web/app/page.tsx
+index 4ee6665..ab45527 100644
+--- a/apps/web/app/page.tsx
++++ b/apps/web/app/page.tsx
+@@ -1,3 +1,32 @@
+-export default function HomePage() {
+-  return <main>Atlas</main>;
++import type { ReactElement } from 'react';
++
++import { portfolioContent } from '@atlas/content';
++
++import { PortfolioNav } from '../components/portfolio/portfolio-nav';
++import { AboutSection } from '../components/portfolio/sections/about-section';
++import { ContactSection } from '../components/portfolio/sections/contact-section';
++import { ExperienceSection } from '../components/portfolio/sections/experience-section';
++import { FooterSection } from '../components/portfolio/sections/footer-section';
++import { HeroSection } from '../components/portfolio/sections/hero-section';
++import { ProjectsSection } from '../components/portfolio/sections/projects-section';
++import { SkillsSection } from '../components/portfolio/sections/skills-section';
++
++export default function HomePage(): ReactElement {
++  const { profile, experience, projects, skills, contact, navigation } =
++    portfolioContent;
++
++  return (
++    <>
++      <PortfolioNav items={navigation} name={profile.name} />
++      <main>
++        <HeroSection profile={profile} />
++        <AboutSection profile={profile} />
++        <ExperienceSection experience={experience} />
++        <ProjectsSection projects={projects} />
++        <SkillsSection skills={skills} />
++        <ContactSection contact={contact} />
++      </main>
++      <FooterSection name={profile.name} />
++    </>
++  );
+ }
+diff --git a/apps/web/package.json b/apps/web/package.json
+index 3d88c70..2e89ce1 100644
+--- a/apps/web/package.json
++++ b/apps/web/package.json
+@@ -9,6 +9,7 @@
+   },
+   "dependencies": {
+     "@atlas/config": "workspace:*",
++    "@atlas/content": "workspace:*",
+     "@atlas/ui": "workspace:*",
+     "next": "^15.1.0",
+     "react": "^19.0.0",
+diff --git a/packages/content/index.ts b/packages/content/index.ts
+index cb0ff5c..c030446 100644
+--- a/packages/content/index.ts
++++ b/packages/content/index.ts
+@@ -1 +1,19 @@
+-export {};
++export {
++  contact,
++  experience,
++  navigation,
++  portfolioContent,
++  profile,
++  projects,
++  skills,
++  type ContactInfo,
++  type ExperienceEntry,
++  type NavItem,
++  type PortfolioContent,
++  type PortfolioProfile,
++  type ProjectEntry,
++  type ProjectLink,
++  type ProjectStatus,
++  type SkillCategory,
++  type SocialLink,
++} from '../../content/portfolio';
