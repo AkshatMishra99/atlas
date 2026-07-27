@@ -68,6 +68,41 @@ export const handbookContentRegistry = {
           description:
             'Primary interactive component for user actions and call-to-action hierarchy.',
         },
+        {
+          id: 'icon-button',
+          title: 'Icon Button',
+          href: '/components/icon-button',
+          description:
+            'Square icon-only button for compact actions with required aria-label.',
+        },
+        {
+          id: 'link',
+          title: 'Link',
+          href: '/components/link',
+          description:
+            'Token-driven navigation link with Next.js routing and external link support.',
+        },
+        {
+          id: 'badge',
+          title: 'Badge',
+          href: '/components/badge',
+          description:
+            'Non-interactive status label for metadata and semantic state.',
+        },
+        {
+          id: 'chip',
+          title: 'Chip',
+          href: '/components/chip',
+          description:
+            'Interactive filter or toggle control with selected state.',
+        },
+        {
+          id: 'divider',
+          title: 'Divider',
+          href: '/components/divider',
+          description:
+            'Visual separator with horizontal, vertical, and labeled options.',
+        },
       ],
     },
     {
