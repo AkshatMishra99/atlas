@@ -12,7 +12,8 @@
     "test": "turbo test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "clean": "turbo clean"
+    "clean": "turbo clean",
+    "env:validate": "pnpm --filter @atlas/config env:validate"
   },
   "devDependencies": {
     "eslint": "^9.17.0",

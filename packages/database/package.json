@@ -8,6 +8,10 @@
     ".": {
       "types": "./src/index.ts",
       "default": "./src/index.ts"
+    },
+    "./auth": {
+      "types": "./src/auth/index.ts",
+      "default": "./src/auth/index.ts"
     }
   },
   "scripts": {
@@ -16,10 +20,13 @@
     "lint": "node -e \"process.exit(0)\"",
     "db:generate": "node scripts/generate.mjs",
     "db:push": "node scripts/run-prisma.mjs db push",
-    "db:migrate": "node scripts/run-prisma.mjs migrate dev"
+    "db:migrate": "node scripts/run-prisma.mjs migrate dev",
+    "db:seed-admin": "node scripts/seed-admin.mjs"
   },
   "dependencies": {
-    "@prisma/client": "^6.12.0"
+    "@atlas/config": "workspace:*",
+    "@prisma/client": "^6.12.0",
+    "better-auth": "^1.6.25"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

@@ -1,8 +1,8 @@
 import { spawnSync } from 'node:child_process';
 
-import { loadDatabaseEnv } from './load-env.mjs';
+import { loadEnvFiles } from '../../config/env/scripts/load-env.mjs';
 
-loadDatabaseEnv();
+loadEnvFiles();
 
 if (!process.env.DATABASE_URL) {
   process.env.DATABASE_URL =

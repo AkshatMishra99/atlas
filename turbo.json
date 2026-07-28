@@ -1,9 +1,24 @@
 {
   "$schema": "https://turborepo.com/schema.json",
+  "globalEnv": [
+    "ATLAS_ENV",
+    "NODE_ENV",
+    "VERCEL_ENV"
+  ],
   "tasks": {
     "build": {
       "dependsOn": [
         "^build"
+      ],
+      "env": [
+        "DATABASE_URL",
+        "AUTH_SECRET",
+        "BETTER_AUTH_SECRET",
+        "BETTER_AUTH_URL",
+        "ADMIN_URL",
+        "ADMIN_EMAIL",
+        "ADMIN_PASSWORD",
+        "ADMIN_NAME"
       ],
       "outputs": [
         ".next/**",
@@ -12,7 +27,17 @@
     },
     "dev": {
       "cache": false,
-      "persistent": true
+      "persistent": true,
+      "env": [
+        "DATABASE_URL",
+        "AUTH_SECRET",
+        "BETTER_AUTH_SECRET",
+        "BETTER_AUTH_URL",
+        "ADMIN_URL",
+        "ADMIN_EMAIL",
+        "ADMIN_PASSWORD",
+        "ADMIN_NAME"
+      ]
     },
     "lint": {
       "dependsOn": [
@@ -27,6 +52,13 @@
     "test": {
       "dependsOn": [
         "^test"
+      ],
+      "env": [
+        "DATABASE_URL",
+        "AUTH_SECRET",
+        "BETTER_AUTH_SECRET",
+        "BETTER_AUTH_URL",
+        "ADMIN_URL"
       ]
     },
     "clean": {

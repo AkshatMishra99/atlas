@@ -24,6 +24,9 @@
       "@atlas/config/*": [
         "packages/config/*"
       ],
+      "@atlas/config/env": [
+        "packages/config/env/index.ts"
+      ],
       "@atlas/types/*": [
         "packages/types/*"
       ],

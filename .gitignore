@@ -16,6 +16,8 @@ coverage
 
 !.env.example
 
+!.env.*.example
+
 .vercel
 
 .DS_Store

@@ -32,6 +32,13 @@ export type {
   UpdateSkillInput,
 } from './dtos';
 export type {
+  AuthApplicationService,
+} from './application-services/auth.service';
+export {
+  AuthApplicationServiceImpl,
+  authApplicationService,
+} from './application-services/auth.service';
+export type {
   ContactApplicationService,
   ContactService,
   ExperienceApplicationService,
