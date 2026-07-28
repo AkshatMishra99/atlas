@@ -2,7 +2,9 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "noEmit": true,
-    "rootDir": "."
+    "rootDir": ".",
+    "allowJs": true,
+    "types": ["node"]
   },
-  "include": ["index.ts", "tailwind/**/*.ts"]
+  "include": ["index.ts", "env/**/*.ts", "env/scripts/**/*.mjs", "tailwind/**/*.ts"],
 }

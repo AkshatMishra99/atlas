@@ -7,30 +7,23 @@ Shared database layer for Project Atlas.
 This package owns:
 
 - Prisma schema and migrations (internal)
-- Database configuration helpers
-- Domain entities and service DTOs
 - Repository interfaces and Prisma-backed implementations
 - Domain services and application services
 
 Applications must not import Prisma types or the Prisma client. Data access flows through application services backed by domain services and repositories.
 
-## Environment
-
-| Variable | Purpose |
-|----------|---------|
-| `DATABASE_URL` | PostgreSQL connection string (Neon in production) |
-| `AUTH_SECRET` | Reserved for future admin authentication |
-
-Copy `.env.example` to `.env` at the repository root before running database commands locally.
+Environment configuration is centralized in `@atlas/config/env`. See **[`docs/environment.md`](../../docs/environment.md)** for setup and variable reference.
 
 ## Commands
 
 From the repository root:
 
 ```bash
+pnpm env:validate
 pnpm --filter @atlas/database db:generate
 pnpm --filter @atlas/database db:push
 pnpm --filter @atlas/database db:migrate
+pnpm --filter @atlas/database db:seed-admin
 ```
 
 ## Architecture

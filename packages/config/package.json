@@ -9,6 +9,14 @@
       "types": "./index.ts",
       "default": "./index.ts"
     },
+    "./env": {
+      "types": "./env/index.ts",
+      "default": "./env/index.ts"
+    },
+    "./env/load-env": {
+      "types": "./env/load-env.ts",
+      "default": "./env/load-env.ts"
+    },
     "./tailwind": {
       "types": "./tailwind/index.ts",
       "default": "./tailwind/index.ts"
@@ -16,11 +24,21 @@
     "./tailwind/styles.css": "./tailwind/styles.css",
     "./tailwind/postcss.config": "./tailwind/postcss.config.mjs"
   },
-  "scripts": {
-    "typecheck": "tsc --noEmit"
-  },
   "dependencies": {
     "@tailwindcss/postcss": "^4.1.11",
-    "tailwindcss": "^4.1.11"
+    "dotenv": "^16.6.1",
+    "tailwindcss": "^4.1.11",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.20.3",
+    "vitest": "^3.2.1"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "env:validate": "tsx env/scripts/validate-env.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
   }
 }

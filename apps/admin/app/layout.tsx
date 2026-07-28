@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
+import type { ReactElement } from 'react';
 
 import { atlasFontClassName, atlasThemeStylesheet } from '@atlas/ui';
+
+import { ThemeProvider } from '../components/theme/theme-provider';
 
 import './globals.css';
 
@@ -13,18 +16,19 @@ export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
-}>) {
+}>): ReactElement {
   return (
     <html
       lang="en"
-      data-theme="dark"
       className={atlasFontClassName}
       suppressHydrationWarning
     >
       <head>
         <style dangerouslySetInnerHTML={{ __html: atlasThemeStylesheet }} />
       </head>
-      <body suppressHydrationWarning>{children}</body>
+      <body className="bg-background-primary text-text-primary" suppressHydrationWarning>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

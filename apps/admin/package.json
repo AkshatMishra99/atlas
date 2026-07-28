@@ -11,6 +11,7 @@
     "@atlas/config": "workspace:*",
     "@atlas/database": "workspace:*",
     "@atlas/ui": "workspace:*",
+    "better-auth": "^1.6.25",
     "next": "^15.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

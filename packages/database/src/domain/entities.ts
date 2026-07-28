@@ -105,7 +105,10 @@ export interface Setting {
 
 export interface User {
   readonly id: string;
+  readonly name: string;
   readonly email: string;
+  readonly emailVerified: boolean;
+  readonly image: string | null;
   readonly createdAt: Date;
   readonly updatedAt: Date;
 }

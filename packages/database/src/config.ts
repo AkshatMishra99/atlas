@@ -1,27 +1,36 @@
+import {
+  getAdminSeedEnv,
+  getAuthEnv,
+  getDatabaseEnv,
+  isDatabaseConfigured,
+} from '@atlas/config/env';
+
 export interface DatabaseConfig {
   readonly url: string;
 }
 
-export function getDatabaseConfig(): DatabaseConfig {
-  const url = process.env.DATABASE_URL;
-
-  if (!url) {
-    throw new Error('DATABASE_URL environment variable is not set');
-  }
-
-  return { url };
-}
-
 export interface AuthConfig {
-  readonly secret: string | undefined;
+  readonly secret: string;
+  readonly baseUrl: string;
 }
 
-export function getAuthConfig(): AuthConfig {
+export function getDatabaseConfig(): DatabaseConfig {
+  const env = getDatabaseEnv();
+
   return {
-    secret: process.env.AUTH_SECRET,
+    url: env.url,
   };
 }
 
-export function isDatabaseConfigured(): boolean {
-  return Boolean(process.env.DATABASE_URL);
+export function getAuthConfig(): AuthConfig {
+  const env = getAuthEnv();
+
+  return {
+    secret: env.secret,
+    baseUrl: env.baseUrl,
+  };
 }
+
+export { isDatabaseConfigured, getAdminSeedEnv };
+
+export type { AdminSeedEnv } from '@atlas/config/env';
