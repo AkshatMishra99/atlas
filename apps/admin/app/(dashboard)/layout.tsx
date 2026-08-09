@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import type { ReactElement, ReactNode } from 'react';
 
+import { AdminProviders } from '../../components/providers';
 import { AdminShell } from '../../components/shell/admin-shell';
 import { getServerSession } from '../../lib/auth/session';
 
@@ -18,11 +19,13 @@ export default async function DashboardLayout({
   }
 
   return (
-    <AdminShell
-      userEmail={session.user.email}
-      userName={session.user.name}
-    >
-      {children}
-    </AdminShell>
+    <AdminProviders>
+      <AdminShell
+        userEmail={session.user.email}
+        userName={session.user.name}
+      >
+        {children}
+      </AdminShell>
+    </AdminProviders>
   );
 }

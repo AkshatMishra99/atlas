@@ -12,6 +12,7 @@ Unlike Architecture Decision Records (ADRs), which capture architectural decisio
 |-----------|---------|
 | Engineering Workflow | Sprint lifecycle, branching strategy, engineering process |
 | Component Architecture | Folder structure, public APIs, variants, styling, accessibility |
+| Admin Component Architecture | Reusable admin CMS framework, forms, tables, actions, validation |
 | Component Review Checklist | Pull request and engineering review checklist |
 | Component Testing | Testing strategy and quality gates |
 | Documentation Style | Formatting, templates, documentation conventions |
