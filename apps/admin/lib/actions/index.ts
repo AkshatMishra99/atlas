@@ -22,3 +22,4 @@ export type {
   DemoNotificationInput,
   DemoNotificationOutput,
 } from './demo-actions';
+export { getProfile, updateProfile } from './profile-actions';

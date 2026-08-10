@@ -15,3 +15,13 @@ export {
   sortDirectionSchema,
   sortSchema,
 } from './shared-schemas';
+export {
+  getProfileSchema,
+  optionalResourceUrlSchema,
+  resourceUrlSchema,
+  updateProfileSchema,
+} from './profile';
+export type {
+  GetProfileInput,
+  UpdateProfileFormInput,
+} from './profile';

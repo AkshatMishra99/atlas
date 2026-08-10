@@ -160,6 +160,14 @@ It demonstrates all reusable primitives with mock data and demo server actions. 
 
 ---
 
+## Reference Module
+
+The Profile module at `/dashboard/profile` is the first production content module and the reference vertical slice:
+
+UI → Server Actions → Zod → DTO → Application Service → Domain Service → Repository → Prisma
+
+---
+
 ## References
 
 - [EWO-PLATFORM-003](../ewos/PLATFORM/EWO-PLATFORM-003.md)

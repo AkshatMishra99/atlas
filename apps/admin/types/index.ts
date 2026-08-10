@@ -20,3 +20,4 @@ export type {
   AdminTableColumn,
   AdminTableSort,
 } from './table';
+export type { ProfileRecord } from './profile';

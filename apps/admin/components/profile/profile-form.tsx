@@ -1,0 +1,250 @@
+'use client';
+
+import { useState, type FormEvent, type ReactElement } from 'react';
+import { useRouter } from 'next/navigation';
+
+import { Button } from '@atlas/ui';
+import { Stack } from '@atlas/ui/layout';
+
+import {
+  FormActions,
+  FormHeader,
+  FormSection,
+  ImagePickerField,
+  TextField,
+  TextareaField,
+} from '../forms';
+import { useToast } from '../feedback/toast';
+import { LoadingButton } from '../loading';
+import { getProfile, isActionSuccess, updateProfile } from '../../lib/actions';
+import { getFirstFieldError } from '../../lib/validation';
+import type { ProfileRecord } from '../../types/profile';
+
+export interface ProfileFormProps {
+  readonly initialProfile: ProfileRecord;
+}
+
+export function ProfileForm({
+  initialProfile,
+}: ProfileFormProps): ReactElement {
+  const router = useRouter();
+  const { showToast } = useToast();
+
+  const [profile, setProfile] = useState<ProfileRecord>(initialProfile);
+  const [name, setName] = useState(initialProfile.name);
+  const [title, setTitle] = useState(initialProfile.title);
+  const [valueProposition, setValueProposition] = useState(
+    initialProfile.valueProposition,
+  );
+  const [summary, setSummary] = useState(initialProfile.summary);
+  const [location, setLocation] = useState(initialProfile.location);
+  const [resumeUrl, setResumeUrl] = useState(initialProfile.resumeUrl);
+  const [profileImage, setProfileImage] = useState(
+    initialProfile.profileImage ?? '',
+  );
+  const [fieldErrors, setFieldErrors] = useState<
+    Readonly<Record<string, readonly string[]>>
+  >({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isReloading, setIsReloading] = useState(false);
+
+  function applyProfile(next: ProfileRecord): void {
+    setProfile(next);
+    setName(next.name);
+    setTitle(next.title);
+    setValueProposition(next.valueProposition);
+    setSummary(next.summary);
+    setLocation(next.location);
+    setResumeUrl(next.resumeUrl);
+    setProfileImage(next.profileImage ?? '');
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
+    event.preventDefault();
+    setIsSubmitting(true);
+    setFieldErrors({});
+
+    const result = await updateProfile({
+      id: profile.id,
+      name,
+      title,
+      valueProposition,
+      summary,
+      location,
+      resumeUrl,
+      profileImage: profileImage.length > 0 ? profileImage : null,
+    });
+
+    if (!isActionSuccess(result)) {
+      setFieldErrors(result.error.fieldErrors ?? {});
+      showToast({
+        title: result.error.message,
+        variant: 'error',
+      });
+      setIsSubmitting(false);
+      return;
+    }
+
+    applyProfile(result.data);
+    showToast({
+      title: 'Profile saved',
+      description: 'Your portfolio profile has been updated.',
+      variant: 'success',
+    });
+    setIsSubmitting(false);
+    router.refresh();
+  }
+
+  async function handleReload(): Promise<void> {
+    setIsReloading(true);
+    setFieldErrors({});
+
+    const result = await getProfile({});
+
+    if (!isActionSuccess(result)) {
+      showToast({
+        title: result.error.message,
+        variant: 'error',
+      });
+      setIsReloading(false);
+      return;
+    }
+
+    applyProfile(result.data);
+    showToast({
+      title: 'Profile reloaded',
+      description: 'Latest values loaded from the database.',
+      variant: 'info',
+    });
+    setIsReloading(false);
+    router.refresh();
+  }
+
+  const updatedLabel = new Intl.DateTimeFormat(undefined, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(new Date(profile.updatedAt));
+
+  return (
+    <Stack gap={8}>
+      <FormHeader
+        actions={
+          <Button
+            disabled={isSubmitting || isReloading}
+            type="button"
+            variant="secondary"
+            onClick={() => {
+              void handleReload();
+            }}
+          >
+            {isReloading ? 'Reloading…' : 'Reload'}
+          </Button>
+        }
+        description="Edit the single portfolio profile used by Atlas CMS. Changes persist to PostgreSQL."
+        title="Profile"
+      />
+
+      <p className="text-sm text-text-secondary">
+        Last updated {updatedLabel}
+      </p>
+
+      <form noValidate onSubmit={(event) => void handleSubmit(event)}>
+        <Stack gap={6}>
+          <FormSection
+            description="Core identity fields shown across the portfolio."
+            title="Identity"
+          >
+            <div className="grid gap-4 md:grid-cols-2">
+              <TextField
+                required
+                autoComplete="name"
+                error={getFirstFieldError(fieldErrors, 'name')}
+                id="profile-name"
+                label="Name"
+                name="name"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+              />
+              <TextField
+                required
+                error={getFirstFieldError(fieldErrors, 'title')}
+                id="profile-title"
+                label="Title"
+                name="title"
+                value={title}
+                onChange={(event) => setTitle(event.target.value)}
+              />
+            </div>
+            <TextField
+              required
+              error={getFirstFieldError(fieldErrors, 'location')}
+              id="profile-location"
+              label="Location"
+              name="location"
+              value={location}
+              onChange={(event) => setLocation(event.target.value)}
+            />
+          </FormSection>
+
+          <FormSection
+            description="Narrative content that describes your professional positioning."
+            title="Narrative"
+          >
+            <TextareaField
+              required
+              error={getFirstFieldError(fieldErrors, 'valueProposition')}
+              id="profile-value-proposition"
+              label="Value proposition"
+              name="valueProposition"
+              rows={3}
+              value={valueProposition}
+              onChange={(event) => setValueProposition(event.target.value)}
+            />
+            <TextareaField
+              required
+              error={getFirstFieldError(fieldErrors, 'summary')}
+              id="profile-summary"
+              label="Summary"
+              name="summary"
+              rows={6}
+              value={summary}
+              onChange={(event) => setSummary(event.target.value)}
+            />
+          </FormSection>
+
+          <FormSection
+            description="Links and media references. Image upload arrives with the media module."
+            title="Links & media"
+          >
+            <TextField
+              required
+              error={getFirstFieldError(fieldErrors, 'resumeUrl')}
+              id="profile-resume-url"
+              label="Resume URL"
+              name="resumeUrl"
+              placeholder="/resume.pdf"
+              type="text"
+              value={resumeUrl}
+              onChange={(event) => setResumeUrl(event.target.value)}
+            />
+            <ImagePickerField
+              description="Avatar / profile image URL. Upload support ships with the media module."
+              error={getFirstFieldError(fieldErrors, 'profileImage')}
+              id="profile-image"
+              label="Avatar / profile image"
+              name="profileImage"
+              value={profileImage}
+              onChange={setProfileImage}
+            />
+          </FormSection>
+
+          <FormActions>
+            <LoadingButton loading={isSubmitting} type="submit">
+              Save profile
+            </LoadingButton>
+          </FormActions>
+        </Stack>
+      </form>
+    </Stack>
+  );
+}
