@@ -23,3 +23,10 @@ export type {
   DemoNotificationOutput,
 } from './demo-actions';
 export { getProfile, updateProfile } from './profile-actions';
+export {
+  createExperience,
+  deleteExperience,
+  getExperience,
+  getExperiences,
+  updateExperience,
+} from './experience-actions';

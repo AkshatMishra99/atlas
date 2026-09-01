@@ -1,4 +1,4 @@
-import type { ZodSchema } from 'zod';
+import type { ZodTypeAny, output as ZodOutput } from 'zod';
 
 import type { ActionError, ActionResult } from '../../types/actions';
 import { mapZodIssuesToFieldErrors } from '../validation/field-errors';
@@ -49,9 +49,9 @@ export function notFoundFailure(
   });
 }
 
-export function createAction<TInput, TOutput>(
-  schema: ZodSchema<TInput>,
-  handler: (input: TInput) => Promise<TOutput>,
+export function createAction<TSchema extends ZodTypeAny, TOutput>(
+  schema: TSchema,
+  handler: (input: ZodOutput<TSchema>) => Promise<TOutput>,
 ): (input: unknown) => Promise<ActionResult<TOutput>> {
   return async (input: unknown): Promise<ActionResult<TOutput>> => {
     const parsed = schema.safeParse(input);

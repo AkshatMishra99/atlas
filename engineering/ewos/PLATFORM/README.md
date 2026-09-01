@@ -13,3 +13,4 @@ Engineering Work Orders for platform governance, documentation, tooling, and cro
 | [EWO-PLATFORM-002](./EWO-PLATFORM-002.md) | Authentication & Admin Platform Shell | Complete |
 | [EWO-PLATFORM-003](./EWO-PLATFORM-003.md) | Content Management Foundation | Complete |
 | [EWO-PLATFORM-004](./EWO-PLATFORM-004.md) | Profile Management | Complete |
+| [EWO-PLATFORM-005](./EWO-PLATFORM-005.md) | Experience Management | Complete |
