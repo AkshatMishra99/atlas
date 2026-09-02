@@ -26,3 +26,5 @@ export type {
   ExperienceRecord,
 } from './experience';
 export { EXPERIENCE_EMPLOYMENT_TYPES } from './experience';
+export type { ProjectRecord, ProjectStatus } from './project';
+export { PROJECT_STATUSES } from './project';
