@@ -39,3 +39,17 @@ export type {
   GetExperiencesInput,
   UpdateExperienceFormInput,
 } from './experience';
+export {
+  createProjectSchema,
+  deleteProjectSchema,
+  getProjectSchema,
+  getProjectsSchema,
+  updateProjectSchema,
+} from './project';
+export type {
+  CreateProjectFormInput,
+  DeleteProjectInput,
+  GetProjectInput,
+  GetProjectsInput,
+  UpdateProjectFormInput,
+} from './project';

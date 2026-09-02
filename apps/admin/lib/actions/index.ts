@@ -30,3 +30,10 @@ export {
   getExperiences,
   updateExperience,
 } from './experience-actions';
+export {
+  createProject,
+  deleteProject,
+  getProject,
+  getProjects,
+  updateProject,
+} from './project-actions';
