@@ -1,0 +1,538 @@
+/*
+ * Night Transit Network: the public portfolio's own world.
+ * Scoped to apps/web; the admin keeps the shared Atlas tokens.
+ * Selectors outrank the injected Atlas theme block (:root / [data-theme]).
+ */
+
+/* Night network (default) */
+html:root {
+  --color-background-primary: #070b16;
+  --color-background-secondary: #0a1020;
+  --color-background-tertiary: #0e1528;
+  --color-surface-primary: #0b1223;
+  --color-surface-secondary: #101930;
+  --color-surface-elevated: #111b33;
+  --color-surface-hover: #16223d;
+  --color-border-subtle: rgba(150, 175, 230, 0.1);
+  --color-border-default: rgba(150, 175, 230, 0.17);
+  --color-border-strong: rgba(150, 175, 230, 0.3);
+  --color-text-primary: #eef3ff;
+  --color-text-secondary: #b0bbd6;
+  --color-text-muted: #8290b0;
+  --color-text-inverse: #04101a;
+  --color-accent-primary: #3ee6ff;
+  --color-accent-solid: #3ee6ff;
+  --color-accent-solid-hover: #8af1ff;
+  --color-accent-contrast: #04101a;
+  --color-accent-subtle: rgba(62, 230, 255, 0.12);
+
+  --line-cyan: #3ee6ff;
+  --line-magenta: #ff5bdc;
+  --line-amber: #ffb547;
+  --line-lime: #b6ff5c;
+  --line-violet: #a594ff;
+  --line-rest: #34405e;
+
+  --transit-station: #070b16;
+  --transit-grid: #1b2744;
+  --transit-grid-opacity: 0.35;
+  --transit-line-glow: 0.16;
+  --transit-grid-line: rgba(120, 150, 220, 0.07);
+  --transit-grid-lit: rgba(62, 230, 255, 0.55);
+  --transit-glow: rgba(62, 230, 255, 0.1);
+  --transit-tile-hi: rgba(170, 195, 255, 0.12);
+  --transit-tile-lo: rgba(0, 0, 0, 0.6);
+  --transit-tile-face: #18274f;
+  --transit-tile-shadow: rgba(0, 0, 0, 0.8);
+
+  --mx: 72vw;
+  --my: 32vh;
+}
+
+/* Daytime network map */
+html:root[data-theme='light'] {
+  --color-background-primary: #eef2f7;
+  --color-background-secondary: #f6f8fb;
+  --color-background-tertiary: #e4e9f1;
+  --color-surface-primary: #ffffff;
+  --color-surface-secondary: #f1f4f9;
+  --color-surface-elevated: #ffffff;
+  --color-surface-hover: #e9eef6;
+  --color-border-subtle: #dde4ee;
+  --color-border-default: #ccd5e3;
+  --color-border-strong: #a7b3c7;
+  --color-text-primary: #0a1124;
+  --color-text-secondary: #36415a;
+  --color-text-muted: #59657f;
+  --color-text-inverse: #ffffff;
+  --color-accent-primary: #0a7a9f;
+  --color-accent-solid: #0a1124;
+  --color-accent-solid-hover: #1c2742;
+  --color-accent-contrast: #ffffff;
+  --color-accent-subtle: rgba(8, 145, 178, 0.1);
+
+  --line-cyan: #0891b2;
+  --line-magenta: #c026d3;
+  --line-amber: #d97706;
+  --line-lime: #4d7c0f;
+  --line-violet: #6d4fd8;
+  --line-rest: #c3ccda;
+
+  --transit-station: #ffffff;
+  --transit-grid: #c9d3e2;
+  --transit-grid-opacity: 0.18;
+  --transit-line-glow: 0.07;
+  --transit-grid-line: rgba(10, 17, 36, 0.055);
+  --transit-grid-lit: rgba(8, 145, 178, 0.45);
+  --transit-glow: rgba(8, 145, 178, 0.08);
+  --transit-tile-hi: rgba(255, 255, 255, 0.95);
+  --transit-tile-lo: rgba(10, 17, 36, 0.09);
+  --transit-tile-face: #ffffff;
+  --transit-tile-shadow: rgba(10, 17, 36, 0.2);
+}
+
+html {
+  background-color: var(--color-background-primary);
+}
+
+body {
+  background-color: transparent;
+}
+
+/* ---------- Pointer-lit map grid ---------- */
+
+.transit-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--color-background-primary);
+}
+
+.transit-field-base,
+.transit-field-lit {
+  position: absolute;
+  inset: 0;
+  background-size: 56px 56px;
+  background-position: -1px -1px;
+}
+
+.transit-field-base {
+  /* Every cell is a low raised tile: a seam, a lit top-left lip, a shaded bottom-right lip. */
+  background-image:
+    linear-gradient(to right, var(--transit-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--transit-grid-line) 1px, transparent 1px),
+    linear-gradient(to right, transparent 1px, var(--transit-tile-hi) 1px, var(--transit-tile-hi) 2px, transparent 2px),
+    linear-gradient(to bottom, transparent 1px, var(--transit-tile-hi) 1px, var(--transit-tile-hi) 2px, transparent 2px),
+    linear-gradient(to left, var(--transit-tile-lo) 1px, transparent 1px),
+    linear-gradient(to top, var(--transit-tile-lo) 1px, transparent 1px),
+    linear-gradient(160deg, var(--transit-tile-hi), transparent 55%);
+  mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+}
+
+.transit-field-lit {
+  background-image:
+    radial-gradient(480px circle at var(--mx) var(--my), var(--transit-glow), transparent 70%);
+  background-size: 100% 100%;
+  background-position: 0 0;
+  opacity: 0;
+  transition: opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-pointer='live'] .transit-field-lit {
+  opacity: 1;
+}
+
+/* Tiles near the pointer rise out of the floor (drawn on a canvas, fine pointers only). */
+.transit-field-tiles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Cursor ring (native cursor stays visible) ---------- */
+
+.transit-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  display: none;
+  will-change: transform;
+}
+
+html[data-pointer='live'] .transit-cursor {
+  display: block;
+}
+
+.transit-cursor-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--color-accent-primary);
+  border-radius: 9999px;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  transition:
+    opacity 200ms ease-out,
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    width 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms ease-out;
+}
+
+.transit-cursor[data-visible='true'] .transit-cursor-ring {
+  opacity: 0.85;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Snapped: the ring takes the target's own box (size + radius set inline). */
+.transit-cursor[data-active='true'] .transit-cursor-ring {
+  opacity: 1;
+  background-color: var(--color-accent-subtle);
+}
+
+.transit-cursor[data-pressed='true'] .transit-cursor-ring {
+  transform: translate(-50%, -50%) scale(0.94);
+}
+
+/* ---------- Live network scene ---------- */
+
+.transit-scene-fallback {
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
+}
+
+.transit-scene[data-live='true'] .transit-scene-fallback {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 700ms;
+}
+
+.transit-scene canvas {
+  animation: transit-fade-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes transit-fade-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.transit-label {
+  display: block;
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  white-space: pre;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  background: color-mix(in oklab, var(--color-background-primary) 78%, transparent);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 4px;
+  padding: 4px 6px;
+  pointer-events: auto;
+  transition: color 160ms ease-out, border-color 160ms ease-out;
+}
+
+.transit-label:hover,
+.transit-label:focus-visible {
+  color: var(--color-text-primary);
+  border-color: var(--color-accent-primary);
+  outline: none;
+}
+
+.transit-map-station:hover text,
+.transit-map-station:focus-visible text {
+  fill: var(--color-text-primary);
+}
+
+.transit-map-station:focus-visible {
+  outline: none;
+}
+
+.transit-map-station:focus-visible circle {
+  stroke: var(--color-accent-primary);
+}
+
+/* ---------- Current stop: "you are here" on a short line ---------- */
+
+.current-stop {
+  position: relative;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-subtle);
+  background: color-mix(in srgb, var(--color-surface-primary) 78%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+/* the rail joining the three stops */
+.current-stop::before {
+  content: '';
+  position: absolute;
+  left: 25px;
+  top: 30px;
+  bottom: 30px;
+  width: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(to bottom, var(--line-cyan) 0%, var(--line-rest) 45%);
+}
+
+.current-stop-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 14px 4.75rem 1fr;
+  align-items: baseline;
+  column-gap: 14px;
+  animation: stop-arrive 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(120ms + var(--i, 0) * 110ms);
+}
+
+.current-stop-dot {
+  align-self: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--transit-station);
+  border: 3px solid var(--line-rest);
+  z-index: 1;
+}
+
+.current-stop-row[data-first] .current-stop-dot {
+  border-color: var(--line-cyan);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--line-cyan) 18%, transparent);
+}
+
+.current-stop-label {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.current-stop-value {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+.current-stop-row[data-first] .current-stop-value {
+  font-family: var(--font-family-heading);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.current-stop-detail {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes stop-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 479px) {
+  .current-stop-row {
+    grid-template-columns: 14px 1fr;
+  }
+
+  .current-stop-label {
+    grid-column: 2;
+  }
+
+  .current-stop-value {
+    grid-column: 2;
+  }
+}
+
+/* ---------- Map key: each line is a button that lights it ---------- */
+
+.map-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border-subtle);
+  background: color-mix(in srgb, var(--color-surface-primary) 70%, transparent);
+  font-size: 13px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    color 180ms ease-out,
+    border-color 180ms ease-out,
+    background-color 180ms ease-out;
+}
+
+.map-key-swatch {
+  width: 16px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--line-rest);
+  transition: background-color 180ms ease-out;
+}
+
+.map-key:hover,
+.map-key[data-on] {
+  color: var(--color-text-primary);
+  border-color: color-mix(in srgb, var(--line) 55%, transparent);
+}
+
+.map-key[data-on] .map-key-swatch,
+.map-key:hover .map-key-swatch {
+  background: var(--line);
+}
+
+.map-key[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--line) 14%, transparent);
+}
+
+.map-key:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Lines: grey at rest, ink only where it matters now ---------- */
+
+.roundel {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--transit-station);
+  border: 3px solid var(--line-rest);
+  transition: border-color 220ms ease-out;
+}
+
+.roundel[data-lit],
+.station:is(:hover, :focus-within, :target, [data-current]) .roundel {
+  border-color: var(--line, var(--line-cyan));
+}
+
+.station {
+  --line-live: var(--line-rest);
+}
+
+.station:is(:hover, :focus-within, :target, [data-current]) {
+  --line-live: var(--line);
+}
+
+.ink-live {
+  transition:
+    background-color 220ms ease-out,
+    border-color 220ms ease-out,
+    color 220ms ease-out;
+}
+
+.route {
+  --route-progress: 0;
+  position: relative;
+}
+
+.route-rail {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 11px;
+  width: 4px;
+  border-radius: 9999px;
+  background: var(--line-rest);
+  overflow: hidden;
+}
+
+.route-rail::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent-primary);
+  transform-origin: top;
+  transform: scaleY(var(--route-progress));
+}
+
+/* The train riding the route: where the visitor is now. */
+.route-marker {
+  position: absolute;
+  left: 13px;
+  top: calc(6px + (100% - 12px) * var(--route-progress));
+  width: 10px;
+  height: 26px;
+  margin: -13px 0 0 -5px;
+  border-radius: 9999px;
+  background: var(--color-accent-primary);
+  box-shadow: 0 0 0 4px var(--color-accent-subtle), 0 0 22px var(--color-accent-primary);
+}
+
+.station-sign {
+  transition:
+    border-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.station:is(:hover, :focus-within, :target) .station-sign {
+  border-color: color-mix(in oklab, var(--line, var(--line-cyan)) 70%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--line, var(--line-cyan)) 35%, transparent),
+    0 18px 50px -24px var(--line, var(--line-cyan));
+}
+
+.skill-line > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 4px;
+  background: var(--line-live);
+  transition: background-color 220ms ease-out;
+}
+
+.skill-line > li:first-child::before {
+  left: 7px;
+  border-radius: 9999px 0 0 9999px;
+}
+
+.skill-line > li:last-child::before {
+  right: auto;
+  width: 7px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transit-scene canvas,
+  .current-stop-row {
+    animation: none;
+  }
+
+  .route-rail::after {
+    transform: none;
+  }
+
+  .route-marker {
+    display: none;
+  }
+}

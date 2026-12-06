@@ -1,10 +1,9 @@
-import type { ReactElement } from 'react';
+import type { CSSProperties, ReactElement } from 'react';
 
-import type { ProjectEntry, ProjectStatus } from '@atlas/content';
-import { Badge, Link, Text } from '@atlas/ui';
-import { Panel } from '@atlas/ui';
-import { Cluster, Container, Grid, Section, Stack } from '@atlas/ui/layout';
+import type { ProjectEntry, ProjectLink, ProjectStatus } from '@atlas/content';
+import { Container, Section } from '@atlas/ui/layout';
 
+import { lineCssVar, linesForTags, TRANSIT_LINES } from '../../transit/network-model';
 import { SectionHeading } from '../section-heading';
 
 interface ProjectsSectionProps {
@@ -12,41 +11,40 @@ interface ProjectsSectionProps {
 }
 
 const statusLabels: Record<ProjectStatus, string> = {
-  active: 'Active',
-  completed: 'Completed',
-  archived: 'Archived',
+  active: 'In service',
+  completed: 'Shipped',
+  archived: 'Retired',
 };
 
-const statusVariants: Record<
-  ProjectStatus,
-  'primary' | 'success' | 'neutral'
-> = {
-  active: 'primary',
-  completed: 'success',
-  archived: 'neutral',
-};
+/** Only links that exist are shown; an empty GitHub/Demo field is not news to a visitor. */
+function collectLinks(project: ProjectEntry): readonly ProjectLink[] {
+  const links: ProjectLink[] = [];
 
-interface ProjectLinkFieldProps {
-  readonly label: string;
-  readonly href?: string | undefined;
+  if (project.githubUrl) {
+    links.push({ label: 'Source', href: project.githubUrl });
+  }
+
+  if (project.demoUrl) {
+    links.push({ label: 'Live demo', href: project.demoUrl });
+  }
+
+  const seen = new Set<string>();
+
+  return [...links, ...(project.links ?? [])].filter((link) => {
+    const key = link.href.replace(/\/+$/, '');
+
+    if (seen.has(key) || seen.has(link.label)) {
+      return false;
+    }
+
+    seen.add(key);
+    seen.add(link.label);
+    return true;
+  });
 }
 
-function ProjectLinkField({
-  label,
-  href,
-}: ProjectLinkFieldProps): ReactElement {
-  return (
-    <Stack gap={1}>
-      <Text variant="xs">{label}</Text>
-      {href ? (
-        <Link external href={href} variant="primary">
-          {href.replace(/^https?:\/\//, '')}
-        </Link>
-      ) : (
-        <Text variant="xs">Not available</Text>
-      )}
-    </Stack>
-  );
+function lineName(id: string): string {
+  return TRANSIT_LINES.find((line) => line.id === id)?.name ?? id;
 }
 
 export function ProjectsSection({
@@ -60,92 +58,105 @@ export function ProjectsSection({
       space="section"
     >
       <Container padding={8} width="hero">
-        <Stack gap={12}>
+        <div className="flex flex-col gap-12">
           <SectionHeading
-            description="Production systems spanning government platforms, enterprise SaaS, and personal engineering projects."
+            description="Interchanges on the network: production systems where the lines meet, from a national ID platform to multi-tenant SaaS."
             id="projects-heading"
-            label="Projects"
             title="Things I've built"
           />
 
-          <Grid columns={3} gap={6}>
-            {projects.map((project) => (
-              <Panel className="flex h-full flex-col" key={project.id}>
-                <div
-                  aria-hidden="true"
-                  className="mx-4 mt-4 flex h-32 items-center justify-center rounded-lg border border-dashed border-border-subtle bg-surface-secondary"
+          <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {projects.map((project, index) => {
+              const links = collectLinks(project);
+              const lines = linesForTags(project.technologies);
+              const ink = lineCssVar(lines[0] ?? 'frontend');
+              const featured = index === 0;
+
+              return (
+                <li
+                  className={`station scroll-mt-28 ${featured ? 'md:col-span-2' : ''}`}
+                  id={`station-${project.id}`}
+                  key={project.id}
+                  style={{ '--line': `var(${ink})` } as CSSProperties}
                 >
-                  <Text variant="xs">Screenshot placeholder</Text>
-                </div>
-
-                <Panel.Header>
-                  <Stack gap={2}>
-                    <Cluster align="center" gap={2} justify="between">
-                      <Panel.Title>{project.name}</Panel.Title>
-                      <Badge
-                        size="sm"
-                        variant={statusVariants[project.status]}
+                  <article
+                    className={`station-sign relative flex h-full flex-col overflow-hidden rounded-lg border border-border-subtle bg-surface-primary/85 backdrop-blur-sm ${featured ? 'md:grid md:grid-cols-12' : ''}`}
+                  >
+                    <div className={`flex flex-col gap-4 p-6 md:p-8 ${featured ? 'md:col-span-7' : 'flex-1'}`}>
+                      <h3
+                        className={`font-heading font-semibold tracking-tight text-text-primary ${featured ? 'text-3xl md:text-4xl' : 'text-2xl'}`}
                       >
-                        {statusLabels[project.status]}
-                      </Badge>
-                    </Cluster>
-                  </Stack>
-                </Panel.Header>
+                        {project.name}
+                      </h3>
+                      <div className="flex items-center justify-between gap-3 text-xs text-text-muted">
+                        <span className="flex items-center gap-1.5">
+                          {lines.map((line) => (
+                            <span
+                              aria-hidden="true"
+                              className="roundel"
+                              key={line}
+                              style={{ '--line': `var(${lineCssVar(line)})` } as CSSProperties}
+                              title={lineName(line)}
+                            />
+                          ))}
+                          <span className="sr-only">
+                            On the {lines.map(lineName).join(', ')}
+                          </span>
+                        </span>
+                        <span className="rounded-full border border-border-subtle px-2.5 py-0.5 font-medium">
+                          {statusLabels[project.status]}
+                        </span>
+                      </div>
 
-                <Panel.Content className="flex-1">
-                  <Stack gap={4}>
-                    <Text variant="sm">{project.description}</Text>
+                      <p className="max-w-[60ch] text-base leading-relaxed text-text-secondary">
+                        {project.description}
+                      </p>
 
-                    <Stack gap={2}>
-                      <Text variant="xs">Key contributions</Text>
-                      <Stack as="ul" gap={1}>
+                      {links.length > 0 ? (
+                        <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
+                          {links.map((link) => (
+                            <a
+                              className="text-sm font-medium text-accent-primary underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
+                              href={link.href}
+                              key={`${link.label}-${link.href}`}
+                              rel="noreferrer"
+                              target="_blank"
+                            >
+                              {link.label}<svg aria-hidden="true" className="ml-1 inline size-3" fill="none" viewBox="0 0 12 12"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" /></svg>
+                            </a>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
+
+                    <div
+                      className={`flex flex-col gap-5 border-t border-border-subtle bg-surface-secondary/50 p-6 md:p-8 ${featured ? 'md:col-span-5 md:border-l md:border-t-0' : ''}`}
+                    >
+                      <ul className="flex flex-col gap-2.5">
                         {project.contributions.map((contribution) => (
-                          <li key={contribution}>
-                            <Text variant="xs">{contribution}</Text>
+                          <li className="flex gap-3 text-sm leading-relaxed text-text-secondary" key={contribution}>
+                            <span aria-hidden="true" className="ink-live mt-2 size-1.5 shrink-0 rounded-full bg-[var(--line-live)]" />
+                            <span>{contribution}</span>
                           </li>
                         ))}
-                      </Stack>
-                    </Stack>
-
-                    <Cluster gap={2}>
-                      {project.technologies.map((tech) => (
-                        <Badge key={tech} size="sm" variant="neutral">
-                          {tech}
-                        </Badge>
-                      ))}
-                    </Cluster>
-                  </Stack>
-                </Panel.Content>
-
-                <Panel.Footer>
-                  <Stack gap={4}>
-                    <Grid columns={2} gap={4}>
-                      <ProjectLinkField
-                        href={project.githubUrl}
-                        label="GitHub"
-                      />
-                      <ProjectLinkField href={project.demoUrl} label="Demo" />
-                    </Grid>
-                    {project.links && project.links.length > 0 ? (
-                      <Cluster gap={4}>
-                        {project.links.map((link) => (
-                          <Link
-                            external
-                            href={link.href}
-                            key={link.label}
-                            variant="primary"
+                      </ul>
+                      <ul aria-label="Technologies" className="mt-auto flex flex-wrap gap-2">
+                        {project.technologies.map((tech) => (
+                          <li
+                            className="rounded-sm border border-border-subtle bg-surface-primary px-2 py-1 text-xs text-text-secondary"
+                            key={tech}
                           >
-                            {link.label}
-                          </Link>
+                            {tech}
+                          </li>
                         ))}
-                      </Cluster>
-                    ) : null}
-                  </Stack>
-                </Panel.Footer>
-              </Panel>
-            ))}
-          </Grid>
-        </Stack>
+                      </ul>
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </Container>
     </Section>
   );

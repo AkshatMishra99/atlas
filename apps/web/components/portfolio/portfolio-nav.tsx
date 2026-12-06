@@ -152,15 +152,16 @@ export function PortfolioNav({
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border-subtle bg-surface-primary/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 border-b border-border-subtle bg-background-primary/70 backdrop-blur-md">
       <Container padding={6} width="hero">
         <nav aria-label="Primary">
           <Cluster align="center" justify="between">
             <Link
-              className="font-heading text-base font-semibold no-underline hover:no-underline"
+              className="inline-flex items-center gap-2.5 font-heading text-base font-semibold no-underline hover:no-underline"
               href="#hero"
               variant="inherit"
             >
+              <span aria-hidden="true" className="roundel [--line:var(--line-cyan)]" data-lit="" />
               {name}
             </Link>
 
