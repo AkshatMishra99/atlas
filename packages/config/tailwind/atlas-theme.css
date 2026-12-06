@@ -4,6 +4,7 @@
   --color-background-tertiary: var(--color-background-tertiary);
 
   --color-surface-primary: var(--color-surface-primary);
+  --color-surface-secondary: var(--color-surface-secondary);
   --color-surface-elevated: var(--color-surface-elevated);
   --color-surface-hover: var(--color-surface-hover);
 
@@ -19,6 +20,10 @@
   --color-accent-primary: var(--color-accent-primary);
   --color-accent-secondary: var(--color-accent-secondary);
   --color-accent-purple: var(--color-accent-purple);
+  --color-accent-solid: var(--color-accent-solid);
+  --color-accent-solid-hover: var(--color-accent-solid-hover);
+  --color-accent-contrast: var(--color-accent-contrast);
+  --color-accent-subtle: var(--color-accent-subtle);
 
   --color-success: var(--color-success);
   --color-warning: var(--color-warning);

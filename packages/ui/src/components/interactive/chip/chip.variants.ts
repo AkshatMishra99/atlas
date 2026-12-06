@@ -32,12 +32,12 @@ export const chipVariants = cva(
         variant: 'filled',
         selected: false,
         className:
-          'bg-surface-elevated text-text-primary hover:bg-surface-hover active:bg-surface-elevated',
+          'bg-surface-secondary text-text-primary hover:bg-surface-hover active:bg-surface-secondary',
       },
       {
         variant: 'filled',
         selected: true,
-        className: 'bg-accent-primary text-text-inverse hover:bg-accent-secondary',
+        className: 'bg-accent-solid text-accent-contrast hover:bg-accent-solid-hover',
       },
       {
         variant: 'outlined',
@@ -49,7 +49,7 @@ export const chipVariants = cva(
         variant: 'outlined',
         selected: true,
         className:
-          'border-accent-primary bg-transparent text-accent-primary hover:bg-surface-hover',
+          'border-accent-primary bg-accent-subtle text-accent-primary hover:bg-surface-hover',
       },
     ],
     defaultVariants: {

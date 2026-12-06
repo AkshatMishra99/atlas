@@ -10,9 +10,9 @@ export interface RadiusTokens {
 export const radius = {
   none: '0',
   sm: '6px',
-  md: '12px',
-  lg: '20px',
-  xl: '24px',
+  md: '8px',
+  lg: '12px',
+  xl: '16px',
   full: '9999px',
 } as const satisfies RadiusTokens;
 

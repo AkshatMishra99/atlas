@@ -85,10 +85,10 @@ export function AdminTable<T extends { readonly id: string }>({
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-border-subtle">
+    <div className="overflow-x-auto rounded-lg border border-border-subtle bg-surface-primary shadow-sm">
       <table className="min-w-full border-collapse text-left text-sm">
         <caption className="sr-only">{caption}</caption>
-        <thead className="bg-surface-secondary">
+        <thead className="border-b border-border-subtle bg-surface-secondary">
           <tr>
             {columns.map((column) => {
               const isSorted = sort?.columnId === column.id;
@@ -101,7 +101,7 @@ export function AdminTable<T extends { readonly id: string }>({
               return (
                 <th
                   className={cn(
-                    'px-4 py-3 font-medium text-text-secondary',
+                    'h-10 px-4 text-xs font-medium text-text-muted',
                     column.className,
                   )}
                   key={column.id}
@@ -132,7 +132,7 @@ export function AdminTable<T extends { readonly id: string }>({
               );
             })}
             {actions.length > 0 ? (
-              <th className="px-4 py-3 font-medium text-text-secondary" scope="col">
+              <th className="h-10 px-4 text-xs font-medium text-text-muted" scope="col">
                 Actions
               </th>
             ) : null}
@@ -142,7 +142,7 @@ export function AdminTable<T extends { readonly id: string }>({
           {sortedRows.map((row) => (
             <tr
               className={cn(
-                'border-t border-border-subtle',
+                'border-t border-border-subtle transition-colors duration-fast first:border-t-0 hover:bg-surface-hover/60 motion-reduce:transition-none',
                 focusedRowId === row.id ? 'bg-surface-secondary' : undefined,
               )}
               key={row.id}

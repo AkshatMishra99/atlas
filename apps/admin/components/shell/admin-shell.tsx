@@ -16,16 +16,12 @@ export function AdminHeader({
   userName,
 }: AdminHeaderProps): ReactElement {
   return (
-    <header className="border-b border-border-subtle bg-background-secondary px-6 py-4">
+    <header className="sticky top-0 z-30 border-b border-border-subtle bg-background-primary/85 px-6 py-3 backdrop-blur-md">
       <Inline align="center" className="w-full" justify="between">
-        <Stack gap={1}>
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-text-secondary">
-            Project Atlas
-          </p>
-          <p className="text-sm font-semibold text-text-primary">
-            Administration Platform
-          </p>
-        </Stack>
+        <p className="font-heading text-sm font-semibold text-text-primary lg:hidden">
+          Atlas Admin
+        </p>
+        <span aria-hidden="true" className="hidden lg:block" />
 
         <Inline align="center" gap={4}>
           <AdminThemeToggle />
@@ -57,22 +53,28 @@ export function AdminShell({
 }: AdminShellProps): ReactElement {
   return (
     <div className="flex min-h-screen bg-background-primary">
-      <aside className="hidden w-64 shrink-0 border-r border-border-subtle bg-background-secondary px-4 py-6 lg:block">
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 border-r border-border-subtle bg-background-secondary px-3 py-5 lg:block">
         <Stack gap={6}>
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-text-secondary">
-              Navigation
-            </p>
-            <div className="mt-4">
-              <AdminSidebar />
-            </div>
+          <div className="flex items-center gap-2.5 px-3">
+            <span
+              aria-hidden="true"
+              className="flex size-7 items-center justify-center rounded-md bg-accent-solid font-heading text-sm font-bold text-accent-contrast shadow-sm"
+            >
+              A
+            </span>
+            <span className="font-heading text-sm font-semibold text-text-primary">
+              Atlas Admin
+            </span>
           </div>
+          <AdminSidebar />
         </Stack>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <AdminHeader userEmail={userEmail} userName={userName} />
-        <main className="flex-1 px-6 py-8">{children}</main>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-8 lg:px-10">
+          {children}
+        </main>
       </div>
     </div>
   );

@@ -6,16 +6,41 @@ import { cn } from '@atlas/ui';
 
 import { useToast, type ToastVariant } from './toast-provider';
 
-const variantClassNames: Record<ToastVariant, string> = {
-  success:
-    'border border-border-subtle border-l-4 border-l-success bg-surface-primary',
-  error:
-    'border border-border-subtle border-l-4 border-l-danger bg-surface-primary',
-  warning:
-    'border border-border-subtle border-l-4 border-l-warning bg-surface-primary',
-  info:
-    'border border-border-subtle border-l-4 border-l-accent-primary bg-surface-primary',
+const variantIconClassNames: Record<ToastVariant, string> = {
+  success: 'bg-success/14 text-success',
+  error: 'bg-danger/14 text-danger',
+  warning: 'bg-warning/16 text-warning',
+  info: 'bg-accent-subtle text-accent-primary',
 };
+
+function ToastIcon({ variant }: { readonly variant: ToastVariant }): ReactElement {
+  const path =
+    variant === 'success'
+      ? 'M5 10.5l3 3 7-7'
+      : variant === 'info'
+        ? 'M10 9v5M10 6.5v.01'
+        : 'M10 6v5M10 14v.01';
+
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        'flex size-6 shrink-0 items-center justify-center rounded-full',
+        variantIconClassNames[variant],
+      )}
+    >
+      <svg className="size-3.5" fill="none" viewBox="0 0 20 20">
+        <path
+          d={path}
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2.2"
+        />
+      </svg>
+    </span>
+  );
+}
 
 export function ToastViewport(): ReactElement {
   const { toasts, dismissToast } = useToast();
@@ -29,15 +54,13 @@ export function ToastViewport(): ReactElement {
     >
       {toasts.map((toast) => (
         <div
-          className={cn(
-            'pointer-events-auto w-full max-w-sm rounded-lg border p-4 shadow-md',
-            variantClassNames[toast.variant],
-          )}
+          className="pointer-events-auto w-full max-w-sm rounded-lg border border-border-subtle bg-surface-elevated p-4 shadow-lg"
           key={toast.id}
           role="status"
         >
-          <div className="flex items-start justify-between gap-3">
-            <div>
+          <div className="flex items-start gap-3">
+            <ToastIcon variant={toast.variant} />
+            <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold">{toast.title}</p>
               {toast.description ? (
                 <p className="mt-1 text-sm text-text-secondary">

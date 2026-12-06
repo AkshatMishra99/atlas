@@ -21,7 +21,7 @@ export function PageError({
   return (
     <section
       aria-labelledby="page-error-heading"
-      className="mx-auto max-w-xl rounded-lg border border-border-subtle bg-surface-primary p-8"
+      className="mx-auto max-w-xl rounded-lg border border-border-subtle bg-surface-primary p-8 shadow-sm"
     >
       <Stack gap={4}>
         <Stack gap={2}>

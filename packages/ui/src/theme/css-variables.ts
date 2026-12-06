@@ -1,14 +1,9 @@
-import {
-  darkTheme,
-  lightSemanticColorOverrides,
-  type SemanticColorOverrides,
-  type Theme,
-} from './themes';
+import { darkTheme, lightTheme, type Theme } from './themes';
 
 type CssVariableMap = Readonly<Record<string, string>>;
 
-function flattenLeafMap(
-  values: Readonly<Record<string, string | number>>,
+function flattenLeafMap<T extends { readonly [K in keyof T]: string | number }>(
+  values: T,
   prefix: string,
 ): Record<string, string> {
   return Object.fromEntries(
@@ -58,29 +53,6 @@ export function themeToCssVariables(theme: Theme): CssVariableMap {
   };
 }
 
-export function semanticColorOverridesToCssVariables(
-  overrides: SemanticColorOverrides,
-): CssVariableMap {
-  const variables: Record<string, string> = {};
-
-  if (overrides.background) {
-    Object.assign(
-      variables,
-      flattenLeafMap(overrides.background, 'color-background'),
-    );
-  }
-
-  if (overrides.surface) {
-    Object.assign(variables, flattenLeafMap(overrides.surface, 'color-surface'));
-  }
-
-  if (overrides.text) {
-    Object.assign(variables, flattenLeafMap(overrides.text, 'color-text'));
-  }
-
-  return variables;
-}
-
 export function generateCssVariableBlock(
   variables: CssVariableMap,
   selector: string,
@@ -94,9 +66,11 @@ export function generateCssVariableBlock(
 
 export const darkThemeCssVariables = themeToCssVariables(darkTheme);
 
-export const lightThemeCssVariables = semanticColorOverridesToCssVariables(
-  lightSemanticColorOverrides,
-);
+/** Only the values that differ by theme; type, spacing and motion stay in :root. */
+export const lightThemeCssVariables: CssVariableMap = {
+  ...colorsToCssVariables(lightTheme.colors),
+  ...flattenLeafMap(lightTheme.shadows, 'shadow'),
+};
 
 export const darkThemeCssBlock = generateCssVariableBlock(
   darkThemeCssVariables,
