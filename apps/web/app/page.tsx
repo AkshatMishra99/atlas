@@ -1,6 +1,5 @@
 import type { ReactElement } from 'react';
 
-import { portfolioContent } from '@atlas/content';
 
 import { PortfolioNav } from '../components/portfolio/portfolio-nav';
 import { AboutSection } from '../components/portfolio/sections/about-section';
@@ -11,10 +10,14 @@ import { HeroSection } from '../components/portfolio/sections/hero-section';
 import { ProjectsSection } from '../components/portfolio/sections/projects-section';
 import { SkillsSection } from '../components/portfolio/sections/skills-section';
 import { PointerLayer } from '../components/transit/pointer-layer';
+import { getPortfolioContent } from '../lib/portfolio-content';
 
-export default function HomePage(): ReactElement {
+/** Rebuilt in the background at most hourly; admin saves refresh it immediately. */
+export const revalidate = 3600;
+
+export default async function HomePage(): Promise<ReactElement> {
   const { profile, experience, projects, skills, contact, navigation } =
-    portfolioContent;
+    await getPortfolioContent();
 
   return (
     <>

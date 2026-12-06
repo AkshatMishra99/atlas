@@ -15,6 +15,7 @@ export const SKILL_CATEGORIES = [
   'Frontend',
   'Backend',
   'Database',
+  'Cloud',
   'Architecture',
   'DevOps',
   'Testing',

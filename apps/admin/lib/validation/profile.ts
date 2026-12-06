@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { textListSchema } from './shared-schemas';
+
 const requiredText = (label: string, max: number) =>
   z
     .string()
@@ -52,6 +54,15 @@ export const updateProfileSchema = z.object({
   location: requiredText('Location', 160),
   resumeUrl: resourceUrlSchema,
   profileImage: optionalResourceUrlSchema,
+  introduction: z
+    .string()
+    .trim()
+    .max(1000, 'Introduction must be 1000 characters or fewer')
+    .optional()
+    .transform((value) => value ?? ''),
+  coreExpertise: textListSchema('Core expertise', { split: 'commas', maxItems: 20, maxLength: 80 }),
+  careerHighlights: textListSchema('Career highlights', { split: 'lines', maxItems: 12, maxLength: 300 }),
+  technologies: textListSchema('Technologies', { split: 'commas', maxItems: 60, maxLength: 80 }),
 });
 
 export type GetProfileInput = z.infer<typeof getProfileSchema>;
@@ -65,4 +76,8 @@ export interface UpdateProfileFormInput {
   readonly location: string;
   readonly resumeUrl: string;
   readonly profileImage: string | null;
+  readonly introduction?: string;
+  readonly coreExpertise?: readonly string[] | string;
+  readonly careerHighlights?: readonly string[] | string;
+  readonly technologies?: readonly string[] | string;
 }

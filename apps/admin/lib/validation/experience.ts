@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { EXPERIENCE_EMPLOYMENT_TYPES } from '../../types/experience';
 import { optionalResourceUrlSchema } from './profile';
+import { textListSchema } from './shared-schemas';
 
 const requiredText = (label: string, max: number) =>
   z
@@ -102,6 +103,7 @@ const experienceFieldsSchema = z.object({
   endDate: optionalIsoDateSchema,
   current: z.boolean(),
   summary: requiredText('Summary', 5000),
+  achievements: textListSchema('Achievements', { split: 'lines', maxItems: 20, maxLength: 400 }),
   displayOrder: z.coerce
     .number({ invalid_type_error: 'Display order must be a number' })
     .int('Display order must be a whole number')

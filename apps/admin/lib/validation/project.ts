@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { PROJECT_STATUSES } from '../../types/project';
 import { optionalResourceUrlSchema } from './profile';
-import { slugSchema } from './shared-schemas';
+import { slugSchema, textListSchema } from './shared-schemas';
 
 const requiredText = (label: string, max: number) =>
   z
@@ -107,6 +107,7 @@ const projectFieldsSchema = z.object({
   demoUrl: optionalResourceUrlSchema,
   thumbnail: optionalResourceUrlSchema,
   techStack: stringListSchema('Technologies'),
+  highlights: textListSchema('Highlights', { split: 'lines', maxItems: 12, maxLength: 400 }),
   status: z.enum(PROJECT_STATUSES, {
     errorMap: () => ({ message: 'Select a valid status' }),
   }),

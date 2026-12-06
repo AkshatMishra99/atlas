@@ -1,11 +1,19 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
-import {
-  createAction,
-  isActionFailure,
-  isActionSuccess,
-} from '../action-result';
+const { getServerSession } = vi.hoisted(() => ({
+  getServerSession: vi.fn(),
+}));
+
+vi.mock('../../auth/session', () => ({ getServerSession }));
+vi.mock('../../portfolio/revalidate', () => ({ revalidatePortfolio: vi.fn() }));
+
+import { isActionFailure, isActionSuccess } from '../action-result';
+import { createAction } from '../create-action';
+
+beforeEach(() => {
+  getServerSession.mockResolvedValue({ user: { id: 'admin' } });
+});
 
 describe('createAction', () => {
   const schema = z.object({
@@ -31,6 +39,28 @@ describe('createAction', () => {
       expect(result.error.code).toBe('VALIDATION');
       expect(result.error.fieldErrors?.name?.[0]).toBe('Name is required');
     }
+  });
+
+  it('refuses to run without an admin session', async () => {
+    getServerSession.mockResolvedValue(null);
+    const handler = vi.fn(async (input: { name: string }) => input);
+    const action = createAction(schema, handler);
+    const result = await action({ name: 'Atlas' });
+
+    expect(handler).not.toHaveBeenCalled();
+    expect(isActionFailure(result)).toBe(true);
+    if (isActionFailure(result)) {
+      expect(result.error.code).toBe('UNAUTHORIZED');
+    }
+  });
+
+  it('treats a failing session lookup as signed out', async () => {
+    getServerSession.mockRejectedValue(new Error('auth backend down'));
+    const handler = vi.fn(async (input: { name: string }) => input);
+    const result = await createAction(schema, handler)({ name: 'Atlas' });
+
+    expect(handler).not.toHaveBeenCalled();
+    expect(isActionFailure(result) && result.error.code).toBe('UNAUTHORIZED');
   });
 
   it('returns internal failure for unexpected errors', async () => {

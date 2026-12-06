@@ -108,6 +108,10 @@ export function toDomainProfile(record: PrismaProfile): Profile {
     resumeUrl: record.resumeUrl,
     profileImage: record.profileImage,
     coverImage: record.coverImage,
+    introduction: record.introduction,
+    coreExpertise: parseStringArray(record.coreExpertise),
+    careerHighlights: parseStringArray(record.careerHighlights),
+    technologies: parseStringArray(record.technologies),
     createdAt: record.createdAt,
     updatedAt: record.updatedAt,
   };
@@ -130,6 +134,10 @@ export function toPrismaProfileCreate(input: CreateProfileInput) {
     resumeUrl: input.resumeUrl,
     profileImage: input.profileImage ?? null,
     coverImage: input.coverImage ?? null,
+    introduction: input.introduction ?? '',
+    coreExpertise: [...(input.coreExpertise ?? [])],
+    careerHighlights: [...(input.careerHighlights ?? [])],
+    technologies: [...(input.technologies ?? [])],
   };
 }
 
@@ -164,6 +172,18 @@ export function toPrismaProfileUpdate(input: UpdateProfileInput) {
       ? { profileImage: input.profileImage }
       : {}),
     ...(input.coverImage !== undefined ? { coverImage: input.coverImage } : {}),
+    ...(input.introduction !== undefined
+      ? { introduction: input.introduction }
+      : {}),
+    ...(input.coreExpertise !== undefined
+      ? { coreExpertise: [...input.coreExpertise] }
+      : {}),
+    ...(input.careerHighlights !== undefined
+      ? { careerHighlights: [...input.careerHighlights] }
+      : {}),
+    ...(input.technologies !== undefined
+      ? { technologies: [...input.technologies] }
+      : {}),
   };
 }
 
@@ -180,6 +200,7 @@ export function toDomainExperience(record: PrismaExperience): Experience {
     endDate: record.endDate,
     current: record.current,
     summary: record.summary,
+    achievements: parseStringArray(record.achievements),
     displayOrder: record.displayOrder,
     createdAt: record.createdAt,
     updatedAt: record.updatedAt,
@@ -198,6 +219,7 @@ export function toPrismaExperienceCreate(input: CreateExperienceInput) {
     endDate: input.endDate ?? null,
     current: input.current ?? false,
     summary: input.summary,
+    achievements: [...(input.achievements ?? [])],
     displayOrder: input.displayOrder ?? 0,
   };
 }
@@ -220,6 +242,9 @@ export function toPrismaExperienceUpdate(input: UpdateExperienceInput) {
     ...(input.endDate !== undefined ? { endDate: input.endDate } : {}),
     ...(input.current !== undefined ? { current: input.current } : {}),
     ...(input.summary !== undefined ? { summary: input.summary } : {}),
+    ...(input.achievements !== undefined
+      ? { achievements: [...input.achievements] }
+      : {}),
     ...(input.displayOrder !== undefined
       ? { displayOrder: input.displayOrder }
       : {}),
@@ -244,6 +269,7 @@ export function toDomainProject(record: PrismaProject): Project {
     thumbnail: record.thumbnail,
     gallery: parseStringArray(record.gallery),
     techStack: parseStringArray(record.techStack),
+    highlights: parseStringArray(record.highlights),
     status: record.status as ProjectStatus,
     featured: record.featured,
     featuredOrder: record.featuredOrder,
@@ -273,6 +299,7 @@ export function toPrismaProjectCreate(
     thumbnail: input.thumbnail ?? null,
     gallery: [...(input.gallery ?? [])],
     techStack: [...(input.techStack ?? [])],
+    highlights: [...(input.highlights ?? [])],
     status: (input.status ?? 'active') as PrismaProjectStatus,
     featured: input.featured ?? false,
     featuredOrder: input.featuredOrder ?? null,
@@ -307,6 +334,9 @@ export function toPrismaProjectUpdate(input: UpdateProjectInput) {
     ...(input.gallery !== undefined ? { gallery: [...input.gallery] } : {}),
     ...(input.techStack !== undefined
       ? { techStack: [...input.techStack] }
+      : {}),
+    ...(input.highlights !== undefined
+      ? { highlights: [...input.highlights] }
       : {}),
     ...(input.status !== undefined
       ? { status: input.status as PrismaProjectStatus }

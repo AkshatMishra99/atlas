@@ -42,6 +42,16 @@ export function ProfileForm({
   const [profileImage, setProfileImage] = useState(
     initialProfile.profileImage ?? '',
   );
+  const [introduction, setIntroduction] = useState(initialProfile.introduction);
+  const [coreExpertise, setCoreExpertise] = useState(
+    initialProfile.coreExpertise.join(', '),
+  );
+  const [careerHighlights, setCareerHighlights] = useState(
+    initialProfile.careerHighlights.join('\n'),
+  );
+  const [technologies, setTechnologies] = useState(
+    initialProfile.technologies.join(', '),
+  );
   const [fieldErrors, setFieldErrors] = useState<
     Readonly<Record<string, readonly string[]>>
   >({});
@@ -57,6 +67,10 @@ export function ProfileForm({
     setLocation(next.location);
     setResumeUrl(next.resumeUrl);
     setProfileImage(next.profileImage ?? '');
+    setIntroduction(next.introduction);
+    setCoreExpertise(next.coreExpertise.join(', '));
+    setCareerHighlights(next.careerHighlights.join('\n'));
+    setTechnologies(next.technologies.join(', '));
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
@@ -73,6 +87,10 @@ export function ProfileForm({
       location,
       resumeUrl,
       profileImage: profileImage.length > 0 ? profileImage : null,
+      introduction,
+      coreExpertise,
+      careerHighlights,
+      technologies,
     });
 
     if (!isActionSuccess(result)) {
@@ -209,6 +227,52 @@ export function ProfileForm({
               rows={6}
               value={summary}
               onChange={(event) => setSummary(event.target.value)}
+            />
+            <TextareaField
+              description="Opening line of the About section, in your own voice."
+              error={getFirstFieldError(fieldErrors, 'introduction')}
+              id="profile-introduction"
+              label="Introduction"
+              name="introduction"
+              rows={3}
+              value={introduction}
+              onChange={(event) => setIntroduction(event.target.value)}
+            />
+          </FormSection>
+
+          <FormSection
+            description="Shown in the About section of the portfolio."
+            title="Expertise"
+          >
+            <TextareaField
+              description="Comma-separated, e.g. Frontend architecture, Design systems."
+              error={getFirstFieldError(fieldErrors, 'coreExpertise')}
+              id="profile-core-expertise"
+              label="Core expertise"
+              name="coreExpertise"
+              rows={2}
+              value={coreExpertise}
+              onChange={(event) => setCoreExpertise(event.target.value)}
+            />
+            <TextareaField
+              description="One per line."
+              error={getFirstFieldError(fieldErrors, 'careerHighlights')}
+              id="profile-career-highlights"
+              label="Career highlights"
+              name="careerHighlights"
+              rows={5}
+              value={careerHighlights}
+              onChange={(event) => setCareerHighlights(event.target.value)}
+            />
+            <TextareaField
+              description="Comma-separated."
+              error={getFirstFieldError(fieldErrors, 'technologies')}
+              id="profile-technologies"
+              label="Technologies I work with"
+              name="technologies"
+              rows={3}
+              value={technologies}
+              onChange={(event) => setTechnologies(event.target.value)}
             />
           </FormSection>
 

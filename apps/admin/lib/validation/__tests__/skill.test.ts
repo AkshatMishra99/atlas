@@ -167,7 +167,7 @@ describe('createSkillSchema', () => {
   it('rejects an invalid category', () => {
     const result = createSkillSchema.safeParse({
       ...validCreateInput,
-      category: 'Cloud',
+      category: 'Astrology',
     });
 
     expect(result.success).toBe(false);

@@ -15,6 +15,8 @@ export {
   sortDirectionSchema,
   sortSchema,
 } from './shared-schemas';
+export { getContactSchema, saveContactSchema } from './contact';
+export type { GetContactInput, SaveContactFormInput } from './contact';
 export {
   getProfileSchema,
   optionalResourceUrlSchema,

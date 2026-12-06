@@ -21,6 +21,7 @@ export type {
   AdminTableSort,
 } from './table';
 export type { ProfileRecord } from './profile';
+export type { ContactRecord } from './contact';
 export type {
   ExperienceEmploymentType,
   ExperienceRecord,

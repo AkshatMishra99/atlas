@@ -22,6 +22,7 @@ export const SKILL_CATEGORIES = [
   'Frontend',
   'Backend',
   'Database',
+  'Cloud',
   'Architecture',
   'DevOps',
   'Testing',
@@ -48,6 +49,11 @@ export interface Profile {
   readonly resumeUrl: string;
   readonly profileImage: string | null;
   readonly coverImage: string | null;
+  /** Short first-person introduction shown at the top of About. */
+  readonly introduction: string;
+  readonly coreExpertise: readonly string[];
+  readonly careerHighlights: readonly string[];
+  readonly technologies: readonly string[];
   readonly createdAt: Date;
   readonly updatedAt: Date;
 }
@@ -64,6 +70,7 @@ export interface Experience {
   readonly endDate: Date | null;
   readonly current: boolean;
   readonly summary: string;
+  readonly achievements: readonly string[];
   readonly displayOrder: number;
   readonly createdAt: Date;
   readonly updatedAt: Date;
@@ -86,6 +93,8 @@ export interface Project {
   readonly thumbnail: string | null;
   readonly gallery: readonly string[];
   readonly techStack: readonly string[];
+  /** Key contributions, one line each, shown on the project card. */
+  readonly highlights: readonly string[];
   readonly status: ProjectStatus;
   readonly featured: boolean;
   readonly featuredOrder: number | null;

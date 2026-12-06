@@ -22,6 +22,10 @@ export interface CreateProfileInput {
   readonly resumeUrl: string;
   readonly profileImage?: string | null;
   readonly coverImage?: string | null;
+  readonly introduction?: string;
+  readonly coreExpertise?: readonly string[];
+  readonly careerHighlights?: readonly string[];
+  readonly technologies?: readonly string[];
 }
 
 export interface UpdateProfileInput {
@@ -40,6 +44,10 @@ export interface UpdateProfileInput {
   readonly resumeUrl?: string;
   readonly profileImage?: string | null;
   readonly coverImage?: string | null;
+  readonly introduction?: string;
+  readonly coreExpertise?: readonly string[];
+  readonly careerHighlights?: readonly string[];
+  readonly technologies?: readonly string[];
 }
 
 export interface CreateExperienceInput {
@@ -53,6 +61,7 @@ export interface CreateExperienceInput {
   readonly endDate?: Date | null;
   readonly current?: boolean;
   readonly summary: string;
+  readonly achievements?: readonly string[];
   readonly displayOrder?: number;
 }
 
@@ -67,6 +76,7 @@ export interface UpdateExperienceInput {
   readonly endDate?: Date | null;
   readonly current?: boolean;
   readonly summary?: string;
+  readonly achievements?: readonly string[];
   readonly displayOrder?: number;
 }
 
@@ -86,6 +96,7 @@ export interface CreateProjectInput {
   readonly thumbnail?: string | null;
   readonly gallery?: readonly string[];
   readonly techStack?: readonly string[];
+  readonly highlights?: readonly string[];
   readonly status?: ProjectStatus;
   readonly featured?: boolean;
   readonly featuredOrder?: number | null;
@@ -109,6 +120,7 @@ export interface UpdateProjectInput {
   readonly thumbnail?: string | null;
   readonly gallery?: readonly string[];
   readonly techStack?: readonly string[];
+  readonly highlights?: readonly string[];
   readonly status?: ProjectStatus;
   readonly featured?: boolean;
   readonly featuredOrder?: number | null;
