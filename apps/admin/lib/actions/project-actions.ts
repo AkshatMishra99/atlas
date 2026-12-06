@@ -17,7 +17,7 @@ import {
   type CreateProjectFormInput,
   type UpdateProjectFormInput,
 } from '../validation/project';
-import { createAction } from './action-result';
+import { createAction, createMutationAction } from './create-action';
 
 function toProjectRecord(project: Project): ProjectRecord {
   return {
@@ -37,6 +37,7 @@ function toProjectRecord(project: Project): ProjectRecord {
     thumbnail: project.thumbnail,
     gallery: [...project.gallery],
     techStack: [...project.techStack],
+    highlights: [...project.highlights],
     status: project.status,
     featured: project.featured,
     featuredOrder: project.featuredOrder,
@@ -65,6 +66,7 @@ function toProjectWriteInput(
     demoUrl: input.demoUrl,
     thumbnail: input.thumbnail,
     techStack: input.techStack,
+    highlights: input.highlights,
     status: input.status,
     featured: input.featured,
     featuredOrder: input.featuredOrder,
@@ -114,7 +116,7 @@ export const getProject = createAction(
 /**
  * Creates a new Project record.
  */
-export const createProject = createAction(
+export const createProject = createMutationAction(
   createProjectSchema,
   async (input): Promise<ProjectRecord> => {
     const created = await projectApplicationService.create(
@@ -128,7 +130,7 @@ export const createProject = createAction(
 /**
  * Updates an existing Project record.
  */
-export const updateProject = createAction(
+export const updateProject = createMutationAction(
   updateProjectSchema,
   async (input): Promise<ProjectRecord> => {
     const existing = await projectApplicationService.getById(input.id);
@@ -150,7 +152,7 @@ export const updateProject = createAction(
 /**
  * Deletes a Project record after existence is confirmed.
  */
-export const deleteProject = createAction(
+export const deleteProject = createMutationAction(
   deleteProjectSchema,
   async (input): Promise<{ readonly id: string }> => {
     const existing = await projectApplicationService.getById(input.id);

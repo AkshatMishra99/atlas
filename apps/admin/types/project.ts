@@ -23,6 +23,7 @@ export interface ProjectRecord {
   readonly thumbnail: string | null;
   readonly gallery: readonly string[];
   readonly techStack: readonly string[];
+  readonly highlights: readonly string[];
   readonly status: ProjectStatus;
   readonly featured: boolean;
   readonly featuredOrder: number | null;

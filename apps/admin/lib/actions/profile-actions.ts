@@ -8,7 +8,7 @@ import {
 
 import type { ProfileRecord } from '../../types/profile';
 import { getProfileSchema, updateProfileSchema } from '../validation/profile';
-import { createAction } from './action-result';
+import { createAction, createMutationAction } from './create-action';
 
 function toProfileRecord(profile: Profile): ProfileRecord {
   return {
@@ -20,6 +20,10 @@ function toProfileRecord(profile: Profile): ProfileRecord {
     location: profile.location,
     resumeUrl: profile.resumeUrl,
     profileImage: profile.profileImage,
+    introduction: profile.introduction,
+    coreExpertise: [...profile.coreExpertise],
+    careerHighlights: [...profile.careerHighlights],
+    technologies: [...profile.technologies],
     updatedAt: profile.updatedAt.toISOString(),
   };
 }
@@ -59,7 +63,7 @@ export const getProfile = createAction(
 /**
  * Updates the existing Profile. Create/delete are intentionally unsupported.
  */
-export const updateProfile = createAction(
+export const updateProfile = createMutationAction(
   updateProfileSchema,
   async (input): Promise<ProfileRecord> => {
     const existing = await profileApplicationService.getById(input.id);
@@ -76,6 +80,10 @@ export const updateProfile = createAction(
       location: input.location,
       resumeUrl: input.resumeUrl,
       profileImage: input.profileImage ?? null,
+      introduction: input.introduction,
+      coreExpertise: input.coreExpertise,
+      careerHighlights: input.careerHighlights,
+      technologies: input.technologies,
     };
 
     const updated = await profileApplicationService.update(

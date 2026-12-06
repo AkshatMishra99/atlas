@@ -90,6 +90,9 @@ export function ProjectForm({
   const [techStack, setTechStack] = useState(
     toListInput(initialProject?.techStack ?? []),
   );
+  const [highlights, setHighlights] = useState(
+    (initialProject?.highlights ?? []).join('\n'),
+  );
   const [status, setStatus] = useState<ProjectStatus>(
     initialProject?.status ?? 'active',
   );
@@ -126,6 +129,7 @@ export function ProjectForm({
       demoUrl: demoUrl.length > 0 ? demoUrl : null,
       thumbnail: thumbnail.length > 0 ? thumbnail : null,
       techStack,
+      highlights,
       status,
       featured,
       featuredOrder: featured ? featuredOrder : '',
@@ -308,6 +312,16 @@ export function ProjectForm({
               rows={3}
               value={techStack}
               onChange={(event) => setTechStack(event.target.value)}
+            />
+            <TextareaField
+              description="One per line: what you built or changed. Shown on the project card; if empty, the card shows the business impact instead."
+              error={getFirstFieldError(fieldErrors, 'highlights')}
+              id="project-highlights"
+              label="Highlights"
+              name="highlights"
+              rows={5}
+              value={highlights}
+              onChange={(event) => setHighlights(event.target.value)}
             />
           </FormSection>
 

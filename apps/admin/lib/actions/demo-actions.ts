@@ -2,7 +2,7 @@
 
 import { z } from 'zod';
 
-import { createAction } from './action-result';
+import { createAction } from './create-action';
 
 const demoNotificationSchema = z.object({
   message: z.string().min(1, 'Message is required').max(200),

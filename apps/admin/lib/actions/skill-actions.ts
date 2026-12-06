@@ -18,7 +18,7 @@ import {
   type CreateSkillFormInput,
   type UpdateSkillFormInput,
 } from '../validation/skill';
-import { createAction } from './action-result';
+import { createAction, createMutationAction } from './create-action';
 
 function toSkillRecord(skill: Skill): SkillRecord {
   return {
@@ -94,7 +94,7 @@ export const getSkill = createAction(
 /**
  * Creates a new Skill record.
  */
-export const createSkill = createAction(
+export const createSkill = createMutationAction(
   createSkillSchema,
   async (input): Promise<SkillRecord> => {
     const created = await skillApplicationService.create(toSkillWriteInput(input));
@@ -105,7 +105,7 @@ export const createSkill = createAction(
 /**
  * Updates an existing Skill record.
  */
-export const updateSkill = createAction(
+export const updateSkill = createMutationAction(
   updateSkillSchema,
   async (input): Promise<SkillRecord> => {
     const existing = await skillApplicationService.getById(input.id);
@@ -124,7 +124,7 @@ export const updateSkill = createAction(
 /**
  * Updates a skill's display order.
  */
-export const reorderSkill = createAction(
+export const reorderSkill = createMutationAction(
   reorderSkillSchema,
   async (input): Promise<SkillRecord> => {
     const existing = await skillApplicationService.getById(input.id);
@@ -145,7 +145,7 @@ export const reorderSkill = createAction(
 /**
  * Deletes a Skill record after existence is confirmed.
  */
-export const deleteSkill = createAction(
+export const deleteSkill = createMutationAction(
   deleteSkillSchema,
   async (input): Promise<{ readonly id: string }> => {
     const existing = await skillApplicationService.getById(input.id);

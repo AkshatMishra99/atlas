@@ -82,6 +82,10 @@ model Profile {
   resumeUrl        String
   profileImage     String?
   coverImage       String?
+  introduction     String   @default("")
+  coreExpertise    Json     @default("[]")
+  careerHighlights Json     @default("[]")
+  technologies     Json     @default("[]")
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 }
@@ -98,6 +102,7 @@ model Experience {
   endDate        DateTime?
   current        Boolean        @default(false)
   summary        String
+  achievements   Json           @default("[]")
   displayOrder   Int            @default(0)
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
@@ -120,6 +125,7 @@ model Project {
   thumbnail      String?
   gallery        Json          @default("[]")
   techStack      Json          @default("[]")
+  highlights     Json          @default("[]")
   status         ProjectStatus @default(active)
   featured       Boolean       @default(false)
   featuredOrder  Int?
@@ -188,6 +194,7 @@ enum SkillCategory {
   Frontend
   Backend
   Database
+  Cloud
   Architecture
   DevOps
   Testing

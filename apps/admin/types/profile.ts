@@ -11,5 +11,9 @@ export interface ProfileRecord {
   readonly location: string;
   readonly resumeUrl: string;
   readonly profileImage: string | null;
+  readonly introduction: string;
+  readonly coreExpertise: readonly string[];
+  readonly careerHighlights: readonly string[];
+  readonly technologies: readonly string[];
   readonly updatedAt: string;
 }

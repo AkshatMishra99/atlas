@@ -82,6 +82,9 @@ export function ExperienceForm({
   const [endDate, setEndDate] = useState(initialExperience?.endDate ?? '');
   const [current, setCurrent] = useState(initialExperience?.current ?? false);
   const [summary, setSummary] = useState(initialExperience?.summary ?? '');
+  const [achievements, setAchievements] = useState(
+    (initialExperience?.achievements ?? []).join('\n'),
+  );
   const [displayOrder, setDisplayOrder] = useState(
     String(initialExperience?.displayOrder ?? defaultDisplayOrder),
   );
@@ -102,6 +105,7 @@ export function ExperienceForm({
       endDate: current ? '' : endDate,
       current,
       summary,
+      achievements,
       displayOrder,
     };
   }
@@ -271,6 +275,16 @@ export function ExperienceForm({
               rows={5}
               value={summary}
               onChange={(event) => setSummary(event.target.value)}
+            />
+            <TextareaField
+              description="One per line. Shown as bullet points under this role on the portfolio."
+              error={getFirstFieldError(fieldErrors, 'achievements')}
+              id="experience-achievements"
+              label="Achievements"
+              name="achievements"
+              rows={5}
+              value={achievements}
+              onChange={(event) => setAchievements(event.target.value)}
             />
             <TextareaField
               description="Comma-separated list of technologies."

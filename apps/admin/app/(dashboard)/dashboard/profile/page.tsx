@@ -3,15 +3,16 @@ import type { ReactElement } from 'react';
 
 import { EmptyState } from '../../../../components/feedback';
 import { PageError } from '../../../../components/feedback/errors';
+import { ContactForm } from '../../../../components/profile/contact-form';
 import { ProfileForm } from '../../../../components/profile/profile-form';
-import { getProfile, isActionSuccess } from '../../../../lib/actions';
+import { getContact, getProfile, isActionSuccess } from '../../../../lib/actions';
 
 export const metadata: Metadata = {
   title: 'Profile — Atlas Admin',
 };
 
 export default async function ProfilePage(): Promise<ReactElement> {
-  const result = await getProfile({});
+  const [result, contactResult] = await Promise.all([getProfile({}), getContact({})]);
 
   if (!isActionSuccess(result)) {
     if (result.error.code === 'NOT_FOUND') {
@@ -34,5 +35,14 @@ export default async function ProfilePage(): Promise<ReactElement> {
     );
   }
 
-  return <ProfileForm initialProfile={result.data} />;
+  return (
+    <div className="flex flex-col gap-12">
+      <ProfileForm initialProfile={result.data} />
+      {isActionSuccess(contactResult) ? (
+        <ContactForm initialContact={contactResult.data} />
+      ) : (
+        <PageError message={contactResult.error.message} title="Unable to load contact details" />
+      )}
+    </div>
+  );
 }

@@ -17,7 +17,7 @@ import {
   type CreateExperienceFormInput,
   type UpdateExperienceFormInput,
 } from '../validation/experience';
-import { createAction } from './action-result';
+import { createAction, createMutationAction } from './create-action';
 
 function toIsoDate(date: Date): string {
   const year = date.getUTCFullYear();
@@ -43,6 +43,7 @@ function toExperienceRecord(experience: Experience): ExperienceRecord {
     endDate: experience.endDate ? toIsoDate(experience.endDate) : null,
     current: experience.current,
     summary: experience.summary,
+    achievements: [...experience.achievements],
     displayOrder: experience.displayOrder,
     createdAt: experience.createdAt.toISOString(),
     updatedAt: experience.updatedAt.toISOString(),
@@ -66,6 +67,7 @@ function toExperienceWriteInput(
         : parseIsoDate(input.endDate),
     current: input.current,
     summary: input.summary,
+    achievements: input.achievements,
     displayOrder: input.displayOrder,
   };
 }
@@ -111,7 +113,7 @@ export const getExperience = createAction(
 /**
  * Creates a new Experience record.
  */
-export const createExperience = createAction(
+export const createExperience = createMutationAction(
   createExperienceSchema,
   async (input): Promise<ExperienceRecord> => {
     const created = await experienceApplicationService.create(
@@ -125,7 +127,7 @@ export const createExperience = createAction(
 /**
  * Updates an existing Experience record.
  */
-export const updateExperience = createAction(
+export const updateExperience = createMutationAction(
   updateExperienceSchema,
   async (input): Promise<ExperienceRecord> => {
     const existing = await experienceApplicationService.getById(input.id);
@@ -147,7 +149,7 @@ export const updateExperience = createAction(
 /**
  * Deletes an Experience record after existence is confirmed.
  */
-export const deleteExperience = createAction(
+export const deleteExperience = createMutationAction(
   deleteExperienceSchema,
   async (input): Promise<{ readonly id: string }> => {
     const existing = await experienceApplicationService.getById(input.id);

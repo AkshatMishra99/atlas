@@ -21,7 +21,8 @@
     "db:generate": "node scripts/generate.mjs",
     "db:push": "node scripts/run-prisma.mjs db push",
     "db:migrate": "node scripts/run-prisma.mjs migrate dev",
-    "db:seed-admin": "node scripts/seed-admin.mjs"
+    "db:seed-admin": "node scripts/seed-admin.mjs",
+    "db:import-content": "tsx scripts/import-static-content.ts"
   },
   "dependencies": {
     "@atlas/config": "workspace:*",
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
-    "prisma": "^6.12.0"
+    "prisma": "^6.12.0",
+    "tsx": "4.23.1"
   }
 }

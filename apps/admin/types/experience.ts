@@ -25,6 +25,7 @@ export interface ExperienceRecord {
   readonly endDate: string | null;
   readonly current: boolean;
   readonly summary: string;
+  readonly achievements: readonly string[];
   readonly displayOrder: number;
   readonly createdAt: string;
   readonly updatedAt: string;

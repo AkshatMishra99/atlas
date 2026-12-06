@@ -1,7 +1,6 @@
 export {
   actionFailure,
   actionSuccess,
-  createAction,
   internalFailure,
   isActionFailure,
   isActionSuccess,
@@ -23,6 +22,7 @@ export type {
   DemoNotificationOutput,
 } from './demo-actions';
 export { getProfile, updateProfile } from './profile-actions';
+export { getContact, saveContact } from './contact-actions';
 export {
   createExperience,
   deleteExperience,

@@ -36,6 +36,8 @@ Resolution precedence:
 | `BETTER_AUTH_SECRET` | Alias for `AUTH_SECRET` |
 | `BETTER_AUTH_URL` | Public base URL for the admin application |
 | `ADMIN_URL` | Alias for `BETTER_AUTH_URL` |
+| `PORTFOLIO_URL` | Public base URL of the portfolio (web). The admin calls `<PORTFOLIO_URL>/api/revalidate` after content changes |
+| `REVALIDATE_SECRET` | Shared secret for portfolio revalidation. Set the same value in web and admin |
 
 ### Seed-only variables
 
@@ -70,6 +72,8 @@ Requirements depend on the resolved Atlas environment and the operation being pe
 | `AUTH_SECRET` | Required* | Required | Required | Optional | Minimum 32 characters in staging and production |
 | `BETTER_AUTH_URL` / `ADMIN_URL` | Optional | Required | Required | Optional | Defaults to `http://localhost:3002` in development |
 | `ATLAS_ENV` | Optional | Recommended | Recommended | Optional | Set explicitly when platform defaults are insufficient |
+| `PORTFOLIO_URL` | Optional | Required | Required | Optional | Admin only. Without it, admin changes reach the portfolio within an hour |
+| `REVALIDATE_SECRET` | Optional | Required | Required | Optional | Web and admin. Without it, revalidation is off and the portfolio rebuilds hourly |
 | `ADMIN_EMAIL` | Seed only | Seed only | Seed only | — | Required only for `db:seed-admin` |
 | `ADMIN_PASSWORD` | Seed only | Seed only | Seed only | — | Required only for `db:seed-admin` |
 | `ADMIN_NAME` | Optional | Optional | Optional | — | Seed only |

@@ -1,7 +1,4 @@
-import type { ZodTypeAny, output as ZodOutput } from 'zod';
-
 import type { ActionError, ActionResult } from '../../types/actions';
-import { mapZodIssuesToFieldErrors } from '../validation/field-errors';
 
 export function actionSuccess<T>(data: T): ActionResult<T> {
   return { success: true, data };
@@ -47,38 +44,6 @@ export function notFoundFailure(
     code: 'NOT_FOUND',
     message,
   });
-}
-
-export function createAction<TSchema extends ZodTypeAny, TOutput>(
-  schema: TSchema,
-  handler: (input: ZodOutput<TSchema>) => Promise<TOutput>,
-): (input: unknown) => Promise<ActionResult<TOutput>> {
-  return async (input: unknown): Promise<ActionResult<TOutput>> => {
-    const parsed = schema.safeParse(input);
-
-    if (!parsed.success) {
-      return validationFailure('Validation failed.', mapZodIssuesToFieldErrors(parsed.error.issues));
-    }
-
-    try {
-      const data = await handler(parsed.data);
-      return actionSuccess(data);
-    } catch (error) {
-      if (
-        error instanceof Error &&
-        'code' in error &&
-        typeof error.code === 'string'
-      ) {
-        const actionError = error as Error & { readonly code: ActionError['code'] };
-        return actionFailure({
-          code: actionError.code,
-          message: actionError.message,
-        });
-      }
-
-      return internalFailure();
-    }
-  };
 }
 
 export function isActionSuccess<T>(
