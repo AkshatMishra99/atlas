@@ -110,30 +110,6 @@ export function ProjectForm({
   >({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function applyProject(next: ProjectRecord): void {
-    setTitle(next.title);
-    setSlug(next.slug);
-    setDescription(next.description);
-    setProblem(next.problem);
-    setSolution(next.solution);
-    setBusinessImpact(next.businessImpact);
-    setArchitecture(next.architecture ?? '');
-    setRole(next.role ?? '');
-    setTeamSize(next.teamSize != null ? String(next.teamSize) : '');
-    setDuration(next.duration ?? '');
-    setRepositoryUrl(next.repositoryUrl ?? '');
-    setDemoUrl(next.demoUrl ?? '');
-    setThumbnail(next.thumbnail ?? '');
-    setTechStack(toListInput(next.techStack));
-    setStatus(next.status);
-    setFeatured(next.featured);
-    setFeaturedOrder(
-      next.featuredOrder != null ? String(next.featuredOrder) : '',
-    );
-    setPublished(next.published);
-    setDisplayOrder(String(next.displayOrder));
-  }
-
   function buildPayload() {
     return {
       title,
@@ -181,23 +157,19 @@ export function ProjectForm({
       return;
     }
 
-    if (isEditing) {
-      applyProject(result.data);
-      showToast({
-        title: 'Project saved',
-        description: `${result.data.title} has been updated.`,
-        variant: 'success',
-      });
-      setIsSubmitting(false);
-      router.refresh();
-      return;
-    }
-
-    showToast({
-      title: 'Project created',
-      description: `${result.data.title} has been added.`,
-      variant: 'success',
-    });
+    showToast(
+      isEditing
+        ? {
+            title: 'Project saved',
+            description: `${result.data.title} has been updated.`,
+            variant: 'success',
+          }
+        : {
+            title: 'Project created',
+            description: `${result.data.title} has been added.`,
+            variant: 'success',
+          },
+    );
     setIsSubmitting(false);
     router.push('/dashboard/projects');
     router.refresh();

@@ -1,5 +1,6 @@
 export {
   colors,
+  lightColors,
   type ColorTokens,
   type Colors,
 } from './colors';
@@ -14,6 +15,7 @@ export {
   type RadiusTokens,
 } from './radius';
 export {
+  lightShadows,
   shadows,
   type ShadowTokens,
   type Shadows,

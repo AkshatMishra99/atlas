@@ -1,5 +1,7 @@
 import {
   colors,
+  lightColors,
+  lightShadows,
   motion,
   radius,
   shadows,
@@ -8,7 +10,7 @@ import {
   type ColorTokens,
   type Motion,
   type Radius,
-  type Shadows,
+  type ShadowTokens,
   type Spacing,
   type Typography,
 } from '../tokens';
@@ -18,47 +20,8 @@ export interface Theme {
   readonly typography: Typography;
   readonly spacing: Spacing;
   readonly radius: Radius;
-  readonly shadows: Shadows;
+  readonly shadows: ShadowTokens;
   readonly motion: Motion;
-}
-
-export type SemanticColorGroup = 'background' | 'surface' | 'text';
-
-export type SemanticColorOverrides = {
-  readonly [K in SemanticColorGroup]?: ColorTokens[K];
-};
-
-export const lightSemanticColorOverrides = {
-  background: {
-    primary: '#FFFFFF',
-    secondary: '#F8FAFC',
-    tertiary: '#F1F5F9',
-  },
-
-  surface: {
-    primary: '#FFFFFF',
-    elevated: '#F8FAFC',
-    hover: '#E2E8F0',
-  },
-
-  text: {
-    primary: '#0F172A',
-    secondary: '#334155',
-    muted: '#64748B',
-    inverse: '#FFFFFF',
-  },
-} as const satisfies SemanticColorOverrides;
-
-function withSemanticColorOverrides(
-  base: ColorTokens,
-  overrides: SemanticColorOverrides,
-): ColorTokens {
-  return {
-    ...base,
-    background: overrides.background ?? base.background,
-    surface: overrides.surface ?? base.surface,
-    text: overrides.text ?? base.text,
-  };
 }
 
 export const darkTheme = {
@@ -70,9 +33,14 @@ export const darkTheme = {
   motion,
 } as const satisfies Theme;
 
+/**
+ * Light is a complete color and elevation theme, not an override of a few
+ * groups: borders, accents, status colors and shadows all have light values.
+ */
 export const lightTheme = {
   ...darkTheme,
-  colors: withSemanticColorOverrides(colors, lightSemanticColorOverrides),
+  colors: lightColors,
+  shadows: lightShadows,
 } as const satisfies Theme;
 
 export const themes = {

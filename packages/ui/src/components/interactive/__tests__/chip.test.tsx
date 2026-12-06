@@ -15,7 +15,7 @@ describe('Chip', () => {
     const chip = screen.getByRole('button', { name: 'TypeScript' });
 
     expect(chip).toHaveAttribute('aria-pressed', 'true');
-    expectToHaveClasses(chip, ['bg-accent-primary', 'text-text-inverse']);
+    expectToHaveClasses(chip, ['bg-accent-solid', 'text-accent-contrast']);
   });
 
   it('applies outlined variant', () => {

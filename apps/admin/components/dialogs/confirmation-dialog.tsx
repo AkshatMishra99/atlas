@@ -46,7 +46,7 @@ export function ConfirmationDialog(): ReactElement | null {
     >
       <button
         aria-label="Close dialog backdrop"
-        className="absolute inset-0 bg-background-primary/70"
+        className="absolute inset-0 bg-background-primary/60 backdrop-blur-sm"
         type="button"
         onClick={cancel}
       />

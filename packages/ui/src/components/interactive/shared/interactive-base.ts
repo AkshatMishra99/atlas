@@ -15,13 +15,13 @@ export const interactiveTransitionClasses = [
 
 export const buttonVariantClasses = {
   primary:
-    'bg-accent-primary text-text-inverse hover:bg-accent-secondary active:bg-accent-primary',
+    'bg-accent-solid text-accent-contrast shadow-sm hover:bg-accent-solid-hover active:bg-accent-solid',
   secondary:
-    'border border-accent-primary bg-transparent text-accent-primary hover:bg-surface-hover active:bg-surface-elevated',
+    'border border-border-default bg-surface-primary text-text-primary shadow-sm hover:border-border-strong hover:bg-surface-hover active:bg-surface-secondary',
   outline:
-    'border border-border-default bg-transparent text-text-primary hover:bg-surface-hover active:bg-surface-elevated',
+    'border border-border-default bg-transparent text-text-primary hover:bg-surface-hover active:bg-surface-secondary',
   ghost:
-    'bg-transparent text-text-primary hover:bg-surface-hover active:bg-surface-elevated',
+    'bg-transparent text-text-secondary hover:bg-surface-hover hover:text-text-primary active:bg-surface-secondary',
   destructive:
-    'bg-danger text-text-inverse hover:bg-surface-hover hover:text-danger active:bg-danger',
+    'bg-danger text-text-inverse shadow-sm hover:bg-danger/90 active:bg-danger',
 } as const;

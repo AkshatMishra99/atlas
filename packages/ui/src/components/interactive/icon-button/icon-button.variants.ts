@@ -10,7 +10,7 @@ import {
 export const iconButtonVariants = cva(
   [
     'relative inline-flex shrink-0 items-center justify-center font-body font-medium',
-    'rounded-sm',
+    'rounded-md',
     interactiveTransitionClasses,
     interactiveFocusClasses,
     interactiveDisabledClasses,

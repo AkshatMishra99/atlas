@@ -17,9 +17,9 @@ describe('Button', () => {
     expectToHaveClasses(button, [
       'inline-flex',
       'items-center',
-      'rounded-sm',
-      'bg-accent-primary',
-      'text-text-inverse',
+      'rounded-md',
+      'bg-accent-solid',
+      'text-accent-contrast',
       'px-4',
       'py-2',
       'text-sm',
@@ -163,7 +163,7 @@ describe('Button', () => {
 
     const link = screen.getByRole('link', { name: 'Documentation' });
     expect(link).toHaveAttribute('href', '/docs');
-    expect(link).toHaveClass('bg-transparent', 'text-text-primary');
+    expect(link).toHaveClass('bg-transparent', 'text-text-secondary');
     expect(link).not.toHaveAttribute('aria-disabled');
   });
 });

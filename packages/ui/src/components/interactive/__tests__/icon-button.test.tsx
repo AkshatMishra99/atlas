@@ -98,6 +98,6 @@ describe('IconButton', () => {
 
     const link = screen.getByRole('link', { name: 'Documentation' });
     expect(link).toHaveAttribute('href', '/docs');
-    expect(link).toHaveClass('bg-transparent', 'text-text-primary');
+    expect(link).toHaveClass('bg-transparent', 'text-text-secondary');
   });
 });

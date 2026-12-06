@@ -5,11 +5,12 @@ export const badgeVariants = cva(
   {
     variants: {
       variant: {
-        neutral: 'bg-surface-elevated text-text-secondary',
-        primary: 'bg-accent-primary text-text-inverse',
-        success: 'bg-success text-text-inverse',
-        warning: 'bg-warning text-text-inverse',
-        danger: 'bg-danger text-text-inverse',
+        neutral:
+          'border border-border-subtle bg-surface-secondary text-text-secondary',
+        primary: 'bg-accent-subtle text-accent-primary',
+        success: 'bg-success/12 text-success',
+        warning: 'bg-warning/14 text-warning',
+        danger: 'bg-danger/12 text-danger',
       },
       size: {
         sm: 'px-2 py-0.5 text-xs',

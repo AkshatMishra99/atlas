@@ -10,7 +10,7 @@ import {
 export const buttonVariants = cva(
   [
     'relative inline-flex items-center justify-center font-body font-medium',
-    'rounded-sm',
+    'rounded-md',
     interactiveTransitionClasses,
     interactiveFocusClasses,
     interactiveDisabledClasses,

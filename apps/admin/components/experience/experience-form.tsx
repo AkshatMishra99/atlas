@@ -90,20 +90,6 @@ export function ExperienceForm({
   >({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function applyExperience(next: ExperienceRecord): void {
-    setCompany(next.company);
-    setRole(next.role);
-    setLocation(next.location ?? '');
-    setEmploymentType(next.employmentType);
-    setCompanyLogo(next.companyLogo ?? '');
-    setTechnologies(toTechnologiesInput(next.technologies));
-    setStartDate(next.startDate);
-    setEndDate(next.endDate ?? '');
-    setCurrent(next.current);
-    setSummary(next.summary);
-    setDisplayOrder(String(next.displayOrder));
-  }
-
   function buildPayload() {
     return {
       company,
@@ -143,23 +129,19 @@ export function ExperienceForm({
       return;
     }
 
-    if (isEditing) {
-      applyExperience(result.data);
-      showToast({
-        title: 'Experience saved',
-        description: `${result.data.role} at ${result.data.company} has been updated.`,
-        variant: 'success',
-      });
-      setIsSubmitting(false);
-      router.refresh();
-      return;
-    }
-
-    showToast({
-      title: 'Experience created',
-      description: `${result.data.role} at ${result.data.company} has been added.`,
-      variant: 'success',
-    });
+    showToast(
+      isEditing
+        ? {
+            title: 'Experience saved',
+            description: `${result.data.role} at ${result.data.company} has been updated.`,
+            variant: 'success',
+          }
+        : {
+            title: 'Experience created',
+            description: `${result.data.role} at ${result.data.company} has been added.`,
+            variant: 'success',
+          },
+    );
     setIsSubmitting(false);
     router.push('/dashboard/experience');
     router.refresh();
