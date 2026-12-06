@@ -1,101 +1,110 @@
-import type { ReactElement } from 'react';
-
-import type { ContactInfo, PortfolioProfile } from '@atlas/content';
-import { Button, Link } from '@atlas/ui';
-import { Cluster, Container, Grid, Section, Stack } from '@atlas/ui/layout';
-
-interface HeroSectionProps {
-  readonly profile: PortfolioProfile;
-  readonly contact: ContactInfo;
-}
-
-function ProfilePhotoPlaceholder({
-  name,
-}: {
-  readonly name: string;
-}): ReactElement {
-  const initials = name
-    .split(' ')
-    .map((part) => part[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
-
-  return (
-    <div
-      aria-label="Professional photo placeholder"
-      className="mx-auto flex size-48 shrink-0 items-center justify-center rounded-2xl border border-border-default bg-surface-secondary md:mx-0 md:size-56 lg:size-64"
-      role="img"
-    >
-      <span className="font-heading text-4xl font-bold text-text-muted md:text-5xl">
-        {initials}
-      </span>
-    </div>
-  );
-}
-
-export function HeroSection({
-  profile,
-  contact,
-}: HeroSectionProps): ReactElement {
-  return (
-    <Section
-      aria-labelledby="hero-heading"
-      className="scroll-mt-20"
-      id="hero"
-      space="page"
-    >
-      <Container padding={8} width="hero">
-        <Grid columns={2} gap={12}>
-          <Stack className="order-2 md:order-1" gap={8}>
-            <Stack gap={4}>
-              <p className="font-body text-sm font-medium uppercase tracking-widest text-accent-primary">
-                {profile.title}
-              </p>
-              <h1
-                className="font-heading text-4xl font-bold leading-tight tracking-tight text-text-primary md:text-5xl lg:text-hero"
-                id="hero-heading"
-              >
-                {profile.name}
-              </h1>
-              <p className="max-w-prose font-body text-lg leading-relaxed text-text-secondary md:text-xl">
-                {profile.valueProposition}
-              </p>
-            </Stack>
-
-            <Cluster gap={4}>
-              <Button asChild size="lg" variant="primary">
-                <a href="#projects">View Projects</a>
-              </Button>
-              <Button asChild size="lg" variant="secondary">
-                <a href="#contact">Contact Me</a>
-              </Button>
-              <Button asChild size="lg" variant="ghost">
-                <a download href={contact.resumeUrl}>
-                  Download Resume
-                </a>
-              </Button>
-            </Cluster>
-
-            <Cluster gap={4}>
-              {profile.socialLinks.map((link) => (
-                <Link
-                  external
-                  href={link.href}
-                  key={link.id}
-                  variant="primary"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </Cluster>
-          </Stack>
-
-          <div className="order-1 flex items-center justify-center md:order-2 md:justify-end">
-            <ProfilePhotoPlaceholder name={profile.name} />
-          </div>
-        </Grid>
-      </Container>
-    </Section>
-  );
-}
+import type { ReactElement } from 'react';
+
+import type {
+  ContactInfo,
+  ExperienceEntry,
+  PortfolioProfile,
+  ProjectEntry,
+} from '@atlas/content';
+import { Container, Section } from '@atlas/ui/layout';
+
+import { CurrentStop } from '../../transit/current-stop';
+import {
+  buildTransitNetwork,
+  stationInputsFromContent,
+} from '../../transit/network-model';
+import { TransitMapFigure } from '../../transit/transit-map-figure';
+
+interface HeroSectionProps {
+  readonly profile: PortfolioProfile;
+  readonly contact: ContactInfo;
+  readonly experience: readonly ExperienceEntry[];
+  readonly projects: readonly ProjectEntry[];
+}
+
+export function HeroSection({
+  profile,
+  contact,
+  experience,
+  projects,
+}: HeroSectionProps): ReactElement {
+  const network = buildTransitNetwork(stationInputsFromContent(experience, projects));
+  const current = experience[0];
+
+  const stopRows = [
+    { label: 'Now', value: profile.title },
+    ...(current ? [{ label: 'At', value: current.company, detail: current.duration }] : []),
+    { label: 'Based in', value: profile.location },
+  ];
+
+  return (
+    <Section
+      aria-labelledby="hero-heading"
+      className="relative scroll-mt-20"
+      id="hero"
+      space="component"
+    >
+      <Container padding={8} width="hero">
+        <div className="grid min-h-[calc(100svh-5rem)] grid-cols-1 items-center gap-10 py-8 lg:grid-cols-12 lg:gap-6 lg:py-12">
+          <div className="relative z-10 flex flex-col gap-8 lg:col-span-5">
+            <div className="flex flex-col gap-5">
+              <h1
+                className="font-heading text-[clamp(3rem,6.4vw,5.75rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-text-primary"
+                id="hero-heading"
+              >
+                {profile.name}
+              </h1>
+              <p className="max-w-[46ch] text-lg leading-relaxed text-text-secondary">
+                {profile.valueProposition}
+              </p>
+            </div>
+
+            <CurrentStop rows={stopRows} />
+
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                className="group inline-flex h-12 items-stretch overflow-hidden rounded-md bg-accent-solid text-accent-contrast shadow-[0_10px_30px_-12px_var(--color-accent-primary)] transition-[background-color,transform] duration-fast ease-standard hover:bg-accent-solid-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-primary active:translate-y-px motion-reduce:transition-none"
+                download
+                href={contact.resumeUrl}
+                id="hero-resume"
+              >
+                <span className="flex items-center px-5 font-medium">Download resume</span>
+                <span
+                  aria-hidden="true"
+                  className="flex items-center border-l border-dashed border-current/35 px-3 text-xs font-semibold tracking-wider opacity-80"
+                >
+                  PDF
+                </span>
+              </a>
+              <a
+                className="inline-flex h-12 items-center gap-2.5 rounded-md border border-border-default bg-surface-primary/60 px-5 font-medium text-text-primary backdrop-blur-sm transition-colors duration-fast hover:border-border-strong hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-primary motion-reduce:transition-none"
+                href="#experience"
+              >
+                <span aria-hidden="true" className="roundel [--line:var(--line-cyan)]" data-lit="" />
+                Ride the line
+              </a>
+            </div>
+
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              {profile.socialLinks.map((link) => (
+                <li key={link.id}>
+                  <a
+                    className="text-text-secondary underline-offset-4 transition-colors duration-fast hover:text-text-primary hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
+                    href={link.href}
+                    {...(link.href.startsWith('http')
+                      ? { target: '_blank', rel: 'noreferrer' }
+                      : {})}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <TransitMapFigure network={network} />
+        </div>
+      </Container>
+    </Section>
+  );
+}

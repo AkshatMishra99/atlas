@@ -1,38 +1,22 @@
 import type { ReactElement } from 'react';
 
 import type { ContactInfo } from '@atlas/content';
-import { Button, Link, Text } from '@atlas/ui';
-import { Panel } from '@atlas/ui';
-import { Cluster, Container, Grid, Section, Stack } from '@atlas/ui/layout';
-
-import { SectionHeading } from '../section-heading';
+import { Container, Section } from '@atlas/ui/layout';
 
 interface ContactSectionProps {
   readonly contact: ContactInfo;
 }
 
-interface ContactLinkProps {
-  readonly label: string;
-  readonly value: string;
-  readonly href: string;
-}
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-primary';
 
-function ContactLink({
-  label,
-  value,
-  href,
-}: ContactLinkProps): ReactElement {
-  return (
-    <Stack gap={1}>
-      <Text variant="xs">{label}</Text>
-      <Link external href={href} variant="primary">
-        {value}
-      </Link>
-    </Stack>
-  );
-}
-
+/** The terminus: every line on the map ends here, at one clear action. */
 export function ContactSection({ contact }: ContactSectionProps): ReactElement {
+  const channels = [
+    { label: 'LinkedIn', value: 'linkedin.com/in/akshat-mishra-9903', href: contact.linkedin },
+    { label: 'GitHub', value: 'github.com/akshatmishra', href: contact.github },
+  ];
+
   return (
     <Section
       aria-labelledby="contact-heading"
@@ -41,59 +25,65 @@ export function ContactSection({ contact }: ContactSectionProps): ReactElement {
       space="section"
     >
       <Container padding={8} width="hero">
-        <Stack gap={12}>
-          <SectionHeading
-            description="Open to engineering leadership conversations, platform work, and impactful product teams."
-            id="contact-heading"
-            label="Contact"
-            title="Let's connect"
-          />
+        <div className="relative overflow-hidden rounded-xl border border-border-default bg-surface-primary/85 p-8 backdrop-blur-sm md:p-14">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="flex flex-col gap-6 lg:col-span-7">
+              <h2
+                className="font-heading text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1] tracking-[-0.035em] text-text-primary"
+                id="contact-heading"
+              >
+                Let&apos;s connect
+              </h2>
+              <p className="max-w-[52ch] text-lg leading-relaxed text-text-secondary">
+                Open to engineering leadership conversations, platform work, and
+                impactful product teams. The fastest way to reach me is by email.
+              </p>
+              <a
+                className={`w-fit break-all font-heading text-[clamp(1.25rem,2.6vw,2rem)] font-medium text-accent-primary underline decoration-1 underline-offset-[6px] transition-colors hover:decoration-2 ${focusRing} rounded-sm`}
+                href={`mailto:${contact.email}`}
+              >
+                {contact.email}
+              </a>
+            </div>
 
-          <Grid columns={2} gap={8}>
-            <Stack gap={6}>
-              <Text variant="lg">
-                The fastest way to reach me is by email. You can also find me on
-                LinkedIn and GitHub.
-              </Text>
-
-              <Cluster gap={4}>
-                <Button asChild size="lg" variant="primary">
-                  <a download href={contact.resumeUrl}>
-                    Download Resume
-                  </a>
-                </Button>
-                <Button asChild size="lg" variant="secondary">
-                  <a href={`mailto:${contact.email}`}>Send Email</a>
-                </Button>
-              </Cluster>
-            </Stack>
-
-            <Panel>
-              <Panel.Header>
-                <Panel.Title>Get in touch</Panel.Title>
-              </Panel.Header>
-              <Panel.Content>
-                <Stack gap={6}>
-                  <ContactLink
-                    href={`mailto:${contact.email}`}
-                    label="Email"
-                    value={contact.email}
-                  />
-                  <ContactLink
-                    href={contact.linkedin}
-                    label="LinkedIn"
-                    value="linkedin.com/in/akshat-mishra-9903"
-                  />
-                  <ContactLink
-                    href={contact.github}
-                    label="GitHub"
-                    value="github.com/akshatmishra"
-                  />
-                </Stack>
-              </Panel.Content>
-            </Panel>
-          </Grid>
-        </Stack>
+            <div className="flex flex-col gap-6 lg:col-span-5">
+              <div className="flex flex-wrap gap-3">
+                <a
+                  className={`inline-flex h-12 items-stretch overflow-hidden rounded-md bg-accent-solid text-accent-contrast transition-colors duration-fast hover:bg-accent-solid-hover ${focusRing}`}
+                  download
+                  href={contact.resumeUrl}
+                >
+                  <span className="flex items-center px-5 font-medium">Download resume</span>
+                  <span
+                    aria-hidden="true"
+                    className="flex items-center border-l border-dashed border-current/35 px-3 text-xs font-semibold tracking-wider opacity-80"
+                  >
+                    PDF
+                  </span>
+                </a>
+              </div>
+              <dl className="flex flex-col divide-y divide-border-subtle border-y border-border-subtle">
+                {channels.map((channel) => (
+                  <div className="flex items-center justify-between gap-4 py-3" key={channel.label}>
+                    <dt className="text-sm text-text-muted">
+                      {channel.label}
+                    </dt>
+                    <dd className="m-0">
+                      <a
+                        className={`text-sm text-text-primary underline-offset-4 hover:underline ${focusRing} rounded-sm`}
+                        href={channel.href}
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        {channel.value}
+                      </a>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
       </Container>
     </Section>
   );

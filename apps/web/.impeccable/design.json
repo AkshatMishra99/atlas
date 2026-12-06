@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T00:00:00Z",
+  "title": "Design System: Atlas Portfolio (Night Transit Network)",
+  "extensions": {
+    "colorMeta": {
+      "midnight-ground": {
+        "role": "neutral",
+        "displayName": "Midnight Ground",
+        "canonical": "oklch(15.1% 0.025 267.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 267.1)",
+          "oklch(26.4% 0.012 267.1)",
+          "oklch(37.9% 0.021 267.1)",
+          "oklch(49.3% 0.025 267.1)",
+          "oklch(60.7% 0.025 267.1)",
+          "oklch(72.1% 0.021 267.1)",
+          "oklch(83.6% 0.012 267.1)",
+          "oklch(95.0% 0.005 267.1)"
+        ]
+      },
+      "station-surface": {
+        "role": "neutral",
+        "displayName": "Station Surface",
+        "canonical": "oklch(18.5% 0.037 266.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 266.0)",
+          "oklch(26.4% 0.018 266.0)",
+          "oklch(37.9% 0.031 266.0)",
+          "oklch(49.3% 0.037 266.0)",
+          "oklch(60.7% 0.037 266.0)",
+          "oklch(72.1% 0.031 266.0)",
+          "oklch(83.6% 0.018 266.0)",
+          "oklch(95.0% 0.005 266.0)"
+        ]
+      },
+      "enamel-white": {
+        "role": "neutral",
+        "displayName": "Enamel White",
+        "canonical": "oklch(96.4% 0.017 267.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 267.8)",
+          "oklch(26.4% 0.008 267.8)",
+          "oklch(37.9% 0.014 267.8)",
+          "oklch(49.3% 0.017 267.8)",
+          "oklch(60.7% 0.017 267.8)",
+          "oklch(72.1% 0.014 267.8)",
+          "oklch(83.6% 0.008 267.8)",
+          "oklch(95.0% 0.005 267.8)"
+        ]
+      },
+      "platform-grey": {
+        "role": "neutral",
+        "displayName": "Platform Grey",
+        "canonical": "oklch(79.2% 0.040 267.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 267.9)",
+          "oklch(26.4% 0.020 267.9)",
+          "oklch(37.9% 0.034 267.9)",
+          "oklch(49.3% 0.040 267.9)",
+          "oklch(60.7% 0.040 267.9)",
+          "oklch(72.1% 0.034 267.9)",
+          "oklch(83.6% 0.020 267.9)",
+          "oklch(95.0% 0.006 267.9)"
+        ]
+      },
+      "tunnel-grey": {
+        "role": "neutral",
+        "displayName": "Tunnel Grey",
+        "canonical": "oklch(65.4% 0.051 266.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 266.5)",
+          "oklch(26.4% 0.025 266.5)",
+          "oklch(37.9% 0.042 266.5)",
+          "oklch(49.3% 0.051 266.5)",
+          "oklch(60.7% 0.051 266.5)",
+          "oklch(72.1% 0.042 266.5)",
+          "oklch(83.6% 0.025 266.5)",
+          "oklch(95.0% 0.008 266.5)"
+        ]
+      },
+      "signal-cyan": {
+        "role": "primary",
+        "displayName": "Signal Cyan",
+        "canonical": "oklch(85.2% 0.135 210.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.020 210.0)",
+          "oklch(26.4% 0.067 210.0)",
+          "oklch(37.9% 0.113 210.0)",
+          "oklch(49.3% 0.135 210.0)",
+          "oklch(60.7% 0.135 210.0)",
+          "oklch(72.1% 0.113 210.0)",
+          "oklch(83.6% 0.067 210.0)",
+          "oklch(95.0% 0.020 210.0)"
+        ]
+      },
+      "line-magenta": {
+        "role": "secondary",
+        "displayName": "Line Magenta",
+        "canonical": "oklch(72.9% 0.240 337.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.036 337.3)",
+          "oklch(26.4% 0.118 337.3)",
+          "oklch(37.9% 0.200 337.3)",
+          "oklch(49.3% 0.240 337.3)",
+          "oklch(60.7% 0.240 337.3)",
+          "oklch(72.1% 0.200 337.3)",
+          "oklch(83.6% 0.118 337.3)",
+          "oklch(95.0% 0.036 337.3)"
+        ]
+      },
+      "line-amber": {
+        "role": "secondary",
+        "displayName": "Line Amber",
+        "canonical": "oklch(82.4% 0.149 73.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.022 73.3)",
+          "oklch(26.4% 0.073 73.3)",
+          "oklch(37.9% 0.124 73.3)",
+          "oklch(49.3% 0.149 73.3)",
+          "oklch(60.7% 0.149 73.3)",
+          "oklch(72.1% 0.124 73.3)",
+          "oklch(83.6% 0.073 73.3)",
+          "oklch(95.0% 0.022 73.3)"
+        ]
+      },
+      "line-lime": {
+        "role": "secondary",
+        "displayName": "Line Lime",
+        "canonical": "oklch(92.1% 0.205 130.2)",
+        "tonalRamp": [
+          "oklch(15.0% 0.031 130.2)",
+          "oklch(26.4% 0.101 130.2)",
+          "oklch(37.9% 0.171 130.2)",
+          "oklch(49.3% 0.205 130.2)",
+          "oklch(60.7% 0.205 130.2)",
+          "oklch(72.1% 0.171 130.2)",
+          "oklch(83.6% 0.101 130.2)",
+          "oklch(95.0% 0.031 130.2)"
+        ]
+      },
+      "line-rest": {
+        "role": "neutral",
+        "displayName": "Line Rest",
+        "canonical": "oklch(37.5% 0.054 267.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 267.1)",
+          "oklch(26.4% 0.027 267.1)",
+          "oklch(37.9% 0.045 267.1)",
+          "oklch(49.3% 0.054 267.1)",
+          "oklch(60.7% 0.054 267.1)",
+          "oklch(72.1% 0.045 267.1)",
+          "oklch(83.6% 0.027 267.1)",
+          "oklch(95.0% 0.008 267.1)"
+        ]
+      },
+      "day-paper": {
+        "role": "neutral",
+        "displayName": "Day Paper",
+        "canonical": "oklch(96.0% 0.008 253.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 253.9)",
+          "oklch(26.4% 0.005 253.9)",
+          "oklch(37.9% 0.007 253.9)",
+          "oklch(49.3% 0.008 253.9)",
+          "oklch(60.7% 0.008 253.9)",
+          "oklch(72.1% 0.007 253.9)",
+          "oklch(83.6% 0.005 253.9)",
+          "oklch(95.0% 0.005 253.9)"
+        ]
+      },
+      "day-ink": {
+        "role": "neutral",
+        "displayName": "Day Ink",
+        "canonical": "oklch(18.2% 0.041 267.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 267.1)",
+          "oklch(26.4% 0.020 267.1)",
+          "oklch(37.9% 0.034 267.1)",
+          "oklch(49.3% 0.041 267.1)",
+          "oklch(60.7% 0.041 267.1)",
+          "oklch(72.1% 0.034 267.1)",
+          "oklch(83.6% 0.020 267.1)",
+          "oklch(95.0% 0.006 267.1)"
+        ]
+      },
+      "day-signal": {
+        "role": "primary",
+        "displayName": "Deep Signal",
+        "canonical": "oklch(54.2% 0.104 228.6)",
+        "tonalRamp": [
+          "oklch(15.0% 0.016 228.6)",
+          "oklch(26.4% 0.051 228.6)",
+          "oklch(37.9% 0.087 228.6)",
+          "oklch(49.3% 0.104 228.6)",
+          "oklch(60.7% 0.104 228.6)",
+          "oklch(72.1% 0.087 228.6)",
+          "oklch(83.6% 0.051 228.6)",
+          "oklch(95.0% 0.016 228.6)"
+        ]
+      },
+      "day-line-cyan": {
+        "role": "secondary",
+        "displayName": "Day Line Cyan",
+        "canonical": "oklch(60.9% 0.111 221.7)",
+        "tonalRamp": [
+          "oklch(15.0% 0.017 221.7)",
+          "oklch(26.4% 0.055 221.7)",
+          "oklch(37.9% 0.093 221.7)",
+          "oklch(49.3% 0.111 221.7)",
+          "oklch(60.7% 0.111 221.7)",
+          "oklch(72.1% 0.093 221.7)",
+          "oklch(83.6% 0.055 221.7)",
+          "oklch(95.0% 0.017 221.7)"
+        ]
+      },
+      "day-line-magenta": {
+        "role": "secondary",
+        "displayName": "Day Line Magenta",
+        "canonical": "oklch(59.1% 0.257 322.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.039 322.9)",
+          "oklch(26.4% 0.127 322.9)",
+          "oklch(37.9% 0.215 322.9)",
+          "oklch(49.3% 0.257 322.9)",
+          "oklch(60.7% 0.257 322.9)",
+          "oklch(72.1% 0.215 322.9)",
+          "oklch(83.6% 0.127 322.9)",
+          "oklch(95.0% 0.039 322.9)"
+        ]
+      },
+      "day-line-amber": {
+        "role": "secondary",
+        "displayName": "Day Line Amber",
+        "canonical": "oklch(66.6% 0.157 58.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.024 58.3)",
+          "oklch(26.4% 0.078 58.3)",
+          "oklch(37.9% 0.132 58.3)",
+          "oklch(49.3% 0.157 58.3)",
+          "oklch(60.7% 0.157 58.3)",
+          "oklch(72.1% 0.132 58.3)",
+          "oklch(83.6% 0.078 58.3)",
+          "oklch(95.0% 0.024 58.3)"
+        ]
+      },
+      "day-line-lime": {
+        "role": "secondary",
+        "displayName": "Day Line Lime",
+        "canonical": "oklch(53.2% 0.141 131.6)",
+        "tonalRamp": [
+          "oklch(15.0% 0.021 131.6)",
+          "oklch(26.4% 0.069 131.6)",
+          "oklch(37.9% 0.117 131.6)",
+          "oklch(49.3% 0.141 131.6)",
+          "oklch(60.7% 0.141 131.6)",
+          "oklch(72.1% 0.117 131.6)",
+          "oklch(83.6% 0.069 131.6)",
+          "oklch(95.0% 0.021 131.6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name in the hero, once per page."
+      },
+      "display-terminus": {
+        "displayName": "Display Terminus",
+        "purpose": "Contact heading at the end of the line."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings; 2rem below md, 2.5rem from md."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Station sign headings; featured interchange steps up to 2 to 2.5rem."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Hero value line, section descriptions, contact intro."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions inside signs, 60 to 65ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tech tags, status pills, legend, skill stop names."
+      },
+      "station-code": {
+        "displayName": "Station Code",
+        "purpose": "Mono station labels on the network map."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ticket-glow",
+        "value": "0 10px 30px -12px var(--color-accent-primary)",
+        "purpose": "Hero primary ticket button."
+      },
+      {
+        "name": "line-glow",
+        "value": "0 0 0 1px color-mix(in oklab, var(--line) 35%, transparent), 0 18px 50px -24px var(--line)",
+        "purpose": "Station sign when hovered, focused within or hash-targeted."
+      },
+      {
+        "name": "marker-glow",
+        "value": "0 0 0 4px var(--color-accent-subtle), 0 0 22px var(--color-accent-primary)",
+        "purpose": "Train marker riding the experience route."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-arrive",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Cursor ring snap, sign glow, grid light, canvas fade-in."
+      },
+      {
+        "name": "ink-change",
+        "value": "220ms ease-out",
+        "purpose": "Line ink arriving on roundels, dots and rails."
+      },
+      {
+        "name": "sign-glow",
+        "value": "260ms",
+        "purpose": "Station sign border and glow; cursor ring geometry."
+      },
+      {
+        "name": "grid-light",
+        "value": "400ms",
+        "purpose": "Pointer-lit grid fading in."
+      },
+      {
+        "name": "scene-fade",
+        "value": "900ms",
+        "purpose": "WebGL network canvas fade from 6px blur; fallback crossfade 700ms."
+      },
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "Button and link colour changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ticket Button",
+      "kind": "button",
+      "refersTo": "button-ticket",
+      "description": "Primary action: download resume, a ticket with a perforated PDF stub.",
+      "html": "<a class=\"ds-btn-ticket\" href=\"#\"><span class=\"ds-btn-ticket-label\">Download resume</span><span class=\"ds-btn-ticket-stub\" aria-hidden=\"true\">PDF</span></a>",
+      "css": ".ds-btn-ticket { display: inline-flex; align-items: stretch; height: 48px; overflow: hidden; border-radius: 8px; background: var(--color-accent-solid, #3ee6ff); color: var(--color-accent-contrast, #04101a); text-decoration: none; font-family: Inter, system-ui, sans-serif; box-shadow: 0 10px 30px -12px var(--color-accent-primary, #3ee6ff); transition: background-color 150ms ease-in-out, transform 150ms ease-in-out; } .ds-btn-ticket-label { display: flex; align-items: center; padding: 0 20px; font-weight: 500; } .ds-btn-ticket-stub { display: flex; align-items: center; padding: 0 12px; border-left: 1px dashed color-mix(in oklab, currentColor 35%, transparent); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; opacity: 0.8; } .ds-btn-ticket:hover { background: var(--color-accent-solid-hover, #8af1ff); } .ds-btn-ticket:active { transform: translateY(1px); } .ds-btn-ticket:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--color-background-primary, #070b16), 0 0 0 4px var(--color-accent-primary, #3ee6ff); }"
+    },
+    {
+      "name": "Platform Button",
+      "kind": "button",
+      "refersTo": "button-platform",
+      "description": "Secondary action led by a lit roundel: Ride the line.",
+      "html": "<a class=\"ds-btn-platform\" href=\"#\"><span class=\"ds-roundel ds-roundel-lit\" aria-hidden=\"true\"></span>Ride the line</a>",
+      "css": ".ds-btn-platform { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; border-radius: 8px; border: 1px solid var(--color-border-default, rgba(150,175,230,0.17)); background: color-mix(in oklab, var(--color-surface-primary, #0b1223) 60%, transparent); backdrop-filter: blur(4px); color: var(--color-text-primary, #eef3ff); font-family: Inter, system-ui, sans-serif; font-weight: 500; text-decoration: none; transition: background-color 150ms, border-color 150ms; } .ds-btn-platform:hover { border-color: var(--color-border-strong, rgba(150,175,230,0.3)); background: var(--color-surface-hover, #16223d); } .ds-btn-platform:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--color-background-primary, #070b16), 0 0 0 4px var(--color-accent-primary, #3ee6ff); } .ds-roundel { display: inline-block; width: 12px; height: 12px; border-radius: 9999px; background: var(--transit-station, #070b16); border: 3px solid var(--line-rest, #34405e); flex-shrink: 0; } .ds-roundel-lit { border-color: var(--line-cyan, #3ee6ff); }"
+    },
+    {
+      "name": "Primary Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Sticky translucent bar; brand roundel, section links, active link in signal.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\"><span class=\"ds-nav-roundel\" aria-hidden=\"true\"></span>Akshat Mishra</a><div class=\"ds-nav-links\"><a href=\"#\">About</a><a href=\"#\" aria-current=\"true\">Experience</a><a href=\"#\">Projects</a><a href=\"#\">Contact</a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; padding: 24px 32px; border-bottom: 1px solid var(--color-border-subtle, rgba(150,175,230,0.1)); background: color-mix(in oklab, var(--color-background-primary, #070b16) 70%, transparent); backdrop-filter: blur(12px); font-family: Inter, system-ui, sans-serif; } .ds-nav-brand { display: inline-flex; align-items: center; gap: 10px; font-family: Geist, system-ui, sans-serif; font-weight: 600; color: var(--color-text-primary, #eef3ff); text-decoration: none; } .ds-nav-roundel { width: 12px; height: 12px; border-radius: 9999px; border: 3px solid var(--line-cyan, #3ee6ff); background: var(--transit-station, #070b16); } .ds-nav-links { display: flex; gap: 24px; } .ds-nav-links a { color: var(--color-text-secondary, #b0bbd6); text-decoration: none; transition: color 150ms; } .ds-nav-links a:hover { color: var(--color-text-primary, #eef3ff); } .ds-nav-links a[aria-current] { color: var(--color-accent-primary, #3ee6ff); font-weight: 500; } .ds-nav-links a:focus-visible { outline: 2px solid var(--color-accent-primary, #3ee6ff); outline-offset: 2px; border-radius: 4px; }"
+    },
+    {
+      "name": "Station Sign",
+      "kind": "card",
+      "refersTo": "station-sign",
+      "description": "Translucent enamel panel for a role or project; glows in its line ink when live.",
+      "html": "<article class=\"ds-station-sign\" tabindex=\"0\" style=\"--line: var(--line-magenta, #ff5bdc)\"><h3>Senior Software Engineer <span>·</span> Netsmartz</h3><p class=\"ds-station-meta\">2022 – Present <span class=\"ds-pill-current\">Current stop</span></p><p class=\"ds-station-body\">Building multi-tenant SaaS platforms and secure government systems.</p></article>",
+      "css": ".ds-station-sign { padding: 24px; border-radius: 12px; border: 1px solid var(--color-border-subtle, rgba(150,175,230,0.1)); background: color-mix(in oklab, var(--color-surface-primary, #0b1223) 85%, transparent); backdrop-filter: blur(4px); font-family: Inter, system-ui, sans-serif; transition: border-color 260ms cubic-bezier(0.16,1,0.3,1), box-shadow 260ms cubic-bezier(0.16,1,0.3,1); } .ds-station-sign h3 { margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em; color: var(--color-text-primary, #eef3ff); } .ds-station-sign h3 span { color: var(--color-text-muted, #8290b0); } .ds-station-meta { font-size: 0.875rem; color: var(--color-text-muted, #8290b0); } .ds-pill-current { margin-left: 12px; padding: 2px 8px; border-radius: 9999px; background: var(--color-accent-subtle, rgba(62,230,255,0.12)); color: var(--color-accent-primary, #3ee6ff); font-size: 0.75rem; font-weight: 500; } .ds-station-body { max-width: 65ch; line-height: 1.625; color: var(--color-text-secondary, #b0bbd6); } .ds-station-sign:hover, .ds-station-sign:focus-visible { outline: none; border-color: color-mix(in oklab, var(--line) 70%, transparent); box-shadow: 0 0 0 1px color-mix(in oklab, var(--line) 35%, transparent), 0 18px 50px -24px var(--line); }"
+    },
+    {
+      "name": "Tech Tag",
+      "kind": "chip",
+      "refersTo": "tech-tag",
+      "description": "Static stack tag inside signs.",
+      "html": "<ul class=\"ds-tags\"><li class=\"ds-tag\">React</li><li class=\"ds-tag\">TypeScript</li><li class=\"ds-tag\">AWS</li></ul>",
+      "css": ".ds-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; } .ds-tag { padding: 4px 8px; border-radius: 6px; border: 1px solid var(--color-border-subtle, rgba(150,175,230,0.1)); background: var(--color-surface-secondary, #101930); color: var(--color-text-secondary, #b0bbd6); font-family: Inter, system-ui, sans-serif; font-size: 0.75rem; }"
+    },
+    {
+      "name": "Skill Line",
+      "kind": "custom",
+      "refersTo": "roundel",
+      "description": "A domain as a line of ringed stops; inks in its colour on hover or focus within.",
+      "html": "<div class=\"ds-skill-row\" tabindex=\"0\" style=\"--line: var(--line-amber, #ffb547)\"><ol class=\"ds-skill-line\"><li><span class=\"ds-stop\"></span>Node.js</li><li><span class=\"ds-stop\"></span>PostgreSQL</li><li><span class=\"ds-stop\"></span>Redis</li></ol></div>",
+      "css": ".ds-skill-row { --line-live: var(--line-rest, #34405e); padding: 16px 0; } .ds-skill-row:hover, .ds-skill-row:focus-within, .ds-skill-row:focus-visible { --line-live: var(--line); outline: none; } .ds-skill-line { display: flex; list-style: none; margin: 0; padding: 0; } .ds-skill-line li { position: relative; display: flex; flex-direction: column; gap: 8px; padding-right: 20px; font-family: Inter, system-ui, sans-serif; font-size: 0.75rem; color: var(--color-text-secondary, #b0bbd6); } .ds-skill-line li::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 4px; background: var(--line-live); transition: background-color 220ms ease-out; } .ds-skill-line li:first-child::before { left: 7px; border-radius: 9999px 0 0 9999px; } .ds-skill-line li:last-child::before { right: auto; width: 7px; } .ds-stop { position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 9999px; border: 3px solid var(--line-live); background: var(--transit-station, #070b16); box-sizing: border-box; transition: border-color 220ms ease-out; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Transit Network",
+    "overview": "The public portfolio is a city transit system after dark. The ground is midnight navy crossed by a faint 56px map grid; content sits on backlit enamel station signs; the current role sits on a short three-stop line; every career stop is a station on a line. The network is the organizing idea, not decoration: roles are stations on a vertical route, stacks are coloured lines, shipped projects are interchanges, and the hero is a live network map of exactly those stations.\n\nColour is signal. Four line inks (cyan, magenta, amber, lime) exist, but anything at rest sits in a grey line colour; ink arrives only where something is active, current, hovered, focused or targeted by hash. The result is a dark, quiet field that lights up under the visitor's attention: the pointer lights the grid around it, a ring cursor snaps onto interactive targets, and a train marker rides the experience route at the visitor's scroll position.\n\nThe daytime theme is the same network printed as a daytime map: cool paper ground, white signs, the same four inks deepened for legibility on light. Density is moderate: generous 80px section rhythm, signs with 24 to 32px interiors, a 75rem stage.",
+    "keyCharacteristics": [
+      "Midnight ground with a 56px map grid that the pointer lights locally.",
+      "Rest in grey, ink on activity: line colours mark only what is live.",
+      "Round roundels as line bullets; vertical route rail with a riding marker.",
+      "Translucent enamel signage panels (85% surface, backdrop blur) over the grid.",
+      "Mono reserved for machine-like transit text: map station codes.",
+      "Night by default; daytime map as a full, deliberate second theme."
+    ],
+    "rules": [
+      {
+        "name": "The Rest In Grey Rule",
+        "body": "A line ink appears only on something live: hovered, focused, hash-targeted, the current role, or the visitor's own position. At rest every roundel, rail and station dot is `line-rest`. The two standing exceptions are map furniture, not decoration: the hero line legend (a key must show its colours) and the lit roundel that marks \"you are here\" (brand mark, \"Ride the line\").",
+        "section": "colors"
+      },
+      {
+        "name": "The One Signal Rule",
+        "body": "Signal Cyan is the only colour that means \"you can act here\". Line inks identify lines; they never colour buttons or links.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is Machinery Rule",
+        "body": "JetBrains Mono is for map station codes only. Headings, buttons, tags and body never switch to mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lit Not Lifted Rule",
+        "body": "Panels never gain a neutral grey drop shadow or move upward on hover. A live sign glows in its own line colour instead.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every line element in Line Rest until it is hovered, focused, hash-targeted, current, or marks the visitor's position.",
+      "**Do** give each station a `--line` ink and let roundels, dots, rails and the sign glow read from it.",
+      "**Do** set panels as translucent station surface (85%) with backdrop blur over the grid, edged by a subtle rule.",
+      "**Do** use Signal Cyan (Deep Signal / Day Ink by day) for every actionable thing, and the 2px signal focus ring with ground offset everywhere.",
+      "**Do** set body copy in Inter explicitly (`font-body`) and headings in Geist semibold with negative tracking.",
+      "**Do** reserve mono for map station codes.",
+      "**Do** define every new colour for both the night network and the daytime map.",
+      "**Do** honour reduced motion: no stop arrival animation, no route marker, no canvas fade, instant scroll."
+    ],
+    "donts": [
+      "**Don't** colour buttons, links or headings with line inks; they identify lines, not actions.",
+      "**Don't** give panels neutral drop shadows or hover lifts; a live sign glows in its line colour.",
+      "**Don't** spread tracked uppercase labels or small captions above headings.",
+      "**Don't** light the whole network at once outside the legend; colour everywhere means no colour means anything.",
+      "**Don't** hide the native cursor behind the ring."
+    ]
+  }
+}

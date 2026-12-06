@@ -10,6 +10,7 @@ import { FooterSection } from '../components/portfolio/sections/footer-section';
 import { HeroSection } from '../components/portfolio/sections/hero-section';
 import { ProjectsSection } from '../components/portfolio/sections/projects-section';
 import { SkillsSection } from '../components/portfolio/sections/skills-section';
+import { PointerLayer } from '../components/transit/pointer-layer';
 
 export default function HomePage(): ReactElement {
   const { profile, experience, projects, skills, contact, navigation } =
@@ -17,9 +18,15 @@ export default function HomePage(): ReactElement {
 
   return (
     <>
+      <PointerLayer />
       <PortfolioNav items={navigation} name={profile.name} />
       <main>
-        <HeroSection contact={contact} profile={profile} />
+        <HeroSection
+          contact={contact}
+          experience={experience}
+          profile={profile}
+          projects={projects}
+        />
         <AboutSection profile={profile} />
         <ExperienceSection experience={experience} />
         <ProjectsSection projects={projects} />

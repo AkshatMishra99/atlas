@@ -39,6 +39,9 @@ export const experience: readonly ExperienceEntry[] = [
       'MySQL',
       'PostgreSQL',
       'MongoDB',
+      'Redis',
+      'AWS',
+      'Docker',
     ],
     achievements: [
       'Developed dynamic React modules with Redux for state management across multiple client projects.',
