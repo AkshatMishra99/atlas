@@ -46,6 +46,7 @@ export interface StatusFilterProps {
   readonly label?: string;
   readonly value: string | null;
   readonly options: readonly FilterOption[];
+  readonly allOptionLabel?: string;
   readonly onValueChange: (value: string | null) => void;
 }
 
@@ -54,6 +55,7 @@ export function StatusFilter({
   label = 'Status',
   value,
   options,
+  allOptionLabel = 'All statuses',
   onValueChange,
 }: StatusFilterProps): ReactElement {
   return (
@@ -69,7 +71,7 @@ export function StatusFilter({
           onValueChange(event.target.value.length > 0 ? event.target.value : null);
         }}
       >
-        <option value="">All statuses</option>
+        <option value="">{allOptionLabel}</option>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}
@@ -178,7 +180,7 @@ export function FilterBar({ children }: FilterBarProps): ReactElement {
   return (
     <div
       aria-label="Table filters"
-      className="rounded-lg border border-border-subtle bg-surface-primary p-4"
+      className="rounded-lg border border-border-subtle bg-surface-primary p-4 shadow-sm"
       role="search"
     >
       <Inline align="end" className="flex-wrap" gap={4}>

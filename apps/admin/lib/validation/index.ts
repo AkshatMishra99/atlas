@@ -53,3 +53,19 @@ export type {
   GetProjectsInput,
   UpdateProjectFormInput,
 } from './project';
+export {
+  createSkillSchema,
+  deleteSkillSchema,
+  getSkillSchema,
+  getSkillsSchema,
+  reorderSkillSchema,
+  updateSkillSchema,
+} from './skill';
+export type {
+  CreateSkillFormInput,
+  DeleteSkillInput,
+  GetSkillInput,
+  GetSkillsInput,
+  ReorderSkillInput,
+  UpdateSkillFormInput,
+} from './skill';

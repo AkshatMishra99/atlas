@@ -137,12 +137,35 @@ export class SkillApplicationServiceImpl implements SkillApplicationService {
     return this.domainService.getById(id);
   }
 
-  create(data: CreateSkillInput): Promise<Skill> {
-    return this.domainService.create(data);
+  getBySlug(slug: string): Promise<Skill | null> {
+    return this.domainService.getBySlug(slug);
   }
 
-  update(id: string, data: UpdateSkillInput): Promise<Skill> {
-    return this.domainService.update(id, data);
+  async create(data: CreateSkillInput): Promise<Skill> {
+    const baseSlug = slugify(data.slug ?? data.name);
+    const slug = await resolveUniqueSlug(baseSlug, async (candidate) => {
+      const existing = await this.domainService.getBySlug(candidate);
+      return existing === null;
+    });
+
+    return this.domainService.create({ ...data, slug });
+  }
+
+  async update(id: string, data: UpdateSkillInput): Promise<Skill> {
+    if (data.slug === undefined) {
+      return this.domainService.update(id, data);
+    }
+
+    const slug = await resolveUniqueSlug(slugify(data.slug), async (candidate) => {
+      const existing = await this.domainService.getBySlug(candidate);
+      return existing === null || existing.id === id;
+    });
+
+    return this.domainService.update(id, { ...data, slug });
+  }
+
+  reorder(id: string, displayOrder: number): Promise<Skill> {
+    return this.domainService.reorder(id, displayOrder);
   }
 
   delete(id: string): Promise<void> {

@@ -5,6 +5,7 @@ import type {
   Project,
   Skill,
 } from '../domain/entities';
+import { SkillEntity } from '../domain/skill';
 import type {
   CreateContactInput,
   CreateExperienceInput,
@@ -101,6 +102,12 @@ export class ProjectDomainService {
   }
 }
 
+function createSkillNotFoundError(): Error & { readonly code: 'NOT_FOUND' } {
+  const error = new Error('Skill not found.') as Error & { code: 'NOT_FOUND' };
+  error.code = 'NOT_FOUND';
+  return error;
+}
+
 export class SkillDomainService {
   constructor(private readonly repository: SkillRepository) {}
 
@@ -112,12 +119,88 @@ export class SkillDomainService {
     return this.repository.getById(id);
   }
 
-  create(data: CreateSkillInput): Promise<Skill> {
-    return this.repository.create(data);
+  getBySlug(slug: string): Promise<Skill | null> {
+    return this.repository.getBySlug(slug);
   }
 
-  update(id: string, data: UpdateSkillInput): Promise<Skill> {
-    return this.repository.update(id, data);
+  create(data: CreateSkillInput & { readonly slug: string }): Promise<Skill> {
+    const skill = SkillEntity.create({
+      name: data.name,
+      slug: data.slug,
+      category: data.category,
+      description: data.description ?? null,
+      level: data.level,
+      featured: data.featured ?? false,
+      featuredOrder: data.featuredOrder ?? null,
+      published: data.published ?? true,
+      displayOrder: data.displayOrder ?? 0,
+    });
+
+    return this.repository.create(skill.toWriteModel());
+  }
+
+  async update(id: string, data: UpdateSkillInput): Promise<Skill> {
+    const existing = await this.repository.getById(id);
+
+    if (!existing) {
+      throw createSkillNotFoundError();
+    }
+
+    const next = SkillEntity.restore(existing).update(data);
+    return this.repository.update(id, next.toWriteModel());
+  }
+
+  async reorder(id: string, displayOrder: number): Promise<Skill> {
+    const existing = await this.repository.getById(id);
+
+    if (!existing) {
+      throw createSkillNotFoundError();
+    }
+
+    const next = SkillEntity.restore(existing).updateDisplayOrder(displayOrder);
+    return this.repository.update(id, {
+      displayOrder: next.toWriteModel().displayOrder,
+    });
+  }
+
+  async publish(id: string): Promise<Skill> {
+    const existing = await this.repository.getById(id);
+
+    if (!existing) {
+      throw createSkillNotFoundError();
+    }
+
+    const next = SkillEntity.restore(existing).publish();
+    return this.repository.update(id, next.toWriteModel());
+  }
+
+  async unpublish(id: string): Promise<Skill> {
+    const existing = await this.repository.getById(id);
+
+    if (!existing) {
+      throw createSkillNotFoundError();
+    }
+
+    const next = SkillEntity.restore(existing).unpublish();
+    return this.repository.update(id, next.toWriteModel());
+  }
+
+  async updateFeaturedState(
+    id: string,
+    featured: boolean,
+    featuredOrder: number | null,
+  ): Promise<Skill> {
+    const existing = await this.repository.getById(id);
+
+    if (!existing) {
+      throw createSkillNotFoundError();
+    }
+
+    const next = SkillEntity.restore(existing).updateFeaturedState(
+      featured,
+      featuredOrder,
+    );
+    return this.repository.update(id, next.toWriteModel());
   }
 
   delete(id: string): Promise<void> {

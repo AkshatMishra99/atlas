@@ -1,4 +1,10 @@
-import type { EmploymentType, ProjectStatus, SettingValueType } from '../domain/entities';
+import type {
+  EmploymentType,
+  ProjectStatus,
+  SettingValueType,
+  SkillCategory,
+  SkillLevel,
+} from '../domain/entities';
 
 export interface CreateProfileInput {
   readonly name: string;
@@ -112,13 +118,25 @@ export interface UpdateProjectInput {
 
 export interface CreateSkillInput {
   readonly name: string;
-  readonly category: string;
+  readonly slug?: string;
+  readonly category: SkillCategory;
+  readonly description?: string | null;
+  readonly level: SkillLevel;
+  readonly featured?: boolean;
+  readonly featuredOrder?: number | null;
+  readonly published?: boolean;
   readonly displayOrder?: number;
 }
 
 export interface UpdateSkillInput {
   readonly name?: string;
-  readonly category?: string;
+  readonly slug?: string;
+  readonly category?: SkillCategory;
+  readonly description?: string | null;
+  readonly level?: SkillLevel;
+  readonly featured?: boolean;
+  readonly featuredOrder?: number | null;
+  readonly published?: boolean;
   readonly displayOrder?: number;
 }
 

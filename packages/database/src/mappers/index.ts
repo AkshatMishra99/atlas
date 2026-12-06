@@ -8,6 +8,8 @@ import type {
   Setting as PrismaSetting,
   SettingValueType as PrismaSettingValueType,
   Skill as PrismaSkill,
+  SkillCategory as PrismaSkillCategory,
+  SkillLevel as PrismaSkillLevel,
 } from '@prisma/client';
 
 import type {
@@ -20,6 +22,8 @@ import type {
   Setting,
   SettingValueType,
   Skill,
+  SkillCategory,
+  SkillLevel,
 } from '../domain/entities';
 import type {
   CreateContactInput,
@@ -322,17 +326,31 @@ export function toDomainSkill(record: PrismaSkill): Skill {
   return {
     id: record.id,
     name: record.name,
-    category: record.category,
+    slug: record.slug,
+    category: record.category as SkillCategory,
+    description: record.description,
+    level: record.level as SkillLevel,
+    featured: record.featured,
+    featuredOrder: record.featuredOrder,
+    published: record.published,
     displayOrder: record.displayOrder,
     createdAt: record.createdAt,
     updatedAt: record.updatedAt,
   };
 }
 
-export function toPrismaSkillCreate(input: CreateSkillInput) {
+export function toPrismaSkillCreate(
+  input: CreateSkillInput & { readonly slug: string },
+) {
   return {
     name: input.name,
-    category: input.category,
+    slug: input.slug,
+    category: input.category as PrismaSkillCategory,
+    description: input.description ?? null,
+    level: input.level as PrismaSkillLevel,
+    featured: input.featured ?? false,
+    featuredOrder: input.featuredOrder ?? null,
+    published: input.published ?? true,
     displayOrder: input.displayOrder ?? 0,
   };
 }
@@ -340,7 +358,21 @@ export function toPrismaSkillCreate(input: CreateSkillInput) {
 export function toPrismaSkillUpdate(input: UpdateSkillInput) {
   return {
     ...(input.name !== undefined ? { name: input.name } : {}),
-    ...(input.category !== undefined ? { category: input.category } : {}),
+    ...(input.slug !== undefined ? { slug: input.slug } : {}),
+    ...(input.category !== undefined
+      ? { category: input.category as PrismaSkillCategory }
+      : {}),
+    ...(input.description !== undefined
+      ? { description: input.description }
+      : {}),
+    ...(input.level !== undefined
+      ? { level: input.level as PrismaSkillLevel }
+      : {}),
+    ...(input.featured !== undefined ? { featured: input.featured } : {}),
+    ...(input.featuredOrder !== undefined
+      ? { featuredOrder: input.featuredOrder }
+      : {}),
+    ...(input.published !== undefined ? { published: input.published } : {}),
     ...(input.displayOrder !== undefined
       ? { displayOrder: input.displayOrder }
       : {}),

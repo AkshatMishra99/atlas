@@ -9,6 +9,28 @@ export type EmploymentType =
 
 export type SettingValueType = 'string' | 'number' | 'boolean' | 'json';
 
+export const SKILL_LEVELS = [
+  'beginner',
+  'intermediate',
+  'advanced',
+  'expert',
+] as const;
+
+export type SkillLevel = (typeof SKILL_LEVELS)[number];
+
+export const SKILL_CATEGORIES = [
+  'Frontend',
+  'Backend',
+  'Database',
+  'Architecture',
+  'DevOps',
+  'Testing',
+  'Tools',
+  'Other',
+] as const;
+
+export type SkillCategory = (typeof SKILL_CATEGORIES)[number];
+
 export interface Profile {
   readonly id: string;
   readonly name: string;
@@ -76,7 +98,13 @@ export interface Project {
 export interface Skill {
   readonly id: string;
   readonly name: string;
-  readonly category: string;
+  readonly slug: string;
+  readonly category: SkillCategory;
+  readonly description: string | null;
+  readonly level: SkillLevel;
+  readonly featured: boolean;
+  readonly featuredOrder: number | null;
+  readonly published: boolean;
   readonly displayOrder: number;
   readonly createdAt: Date;
   readonly updatedAt: Date;

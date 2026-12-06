@@ -50,7 +50,13 @@ export interface ProjectRepository
 }
 
 export interface SkillRepository
-  extends CrudRepository<Skill, CreateSkillInput, UpdateSkillInput> {}
+  extends Omit<
+    CrudRepository<Skill, CreateSkillInput, UpdateSkillInput>,
+    'create'
+  > {
+  create(data: CreateSkillInput & { readonly slug: string }): Promise<Skill>;
+  getBySlug(slug: string): Promise<Skill | null>;
+}
 
 export interface ContactRepository
   extends CrudRepository<Contact, CreateContactInput, UpdateContactInput> {}
