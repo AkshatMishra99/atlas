@@ -37,3 +37,11 @@ export {
   getProjects,
   updateProject,
 } from './project-actions';
+export {
+  createSkill,
+  deleteSkill,
+  getSkill,
+  getSkills,
+  reorderSkill,
+  updateSkill,
+} from './skill-actions';

@@ -28,3 +28,9 @@ export type {
 export { EXPERIENCE_EMPLOYMENT_TYPES } from './experience';
 export type { ProjectRecord, ProjectStatus } from './project';
 export { PROJECT_STATUSES } from './project';
+export type { SkillCategory, SkillLevel, SkillRecord } from './skill';
+export {
+  SKILL_CATEGORIES,
+  SKILL_LEVELS,
+  SKILL_LEVEL_LABELS,
+} from './skill';

@@ -15,3 +15,4 @@ Engineering Work Orders for platform governance, documentation, tooling, and cro
 | [EWO-PLATFORM-004](./EWO-PLATFORM-004.md) | Profile Management | Complete |
 | [EWO-PLATFORM-005](./EWO-PLATFORM-005.md) | Experience Management | Complete |
 | [EWO-PLATFORM-006](./EWO-PLATFORM-006.md) | Projects Management | Complete |
+| [EWO-PLATFORM-007](./EWO-PLATFORM-007.md) | Skills Management | Complete |

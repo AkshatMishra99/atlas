@@ -1,23 +1,25 @@
 import type { Metadata } from 'next';
 import type { ReactElement } from 'react';
 
-import { PlaceholderPage } from '../../../../components/pages/placeholder-page';
-import { getAdminNavItemBySegment } from '../../../../lib/navigation';
-
-const navItem = getAdminNavItemBySegment('skills');
+import { PageError } from '../../../../components/feedback/errors';
+import { SkillList } from '../../../../components/skills/skill-list';
+import { getSkills, isActionSuccess } from '../../../../lib/actions';
 
 export const metadata: Metadata = {
   title: 'Skills — Atlas Admin',
 };
 
-export default function SkillsPage(): ReactElement {
-  return (
-    <PlaceholderPage
-      description={
-        navItem?.description ??
-        'Skills management will be available in a future milestone.'
-      }
-      title="Skills"
-    />
-  );
+export default async function SkillsPage(): Promise<ReactElement> {
+  const result = await getSkills({});
+
+  if (!isActionSuccess(result)) {
+    return (
+      <PageError
+        message={result.error.message}
+        title="Unable to load skills"
+      />
+    );
+  }
+
+  return <SkillList initialSkills={result.data} />;
 }

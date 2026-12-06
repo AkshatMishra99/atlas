@@ -130,12 +130,24 @@ model Project {
 }
 
 model Skill {
-  id           String   @id @default(uuid()) @db.Uuid
-  name         String
-  category     String
-  displayOrder Int      @default(0)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id            String        @id @default(uuid()) @db.Uuid
+  name          String
+  slug          String        @unique
+  category      SkillCategory
+  description   String?
+  level         SkillLevel
+  featured      Boolean       @default(false)
+  featuredOrder Int?
+  published     Boolean       @default(true)
+  displayOrder  Int           @default(0)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([displayOrder, createdAt])
+  @@index([category])
+  @@index([level])
+  @@index([published])
+  @@index([featured])
 }
 
 model Contact {
@@ -163,6 +175,24 @@ enum ProjectStatus {
   active
   completed
   archived
+}
+
+enum SkillLevel {
+  beginner
+  intermediate
+  advanced
+  expert
+}
+
+enum SkillCategory {
+  Frontend
+  Backend
+  Database
+  Architecture
+  DevOps
+  Testing
+  Tools
+  Other
 }
 
 enum EmploymentType {

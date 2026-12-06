@@ -15,8 +15,12 @@ export type {
   Setting,
   SettingValueType,
   Skill,
+  SkillCategory,
+  SkillLevel,
   User,
 } from './domain';
+export { SKILL_CATEGORIES, SKILL_LEVELS, SkillDomainError, SkillEntity } from './domain';
+export type { SkillWriteModel } from './domain';
 export type {
   CreateContactInput,
   CreateExperienceInput,

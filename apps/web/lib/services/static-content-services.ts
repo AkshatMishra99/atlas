@@ -1,20 +1,22 @@
-import type {
-  Contact,
-  CreateContactInput,
-  CreateExperienceInput,
-  CreateProfileInput,
-  CreateProjectInput,
-  CreateSkillInput,
-  Experience,
-  Profile,
-  Project,
-  ProjectStatus,
-  Skill,
-  UpdateContactInput,
-  UpdateExperienceInput,
-  UpdateProfileInput,
-  UpdateProjectInput,
-  UpdateSkillInput,
+import {
+  SKILL_CATEGORIES,
+  type Contact,
+  type CreateContactInput,
+  type CreateExperienceInput,
+  type CreateProfileInput,
+  type CreateProjectInput,
+  type CreateSkillInput,
+  type Experience,
+  type Profile,
+  type Project,
+  type ProjectStatus,
+  type Skill,
+  type SkillCategory,
+  type UpdateContactInput,
+  type UpdateExperienceInput,
+  type UpdateProfileInput,
+  type UpdateProjectInput,
+  type UpdateSkillInput,
 } from '@atlas/database';
 import {
   contact as staticContact,
@@ -139,12 +141,34 @@ export function mapStaticSkills(): readonly Skill[] {
     category.skills.map((skill, skillIndex) => ({
       id: `${category.id}-${skill.toLowerCase().replace(/\s+/g, '-')}`,
       name: skill,
-      category: category.name,
+      slug: skill
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, ''),
+      category: toStaticSkillCategory(category.name),
+      description: null,
+      level: 'intermediate',
+      featured: false,
+      featuredOrder: null,
+      published: true,
       displayOrder: categoryIndex * 100 + skillIndex,
       createdAt: STATIC_TIMESTAMP,
       updatedAt: STATIC_TIMESTAMP,
     })),
   );
+}
+
+function toStaticSkillCategory(name: string): SkillCategory {
+  if (name === 'Databases') {
+    return 'Database';
+  }
+
+  if (SKILL_CATEGORIES.some((category) => category === name)) {
+    return name as SkillCategory;
+  }
+
+  return 'Other';
 }
 
 export function mapStaticContact(): Contact {
@@ -242,12 +266,20 @@ export class StaticSkillService {
     return mapStaticSkills().find((entry) => entry.id === id) ?? null;
   }
 
+  async getBySlug(slug: string): Promise<Skill | null> {
+    return mapStaticSkills().find((entry) => entry.slug === slug) ?? null;
+  }
+
   async create(_data: CreateSkillInput): Promise<Skill> {
     notSupported('Skill creation');
   }
 
   async update(_id: string, _data: UpdateSkillInput): Promise<Skill> {
     notSupported('Skill updates');
+  }
+
+  async reorder(_id: string, _displayOrder: number): Promise<Skill> {
+    notSupported('Skill reordering');
   }
 
   async delete(_id: string): Promise<void> {

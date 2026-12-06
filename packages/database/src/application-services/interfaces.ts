@@ -43,7 +43,10 @@ export interface ProjectApplicationService
 }
 
 export interface SkillApplicationService
-  extends CrudRepository<Skill, CreateSkillInput, UpdateSkillInput> {}
+  extends CrudRepository<Skill, CreateSkillInput, UpdateSkillInput> {
+  getBySlug(slug: string): Promise<Skill | null>;
+  reorder(id: string, displayOrder: number): Promise<Skill>;
+}
 
 export interface ContactApplicationService
   extends CrudRepository<
