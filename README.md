@@ -82,6 +82,14 @@ The portfolio application reads content through services and must not access the
 
 ---
 
+## Getting Started
+
+All commands for setup, development, quality gates, and database tasks are listed in [docs/commands.md](docs/commands.md).
+
+Environment configuration is documented in [docs/environment.md](docs/environment.md).
+
+---
+
 ## Documentation
 
 Project documentation is available under:
