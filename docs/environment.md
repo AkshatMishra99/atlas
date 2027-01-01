@@ -39,6 +39,7 @@ Resolution precedence:
 | `PORTFOLIO_URL` | Public base URL of the portfolio (web). The admin calls `<PORTFOLIO_URL>/api/revalidate` after content changes |
 | `REVALIDATE_SECRET` | Shared secret for portfolio revalidation. Set the same value in web and admin |
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob read-write token for admin uploads. The store must have **public** access |
+| `SITE_URL` | Public URL of the portfolio, for canonical links, the sitemap, robots.txt and link previews. Falls back to the Vercel production domain |
 
 ### Seed-only variables
 
@@ -75,6 +76,7 @@ Requirements depend on the resolved Atlas environment and the operation being pe
 | `ATLAS_ENV` | Optional | Recommended | Recommended | Optional | Set explicitly when platform defaults are insufficient |
 | `PORTFOLIO_URL` | Optional | Required | Required | Optional | Admin only. Without it, admin changes reach the portfolio within an hour |
 | `REVALIDATE_SECRET` | Optional | Required | Required | Optional | Web and admin. Without it, revalidation is off and the portfolio rebuilds hourly |
+| `SITE_URL` | Optional | Optional | Recommended | Optional | Web only. Set once a custom domain is live |
 | `BLOB_READ_WRITE_TOKEN` | Optional | Required | Required | Optional | Admin only. Without it, uploads are off and fields accept pasted URLs only. Vercel adds it when the Blob store is connected to the admin project |
 | `ADMIN_EMAIL` | Seed only | Seed only | Seed only | — | Required only for `db:seed-admin` |
 | `ADMIN_PASSWORD` | Seed only | Seed only | Seed only | — | Required only for `db:seed-admin` |
@@ -255,6 +257,8 @@ To change the administrator password in a live environment, use the future admin
 Atlas applications are standard Next.js App Router projects. Environment variables configured in the platform are injected at runtime and take precedence over committed files.
 
 ### Vercel
+
+Step-by-step setup for both projects is in [deployment.md](./deployment.md).
 
 Recommended for `@atlas/web`, `@atlas/handbook`, and `@atlas/admin`.
 
