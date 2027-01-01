@@ -20,6 +20,7 @@
   },
   "scripts": {
     "build": "node scripts/generate.mjs",
+    "postinstall": "node scripts/generate.mjs --warn-on-failure",
     "typecheck": "tsc --noEmit",
     "lint": "node -e \"process.exit(0)\"",
     "db:generate": "node scripts/generate.mjs",

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import type { ReactElement } from 'react';
 
 export const metadata: Metadata = {
@@ -27,12 +28,12 @@ export default function NotFound(): ReactElement {
           </p>
         </div>
 
-        <a
+        <Link
           className="inline-flex h-12 w-fit items-center rounded-md bg-accent-solid px-5 font-medium text-accent-contrast transition-colors duration-fast hover:bg-accent-solid-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-primary"
           href="/"
         >
           Back to the network
-        </a>
+        </Link>
       </div>
     </main>
   );
