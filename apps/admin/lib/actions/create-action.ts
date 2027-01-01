@@ -22,7 +22,7 @@ import {
  * checks that a session cookie is present on /dashboard pages. Every action
  * therefore verifies a real admin session itself before doing anything.
  */
-async function hasAdminSession(): Promise<boolean> {
+export async function hasAdminSession(): Promise<boolean> {
   try {
     return (await getServerSession()) !== null;
   } catch {

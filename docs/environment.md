@@ -38,6 +38,7 @@ Resolution precedence:
 | `ADMIN_URL` | Alias for `BETTER_AUTH_URL` |
 | `PORTFOLIO_URL` | Public base URL of the portfolio (web). The admin calls `<PORTFOLIO_URL>/api/revalidate` after content changes |
 | `REVALIDATE_SECRET` | Shared secret for portfolio revalidation. Set the same value in web and admin |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob read-write token for admin uploads. The store must have **public** access |
 
 ### Seed-only variables
 
@@ -74,6 +75,7 @@ Requirements depend on the resolved Atlas environment and the operation being pe
 | `ATLAS_ENV` | Optional | Recommended | Recommended | Optional | Set explicitly when platform defaults are insufficient |
 | `PORTFOLIO_URL` | Optional | Required | Required | Optional | Admin only. Without it, admin changes reach the portfolio within an hour |
 | `REVALIDATE_SECRET` | Optional | Required | Required | Optional | Web and admin. Without it, revalidation is off and the portfolio rebuilds hourly |
+| `BLOB_READ_WRITE_TOKEN` | Optional | Required | Required | Optional | Admin only. Without it, uploads are off and fields accept pasted URLs only. Vercel adds it when the Blob store is connected to the admin project |
 | `ADMIN_EMAIL` | Seed only | Seed only | Seed only | — | Required only for `db:seed-admin` |
 | `ADMIN_PASSWORD` | Seed only | Seed only | Seed only | — | Required only for `db:seed-admin` |
 | `ADMIN_NAME` | Optional | Optional | Optional | — | Seed only |

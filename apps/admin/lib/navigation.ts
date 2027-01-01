@@ -40,7 +40,7 @@ export const adminNavItems: readonly AdminNavItem[] = [
     id: 'media',
     label: 'Media',
     href: '/dashboard/media',
-    description: 'Manage media assets.',
+    description: 'Uploaded files and where they are used.',
   },
   {
     id: 'settings',
