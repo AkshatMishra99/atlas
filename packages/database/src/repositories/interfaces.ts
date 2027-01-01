@@ -3,6 +3,7 @@ import type {
   Experience,
   Profile,
   Project,
+  Setting,
   Skill,
 } from '../domain/entities';
 import type {
@@ -10,6 +11,7 @@ import type {
   CreateExperienceInput,
   CreateProfileInput,
   CreateProjectInput,
+  CreateSettingInput,
   CreateSkillInput,
   UpdateContactInput,
   UpdateExperienceInput,
@@ -56,6 +58,13 @@ export interface SkillRepository
   > {
   create(data: CreateSkillInput & { readonly slug: string }): Promise<Skill>;
   getBySlug(slug: string): Promise<Skill | null>;
+}
+
+export interface SettingRepository {
+  getAll(): Promise<readonly Setting[]>;
+  getByKey(key: string): Promise<Setting | null>;
+  /** Creates or updates each setting by key, all in one transaction. */
+  upsertMany(inputs: readonly CreateSettingInput[]): Promise<readonly Setting[]>;
 }
 
 export interface ContactRepository

@@ -20,3 +20,31 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Mobile navigation drawer (components/shell/admin-mobile-nav.tsx) */
+.admin-drawer[open] {
+  animation: admin-drawer-in 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.admin-drawer[open]::backdrop {
+  animation: admin-drawer-fade 240ms ease-out;
+}
+
+@keyframes admin-drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes admin-drawer-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-drawer[open],
+  .admin-drawer[open]::backdrop {
+    animation: none;
+  }
+}
