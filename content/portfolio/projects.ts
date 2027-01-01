@@ -65,9 +65,9 @@ export const projects: readonly ProjectEntry[] = [
       'Established documentation-first engineering workflows and component standards.',
     ],
     status: 'active',
-    githubUrl: 'https://github.com/akshatmishra/atlas',
+    githubUrl: 'https://github.com/AkshatMishra99/atlas',
     links: [
-      { label: 'Source', href: 'https://github.com/akshatmishra/atlas' },
+      { label: 'Source', href: 'https://github.com/AkshatMishra99/atlas' },
     ],
   },
 ];

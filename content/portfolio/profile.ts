@@ -39,7 +39,7 @@ export const profile: PortfolioProfile = {
     {
       id: 'github',
       label: 'GitHub',
-      href: 'https://github.com/akshatmishra',
+      href: 'https://github.com/AkshatMishra99',
     },
     {
       id: 'linkedin',
