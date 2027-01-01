@@ -5,17 +5,24 @@ import { Container, Section } from '@atlas/ui/layout';
 
 interface ContactSectionProps {
   readonly contact: ContactInfo;
+  /** From admin Settings. */
+  readonly availabilityNote: string;
+}
+
+/** "https://www.linkedin.com/in/name/" → "linkedin.com/in/name". */
+function displayUrl(href: string): string {
+  return href.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '');
 }
 
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-primary';
 
 /** The terminus: every line on the map ends here, at one clear action. */
-export function ContactSection({ contact }: ContactSectionProps): ReactElement {
+export function ContactSection({ contact, availabilityNote }: ContactSectionProps): ReactElement {
   const channels = [
-    { label: 'LinkedIn', value: 'linkedin.com/in/akshat-mishra-9903', href: contact.linkedin },
-    { label: 'GitHub', value: 'github.com/akshatmishra', href: contact.github },
-  ];
+    { label: 'LinkedIn', value: displayUrl(contact.linkedin), href: contact.linkedin },
+    { label: 'GitHub', value: displayUrl(contact.github), href: contact.github },
+  ].filter((channel) => channel.href.length > 0);
 
   return (
     <Section
@@ -35,8 +42,7 @@ export function ContactSection({ contact }: ContactSectionProps): ReactElement {
                 Let&apos;s connect
               </h2>
               <p className="max-w-[52ch] text-lg leading-relaxed text-text-secondary">
-                Open to engineering leadership conversations, platform work, and
-                impactful product teams. The fastest way to reach me is by email.
+                {availabilityNote}
               </p>
               <a
                 className={`w-fit break-all font-heading text-[clamp(1.25rem,2.6vw,2rem)] font-medium text-accent-primary underline decoration-1 underline-offset-[6px] transition-colors hover:decoration-2 ${focusRing} rounded-sm`}

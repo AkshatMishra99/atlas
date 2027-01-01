@@ -10,6 +10,8 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Atlas Admin',
   description: 'Internal portfolio content management for Project Atlas.',
+  // Internal tool: never in search results.
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({

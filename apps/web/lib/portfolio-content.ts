@@ -12,10 +12,12 @@ import {
 } from '@atlas/content';
 import {
   SKILL_CATEGORIES,
+  toSiteSettings,
   type Contact,
   type Experience,
   type Profile,
   type Project,
+  type SiteSettings,
   type Skill,
 } from '@atlas/database';
 
@@ -186,8 +188,13 @@ async function withFallback<T>(
 const nonEmpty = <T>(items: readonly T[]): readonly T[] | null =>
   items.length > 0 ? items : null;
 
-async function loadPortfolioContent(): Promise<PortfolioContent> {
-  const [profile, contact, experience, projects, skills] = await Promise.all([
+/** The page's content plus the site settings edited in admin. */
+export interface PortfolioPageContent extends PortfolioContent {
+  readonly settings: SiteSettings;
+}
+
+async function loadPortfolioContent(): Promise<PortfolioPageContent> {
+  const [profile, contact, experience, projects, skills, settings] = await Promise.all([
     withFallback('profile', async (services) => (await services.profile.getAll())[0]),
     withFallback('contact', async (services) => (await services.contact.getAll())[0]),
     withFallback('experience', async (services) => nonEmpty(await services.experience.getAll())),
@@ -197,6 +204,8 @@ async function loadPortfolioContent(): Promise<PortfolioContent> {
     withFallback('skills', async (services) =>
       nonEmpty((await services.skill.getAll()).filter((skill) => skill.published)),
     ),
+    // An empty table is valid here: every setting has a default.
+    withFallback('settings', async (services) => toSiteSettings(await services.settings.getAll())),
   ]);
 
   return {
@@ -206,6 +215,7 @@ async function loadPortfolioContent(): Promise<PortfolioContent> {
     skills: toSkillCategories(skills),
     contact: toContactInfo(contact, profile),
     navigation,
+    settings,
   };
 }
 

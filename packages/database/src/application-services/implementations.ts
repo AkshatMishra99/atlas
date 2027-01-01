@@ -3,6 +3,7 @@ import type {
   Experience,
   Profile,
   Project,
+  Setting,
   Skill,
 } from '../domain/entities';
 import type {
@@ -10,6 +11,7 @@ import type {
   CreateExperienceInput,
   CreateProfileInput,
   CreateProjectInput,
+  CreateSettingInput,
   CreateSkillInput,
   UpdateContactInput,
   UpdateExperienceInput,
@@ -22,6 +24,7 @@ import type {
   ExperienceDomainService,
   ProfileDomainService,
   ProjectDomainService,
+  SettingDomainService,
   SkillDomainService,
 } from '../domain-services';
 import type {
@@ -29,6 +32,7 @@ import type {
   ExperienceApplicationService,
   ProfileApplicationService,
   ProjectApplicationService,
+  SettingApplicationService,
   SkillApplicationService,
 } from './interfaces';
 import { resolveUniqueSlug, slugify } from './utils';
@@ -194,5 +198,21 @@ export class ContactApplicationServiceImpl implements ContactApplicationService 
 
   delete(id: string): Promise<void> {
     return this.domainService.delete(id);
+  }
+}
+
+export class SettingApplicationServiceImpl implements SettingApplicationService {
+  constructor(private readonly domainService: SettingDomainService) {}
+
+  getAll(): Promise<readonly Setting[]> {
+    return this.domainService.getAll();
+  }
+
+  getByKey(key: string): Promise<Setting | null> {
+    return this.domainService.getByKey(key);
+  }
+
+  upsertMany(inputs: readonly CreateSettingInput[]): Promise<readonly Setting[]> {
+    return this.domainService.upsertMany(inputs);
   }
 }

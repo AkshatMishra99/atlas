@@ -40,19 +40,13 @@ export const adminNavItems: readonly AdminNavItem[] = [
     id: 'media',
     label: 'Media',
     href: '/dashboard/media',
-    description: 'Manage media assets.',
-  },
-  {
-    id: 'blog',
-    label: 'Blog',
-    href: '/dashboard/blog',
-    description: 'Manage blog posts.',
+    description: 'Uploaded files and where they are used.',
   },
   {
     id: 'settings',
     label: 'Settings',
     href: '/dashboard/settings',
-    description: 'Configure platform settings.',
+    description: 'Site title, search description and availability.',
   },
 ] as const;
 

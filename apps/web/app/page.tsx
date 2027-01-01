@@ -1,5 +1,5 @@
+import type { Metadata } from 'next';
 import type { ReactElement } from 'react';
-
 
 import { PortfolioNav } from '../components/portfolio/portfolio-nav';
 import { AboutSection } from '../components/portfolio/sections/about-section';
@@ -15,8 +15,23 @@ import { getPortfolioContent } from '../lib/portfolio-content';
 /** Rebuilt in the background at most hourly; admin saves refresh it immediately. */
 export const revalidate = 3600;
 
+/** Title and description come from admin Settings, falling back to the profile. */
+export async function generateMetadata(): Promise<Metadata> {
+  const { profile, settings } = await getPortfolioContent();
+  const title = settings.siteTitle || `${profile.name} — Portfolio`;
+  const description = settings.seoDescription || profile.valueProposition;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: '/' },
+    openGraph: { title, description, type: 'website', url: '/', siteName: profile.name },
+    twitter: { card: 'summary_large_image', title, description },
+  };
+}
+
 export default async function HomePage(): Promise<ReactElement> {
-  const { profile, experience, projects, skills, contact, navigation } =
+  const { profile, experience, projects, skills, contact, navigation, settings } =
     await getPortfolioContent();
 
   return (
@@ -27,6 +42,7 @@ export default async function HomePage(): Promise<ReactElement> {
         <HeroSection
           contact={contact}
           experience={experience}
+          openToWork={settings.openToWork}
           profile={profile}
           projects={projects}
         />
@@ -34,7 +50,7 @@ export default async function HomePage(): Promise<ReactElement> {
         <ExperienceSection experience={experience} />
         <ProjectsSection projects={projects} />
         <SkillsSection skills={skills} />
-        <ContactSection contact={contact} />
+        <ContactSection availabilityNote={settings.availabilityNote} contact={contact} />
       </main>
       <FooterSection name={profile.name} />
     </>

@@ -320,6 +320,24 @@ html[data-pointer='live'] .transit-cursor {
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--line-cyan) 18%, transparent);
 }
 
+.current-stop-row[data-tone='go'] .current-stop-dot {
+  border-color: var(--line-lime);
+  animation: stop-boarding 2.4s ease-in-out infinite;
+}
+
+.current-stop-row[data-tone='go'] .current-stop-value {
+  color: var(--color-text-primary);
+}
+
+@keyframes stop-boarding {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--line-lime) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--line-lime) 0%, transparent);
+  }
+}
+
 .current-stop-label {
   font-size: 13px;
   color: var(--color-text-muted);
@@ -524,7 +542,8 @@ html[data-pointer='live'] .transit-cursor {
 
 @media (prefers-reduced-motion: reduce) {
   .transit-scene canvas,
-  .current-stop-row {
+  .current-stop-row,
+  .current-stop-row[data-tone='go'] .current-stop-dot {
     animation: none;
   }
 

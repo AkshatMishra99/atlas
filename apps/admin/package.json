@@ -12,6 +12,7 @@
     "@atlas/config": "workspace:*",
     "@atlas/database": "workspace:*",
     "@atlas/ui": "workspace:*",
+    "@vercel/blob": "^3.0.1",
     "better-auth": "^1.6.25",
     "next": "^15.1.0",
     "react": "^19.0.0",
@@ -19,6 +20,7 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@prisma/nextjs-monorepo-workaround-plugin": "^6.19.3",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

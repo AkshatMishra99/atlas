@@ -12,7 +12,7 @@ import {
   FormActions,
   FormHeader,
   FormSection,
-  ImagePickerField,
+  MediaField,
   SelectField,
   SlugField,
   TextField,
@@ -326,7 +326,7 @@ export function ProjectForm({
           </FormSection>
 
           <FormSection
-            description="Repository, demo, and thumbnail URL. Media uploads ship with the media module."
+            description="Repository and demo links, and a thumbnail image."
             title="Links & media"
           >
             <div className="grid gap-4 md:grid-cols-2">
@@ -347,8 +347,9 @@ export function ProjectForm({
                 onChange={(event) => setDemoUrl(event.target.value)}
               />
             </div>
-            <ImagePickerField
-              description="Thumbnail URL. Upload support ships with the media module."
+            <MediaField
+              folder="projects"
+              kind="image"
               error={getFirstFieldError(fieldErrors, 'thumbnail')}
               id="project-thumbnail"
               label="Thumbnail"
