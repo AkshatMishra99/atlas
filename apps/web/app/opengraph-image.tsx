@@ -94,9 +94,9 @@ export default async function OpengraphImage(): Promise<ImageResponse> {
             {profile.name}
           </div>
           <div style={{ display: 'flex', fontSize: 38, color: INK.cyan }}>{profile.title}</div>
-          <div style={{ display: 'flex', fontSize: 26, lineHeight: 1.4, color: INK.muted }}>
-            {profile.valueProposition.length > 140
-              ? `${profile.valueProposition.slice(0, 137).trimEnd()}…`
+          <div style={{ display: 'flex', fontSize: 24, lineHeight: 1.4, color: INK.muted }}>
+            {profile.valueProposition.length > 180
+              ? `${profile.valueProposition.slice(0, 177).trimEnd()}…`
               : profile.valueProposition}
           </div>
         </div>

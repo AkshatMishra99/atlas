@@ -88,6 +88,8 @@ All commands for setup, development, quality gates, and database tasks are liste
 
 Environment configuration is documented in [docs/environment.md](docs/environment.md).
 
+Deploying to Vercel is covered step by step in [docs/deployment.md](docs/deployment.md).
+
 ---
 
 ## Documentation
