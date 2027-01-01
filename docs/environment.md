@@ -122,7 +122,7 @@ pnpm --filter @atlas/database db:seed-admin
 
 | Application | Default URL |
 |-------------|-------------|
-| Portfolio (`@atlas/web`) | `http://localhost:3000` |
+| Portfolio (`@atlas/web`) | `http://localhost:3003` |
 | Handbook (`@atlas/handbook`) | `http://localhost:3001` |
 | Admin (`@atlas/admin`) | `http://localhost:3002` |
 
@@ -275,7 +275,7 @@ Example project mapping:
 
 | Vercel project | Application | Port (local) |
 |----------------|-------------|--------------|
-| `atlas-web` | `@atlas/web` | 3000 |
+| `atlas-web` | `@atlas/web` | 3003 |
 | `atlas-handbook` | `@atlas/handbook` | 3001 |
 | `atlas-admin` | `@atlas/admin` | 3002 |
 
