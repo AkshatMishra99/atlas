@@ -24,7 +24,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,
-    openGraph: { title, description, type: 'website' },
+    alternates: { canonical: '/' },
+    openGraph: { title, description, type: 'website', url: '/', siteName: profile.name },
     twitter: { card: 'summary_large_image', title, description },
   };
 }
