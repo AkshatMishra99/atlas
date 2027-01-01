@@ -46,7 +46,7 @@ Copy-Item .env.development.example .env.local
 | Command | What it runs | URL |
 |---------|--------------|-----|
 | `pnpm dev` | All apps in parallel | — |
-| `pnpm --filter @atlas/web dev` | Public portfolio | http://localhost:3000 |
+| `pnpm --filter @atlas/web dev` | Public portfolio | http://localhost:3003 |
 | `pnpm --filter @atlas/handbook dev` | Design system handbook | http://localhost:3001 |
 | `pnpm --filter @atlas/admin dev` | Admin CMS | http://localhost:3002 |
 
