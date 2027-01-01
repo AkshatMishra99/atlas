@@ -13,7 +13,7 @@ import {
   FormActions,
   FormHeader,
   FormSection,
-  ImagePickerField,
+  MediaField,
   SelectField,
   TextField,
   TextareaField,
@@ -314,8 +314,9 @@ export function ExperienceForm({
               value={displayOrder}
               onChange={(event) => setDisplayOrder(event.target.value)}
             />
-            <ImagePickerField
-              description="Company logo URL. Upload support ships with the media module."
+            <MediaField
+              folder="logos"
+              kind="image"
               error={getFirstFieldError(fieldErrors, 'companyLogo')}
               id="experience-company-logo"
               label="Company logo"

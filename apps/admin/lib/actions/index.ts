@@ -11,6 +11,7 @@ export {
 export { getProfile, updateProfile } from './profile-actions';
 export { getContact, saveContact } from './contact-actions';
 export { getDashboardSummary } from './dashboard-actions';
+export { deleteMedia, getMediaLibrary } from './media-actions';
 export { getSiteSettings, saveSiteSettings } from './settings-actions';
 export {
   createExperience,

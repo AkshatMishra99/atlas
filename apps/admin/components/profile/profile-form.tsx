@@ -10,7 +10,7 @@ import {
   FormActions,
   FormHeader,
   FormSection,
-  ImagePickerField,
+  MediaField,
   TextField,
   TextareaField,
 } from '../forms';
@@ -277,22 +277,25 @@ export function ProfileForm({
           </FormSection>
 
           <FormSection
-            description="Links and media references. Image upload arrives with the media module."
+            description="Your resume and profile photo. Upload a file or paste a link."
             title="Links & media"
           >
-            <TextField
+            <MediaField
               required
+              description="The portfolio's Download resume buttons link here."
               error={getFirstFieldError(fieldErrors, 'resumeUrl')}
+              folder="resume"
               id="profile-resume-url"
-              label="Resume URL"
+              kind="document"
+              label="Resume"
               name="resumeUrl"
               placeholder="/resume.pdf"
-              type="text"
               value={resumeUrl}
-              onChange={(event) => setResumeUrl(event.target.value)}
+              onChange={setResumeUrl}
             />
-            <ImagePickerField
-              description="Avatar / profile image URL. Upload support ships with the media module."
+            <MediaField
+              folder="profile"
+              kind="image"
               error={getFirstFieldError(fieldErrors, 'profileImage')}
               id="profile-image"
               label="Avatar / profile image"
