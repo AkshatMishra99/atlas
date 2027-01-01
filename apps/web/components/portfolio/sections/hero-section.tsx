@@ -20,6 +20,8 @@ interface HeroSectionProps {
   readonly contact: ContactInfo;
   readonly experience: readonly ExperienceEntry[];
   readonly projects: readonly ProjectEntry[];
+  /** From admin Settings: adds an "Open to new roles" stop. */
+  readonly openToWork: boolean;
 }
 
 export function HeroSection({
@@ -27,6 +29,7 @@ export function HeroSection({
   contact,
   experience,
   projects,
+  openToWork,
 }: HeroSectionProps): ReactElement {
   const network = buildTransitNetwork(stationInputsFromContent(experience, projects));
   const current = experience[0];
@@ -35,6 +38,7 @@ export function HeroSection({
     { label: 'Now', value: profile.title },
     ...(current ? [{ label: 'At', value: current.company, detail: current.duration }] : []),
     { label: 'Based in', value: profile.location },
+    ...(openToWork ? [{ label: 'Status', value: 'Open to new roles', tone: 'go' as const }] : []),
   ];
 
   return (

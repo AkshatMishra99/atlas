@@ -3,6 +3,7 @@ import type {
   Experience,
   Profile,
   Project,
+  Setting,
   Skill,
 } from '../domain/entities';
 import { SkillEntity } from '../domain/skill';
@@ -11,6 +12,7 @@ import type {
   CreateExperienceInput,
   CreateProfileInput,
   CreateProjectInput,
+  CreateSettingInput,
   CreateSkillInput,
   UpdateContactInput,
   UpdateExperienceInput,
@@ -23,6 +25,7 @@ import type {
   ExperienceRepository,
   ProfileRepository,
   ProjectRepository,
+  SettingRepository,
   SkillRepository,
 } from '../repositories/interfaces';
 
@@ -229,5 +232,21 @@ export class ContactDomainService {
 
   delete(id: string): Promise<void> {
     return this.repository.delete(id);
+  }
+}
+
+export class SettingDomainService {
+  constructor(private readonly repository: SettingRepository) {}
+
+  getAll(): Promise<readonly Setting[]> {
+    return this.repository.getAll();
+  }
+
+  getByKey(key: string): Promise<Setting | null> {
+    return this.repository.getByKey(key);
+  }
+
+  upsertMany(inputs: readonly CreateSettingInput[]): Promise<readonly Setting[]> {
+    return this.repository.upsertMany(inputs);
   }
 }

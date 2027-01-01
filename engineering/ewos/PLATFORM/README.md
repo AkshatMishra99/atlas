@@ -17,3 +17,4 @@ Engineering Work Orders for platform governance, documentation, tooling, and cro
 | [EWO-PLATFORM-006](./EWO-PLATFORM-006.md) | Projects Management | Complete |
 | [EWO-PLATFORM-007](./EWO-PLATFORM-007.md) | Skills Management | Complete |
 | [EWO-PLATFORM-008](./EWO-PLATFORM-008.md) | Portfolio Reads the CMS | Complete |
+| [EWO-PLATFORM-009](./EWO-PLATFORM-009.md) | Admin Completion: Dashboard, Settings, Navigation | In progress |

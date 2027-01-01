@@ -3,6 +3,7 @@ import type {
   Experience,
   Profile,
   Project,
+  Setting,
   Skill,
 } from '../domain/entities';
 import type {
@@ -10,6 +11,7 @@ import type {
   CreateExperienceInput,
   CreateProfileInput,
   CreateProjectInput,
+  CreateSettingInput,
   CreateSkillInput,
   UpdateContactInput,
   UpdateExperienceInput,
@@ -54,6 +56,12 @@ export interface ContactApplicationService
     CreateContactInput,
     UpdateContactInput
   > {}
+
+export interface SettingApplicationService {
+  getAll(): Promise<readonly Setting[]>;
+  getByKey(key: string): Promise<Setting | null>;
+  upsertMany(inputs: readonly CreateSettingInput[]): Promise<readonly Setting[]>;
+}
 
 /** @deprecated Use ProfileApplicationService */
 export type ProfileService = ProfileApplicationService;
