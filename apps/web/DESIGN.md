@@ -183,7 +183,6 @@ Do:
 - Do keep every line element in Line Rest until it is hovered, focused, hash-targeted, current, or marks the visitor's position.
 - Do give each station a `--line` ink and let roundels, dots, rails and the sign glow read from it.
 - Do set panels as translucent station surface (85%) with backdrop blur over the grid, edged by a subtle rule.
-- Do use Signal Cyan (Deep Signal / Day Ink by day) for every actionable thing, and the 2px signal focus ring with ground offset everywhere.
-- (+4 more)
-Components (16): Buttons, Chips, Navigation, Current Stop, Portrait, Company Mark, Contact Channels, Map Key (signature), Route (signature), Skill Lines (signature), Ticket Button, Platform Button, Primary Navigation, Station Sign, Tech Tag, Skill Line
+- (+5 more)
+Components (20): Buttons, Chips, Navigation, Current Stop, Company Mark, Contact Channels, Social Icon Links, Project Thumbnail, Footer, Map Key (signature), Route (signature), Skill Lines (signature), Ticket Button, Platform Button, Primary Navigation, Station Sign, Tech Tag, Skill Line, Brand Photo, Social Icon Link
 Full: .impeccable/design-full.md (read a section when you need its detail)

@@ -37,7 +37,7 @@ export default async function HomePage(): Promise<ReactElement> {
   return (
     <>
       <PointerLayer />
-      <PortfolioNav items={navigation} name={profile.name} />
+      <PortfolioNav avatarUrl={profile.avatarUrl} items={navigation} name={profile.name} />
       <main>
         <HeroSection
           contact={contact}
@@ -52,7 +52,7 @@ export default async function HomePage(): Promise<ReactElement> {
         <SkillsSection skills={skills} />
         <ContactSection availabilityNote={settings.availabilityNote} contact={contact} />
       </main>
-      <FooterSection name={profile.name} />
+      <FooterSection links={profile.socialLinks} name={profile.name} />
     </>
   );
 }

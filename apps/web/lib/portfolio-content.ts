@@ -133,6 +133,7 @@ export function toProjectEntries(projects: readonly Project[]): ProjectEntry[] {
       status: project.status,
       ...(project.repositoryUrl ? { githubUrl: project.repositoryUrl } : {}),
       ...(project.demoUrl ? { demoUrl: project.demoUrl } : {}),
+      ...(project.thumbnail ? { thumbnail: project.thumbnail } : {}),
     }));
 }
 

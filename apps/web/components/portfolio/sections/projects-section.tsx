@@ -83,6 +83,19 @@ export function ProjectsSection({
                     className={`station-sign relative flex h-full flex-col overflow-hidden rounded-lg border border-border-subtle bg-surface-primary/85 backdrop-blur-sm ${featured ? 'md:grid md:grid-cols-12' : ''}`}
                   >
                     <div className={`flex flex-col gap-4 p-6 md:p-8 ${featured ? 'md:col-span-7' : 'flex-1'}`}>
+                      {project.thumbnail ? (
+                        // Plain <img>: thumbnails come from the CMS media store, not the Next image pipeline.
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          alt={`${project.name} screenshot`}
+                          className="mb-2 aspect-video w-full rounded-md border border-border-subtle bg-surface-secondary object-cover"
+                          decoding="async"
+                          height={360}
+                          loading="lazy"
+                          src={project.thumbnail}
+                          width={640}
+                        />
+                      ) : null}
                       <h3
                         className={`font-heading font-semibold tracking-tight text-text-primary ${featured ? 'text-3xl md:text-4xl' : 'text-2xl'}`}
                       >

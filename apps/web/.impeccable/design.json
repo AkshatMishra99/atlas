@@ -678,20 +678,28 @@
       "css": ".ds-skill-row { --line-live: var(--line-rest, #34405e); padding: 16px 0; } .ds-skill-row:hover, .ds-skill-row:focus-within, .ds-skill-row:focus-visible { --line-live: var(--line); outline: none; } .ds-skill-line { display: flex; list-style: none; margin: 0; padding: 0; } .ds-skill-line li { position: relative; display: flex; flex-direction: column; gap: 8px; padding-right: 20px; font-family: Inter, system-ui, sans-serif; font-size: 0.75rem; color: var(--color-text-secondary, #b0bbd6); } .ds-skill-line li::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 4px; background: var(--line-live); transition: background-color 220ms ease-out; } .ds-skill-line li:first-child::before { left: 7px; border-radius: 9999px 0 0 9999px; } .ds-skill-line li:last-child::before { right: auto; width: 7px; } .ds-stop { position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 9999px; border: 3px solid var(--line-live); background: var(--transit-station, #070b16); box-sizing: border-box; transition: border-color 220ms ease-out; }"
     },
     {
-      "name": "Portrait",
+      "name": "Brand Photo",
       "kind": "custom",
-      "refersTo": "portrait",
-      "description": "Hero pass photo above the name; initials stand in until a photo is uploaded.",
-      "html": "<span class=\"ds-portrait\"><span class=\"ds-portrait-initials\" aria-hidden=\"true\">AM</span></span>",
-      "css": ".ds-portrait { display: inline-flex; width: 96px; height: 96px; padding: 4px; box-sizing: border-box; border-radius: 9999px; border: 1px solid var(--color-border-strong, rgba(150,175,230,0.3)); background: var(--color-surface-secondary, #101930); } .ds-portrait img { width: 100%; height: 100%; border-radius: 9999px; object-fit: cover; } .ds-portrait-initials { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; border-radius: 9999px; background: var(--color-surface-primary, #0b1223); color: var(--color-text-secondary, #b0bbd6); font-family: Geist, Inter, system-ui, sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }"
+      "refersTo": "brand-photo",
+      "description": "Traveller's photo beside the name in the nav brand; a lit cyan roundel stands in until a photo is uploaded.",
+      "html": "<a class=\"ds-brand\" href=\"#top\"><img class=\"ds-brand-photo\" alt=\"\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23101930'/%3E%3C/svg%3E\" width=\"28\" height=\"28\">Akshat Mishra</a>",
+      "css": ".ds-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--color-text-primary, #eef3ff); font-family: Geist, Inter, system-ui, sans-serif; font-weight: 600; text-decoration: none; } .ds-brand-photo { width: 28px; height: 28px; flex-shrink: 0; border-radius: 9999px; border: 1px solid var(--color-border-strong, rgba(150,175,230,0.3)); object-fit: cover; }"
     },
     {
       "name": "Company Mark",
       "kind": "custom",
       "refersTo": "company-mark",
-      "description": "Company logo on a white tile beside each experience role, initials when no logo.",
+      "description": "Company logo on a white tile leading each experience header, initials when no logo; role, company and dates sit to its right.",
       "html": "<span class=\"ds-company-mark ds-company-mark--initials\" aria-hidden=\"true\">CS</span>",
       "css": ".ds-company-mark { display: inline-flex; height: 48px; min-width: 48px; max-width: 128px; box-sizing: border-box; align-items: center; justify-content: center; overflow: hidden; border-radius: 6px; border: 1px solid var(--color-border-subtle, rgba(150,175,230,0.1)); background: #ffffff; padding: 6px 8px; } .ds-company-mark img { height: 100%; width: auto; max-width: 100%; object-fit: contain; } .ds-company-mark--initials { padding: 0; width: 48px; background: var(--color-surface-secondary, #101930); color: var(--color-text-secondary, #b0bbd6); font-family: Geist, Inter, system-ui, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }"
+    },
+    {
+      "name": "Social Icon Link",
+      "kind": "button",
+      "refersTo": "social-icon-link",
+      "description": "Ghost icon button for a profile link (hero 40px, footer 32px); grey at rest, white on hover, signal focus ring.",
+      "html": "<a class=\"ds-social-icon\" href=\"#\" aria-label=\"GitHub profile\" title=\"GitHub profile\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 7 9 6 9-6\"/></svg></a>",
+      "css": ".ds-social-icon { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 6px; color: var(--color-text-secondary, #b0bbd6); transition: background-color 160ms ease-out, color 160ms ease-out; } .ds-social-icon:hover { background: var(--color-surface-hover, #16213d); color: var(--color-text-primary, #eef3ff); } .ds-social-icon:focus-visible { outline: 2px solid var(--color-accent-primary, #3ee6ff); outline-offset: 2px; }"
     }
   ],
   "narrative": {
@@ -753,6 +761,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "ac39ac06bf400536faabcf33f0d78a323a15fb5bd29253b80c8a1ff8fd8d083a"
+    "digest": "fbb2b3cf4eb49e62ca1238d8dc654da8f6b10871394378d5f1bcce6ea50ad77d"
   }
 }

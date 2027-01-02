@@ -11,6 +11,8 @@ import { ThemeToggle } from './theme-toggle';
 interface PortfolioNavProps {
   readonly name: string;
   readonly items: readonly NavItem[];
+  /** Profile photo from admin; the cyan roundel stands in without one. */
+  readonly avatarUrl?: string | undefined;
 }
 
 function MenuIcon(): React.ReactElement {
@@ -84,6 +86,7 @@ function NavLink({
 export function PortfolioNav({
   name,
   items,
+  avatarUrl,
 }: PortfolioNavProps): React.ReactElement {
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -161,7 +164,20 @@ export function PortfolioNav({
               href="#hero"
               variant="inherit"
             >
-              <span aria-hidden="true" className="roundel [--line:var(--line-cyan)]" data-lit="" />
+              {avatarUrl ? (
+                // Plain <img>: the photo comes from the CMS media store, not the Next image pipeline.
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  alt=""
+                  className="size-7 shrink-0 rounded-full border border-border-strong object-cover"
+                  decoding="async"
+                  height={28}
+                  src={avatarUrl}
+                  width={28}
+                />
+              ) : (
+                <span aria-hidden="true" className="roundel [--line:var(--line-cyan)]" data-lit="" />
+              )}
               {name}
             </Link>
 

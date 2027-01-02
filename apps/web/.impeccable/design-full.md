@@ -268,19 +268,25 @@ Tactile ticket and platform-edge controls, both 48px tall.
 - **Internal Padding:** 24px, 32px from md.
 
 ### Navigation
-Sticky bar, ground at 70% with medium backdrop blur and a subtle bottom rule. Brand is a lit cyan roundel plus the name in Geist semibold. Links are body text in Platform Grey, hovering to Enamel White; the section in view is Signal Cyan, medium weight. A theme toggle (sun/moon SVG ghost icon button) closes the row. Below md, links collapse behind a ghost menu button into a stacked panel; Escape closes it.
+Sticky bar, ground at 70% with medium backdrop blur and a subtle bottom rule. Brand is the traveller's photo, a 28px circle with a strong-rule border and object-fit cover (alt empty, the name follows), plus the name in Geist semibold; until a photo is uploaded in admin the photo is replaced by a lit cyan roundel. Links are body text in Platform Grey, hovering to Enamel White; the section in view is Signal Cyan, medium weight. A theme toggle (sun/moon SVG ghost icon button) closes the row. Below md, links collapse behind a ghost menu button into a stacked panel; Escape closes it.
 
 ### Current Stop
 A station panel (12px, station surface with blur, subtle rule) holding label/value stops (Now, At, Based in, and Status when admin Settings marks you open to new roles) joined by a 3px rail that fades from Signal Cyan to Line Rest. The first stop has a cyan ring with a soft halo and its value in Geist semibold 17px; the others are grey rings with body text. Rows arrive with a 6px rise, 520ms, staggered 110ms; none under reduced motion. The Status stop has a Line Lime ring that pulses softly every 2.4s ("boarding now"); still under reduced motion. Below 480px labels stack over values.
 
-### Portrait
-The traveller's pass photo above the name in the hero: an 80px circle (96px from sm) with a strong-rule border and a 4px secondary-surface mat around the photo, which fills the inner circle with object-fit cover. Until a photo is uploaded in admin, the same circle holds the initials in Geist semibold, Platform Grey on station surface. It stays in grey at rest: no line ink, no signal dot, because it is not actionable.
-
 ### Company Mark
-The company's sign on each experience station, beside the role title (stacked above it below sm). A logo sits on a white 48px-tall tile (6px corners, subtle rule, 8px by 6px padding) in both themes because logos are drawn for light paper; the tile widens up to 128px for wordmarks and the logo keeps its aspect ratio. Without a logo the tile is a 48px square on secondary surface with the company's initials in Geist semibold Platform Grey.
+The company's sign on each experience station, leading the station header (stacked above it below sm). To its right the role is the h3 on its own (20px, 24px from sm), and under it a subline: the company in medium Platform Grey, a dot, the dates in tabular figures, the Current stop pill on the first station, and the station's line roundels pushed to the right. A logo sits on a white 48px-tall tile (6px corners, subtle rule, 8px by 6px padding) in both themes because logos are drawn for light paper; the tile widens up to 128px for wordmarks and the logo keeps its aspect ratio. Without a logo the tile is a 48px square on secondary surface with the company's initials in Geist semibold Platform Grey.
 
 ### Contact Channels
 In the terminus panel, LinkedIn and GitHub sit in a ruled label/value list: the label in Tunnel Grey, the value is the profile handle (not the URL) in primary text, linking to the full profile with an accessible name of the form "GitHub profile: handle".
+
+### Social Icon Links
+Ghost icon buttons for profile links, shared by the hero and the footer: 40px squares (32px in the footer), 6px corners, an 18px glyph in Platform Grey that turns Enamel White on a hover surface, signal focus ring. GitHub and LinkedIn use their filled marks; email and website use 1.75px-stroke outline glyphs. Each link carries an aria-label and title ("GitHub profile", "LinkedIn profile", "Send an email", "Personal website"). The website link hides itself when it points at the portfolio's own host. In the hero the row sits under the CTAs, nudged left so the first glyph aligns with the text edge.
+
+### Project Thumbnail
+When a project has a thumbnail in admin, a 16:9 screenshot opens the card's main column: 6px corners, subtle rule, secondary-surface fill while loading, object-fit cover, lazy loaded, alt "{name} screenshot". No placeholder when absent.
+
+### Footer
+One quiet row under a subtle top rule: "© year name · Built with Atlas" in Label size Tunnel Grey on the left, GitHub and LinkedIn as small social icon links on the right; it wraps on phones.
 
 ### Map Key (signature)
 Under the hero map: one sentence saying a line is a skill area that stops at every role and project that used it, a Role/Project marker key (roles are 0.17 rings with a filled core, projects plain 0.11 rings), a row of pill buttons, one per line, and a readout naming the lit line's real stack items and its stops. Hovering or focusing a pill lights that line; clicking pins it until the pointer explores the map. Swatches rest in Line Rest and take their ink only when their line is lit.

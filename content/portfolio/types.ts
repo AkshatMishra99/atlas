@@ -45,7 +45,9 @@ export interface ProjectEntry {
   readonly name: string;
   readonly description: string;
   readonly technologies: readonly string[];
-  readonly contributions: readonly string[];
+  readonly contributions: readonly string[];
+  /** Screenshot or cover image from admin, shown at the top of the project card. */
+  readonly thumbnail?: string;
   readonly status: ProjectStatus;
   readonly githubUrl?: string;
   readonly demoUrl?: string;

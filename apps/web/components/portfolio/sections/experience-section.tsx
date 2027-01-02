@@ -95,32 +95,34 @@ export function ExperienceSection({
                       <header className="flex flex-col gap-3 border-b border-border-subtle pb-5">
                         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
                           <CompanyMark company={entry.company} logo={entry.companyLogo} />
-                          <h3 className="font-heading text-2xl font-semibold tracking-tight text-text-primary">
-                            {entry.position}
-                            <span className="text-text-muted"> · </span>
-                            {entry.company}
-                          </h3>
-                        </div>
-                        <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-text-muted">
-                          <span className="tabular-nums">
-                            {entry.duration}
-                            {index === 0 ? (
-                              <span className="ml-3 rounded-full bg-accent-subtle px-2 py-0.5 text-xs font-medium text-accent-primary">
-                                Current stop
+                          <div className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
+                            <h3 className="font-heading text-xl font-semibold tracking-tight text-text-primary sm:text-2xl">
+                              {entry.position}
+                            </h3>
+                            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-sm text-text-muted">
+                              <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1">
+                                <span className="font-medium text-text-secondary">{entry.company}</span>
+                                <span aria-hidden="true">·</span>
+                                <span className="tabular-nums">{entry.duration}</span>
+                                {index === 0 ? (
+                                  <span className="rounded-full bg-accent-subtle px-2 py-0.5 text-xs font-medium text-accent-primary">
+                                    Current stop
+                                  </span>
+                                ) : null}
+                              </p>
+                              <span className="flex items-center gap-1.5">
+                                {lines.map((line) => (
+                                  <span
+                                    aria-hidden="true"
+                                    className="roundel"
+                                    key={line}
+                                    style={{ '--line': `var(${lineCssVar(line)})` } as CSSProperties}
+                                  />
+                                ))}
+                                <span className="sr-only">Lines: {lines.map(lineName).join(', ')}</span>
                               </span>
-                            ) : null}
-                          </span>
-                          <span className="flex items-center gap-1.5">
-                            {lines.map((line) => (
-                              <span
-                                aria-hidden="true"
-                                className="roundel"
-                                key={line}
-                                style={{ '--line': `var(${lineCssVar(line)})` } as CSSProperties}
-                              />
-                            ))}
-                            <span className="sr-only">Lines: {lines.map(lineName).join(', ')}</span>
-                          </span>
+                            </div>
+                          </div>
                         </div>
                         <p className="max-w-[65ch] text-base leading-relaxed text-text-secondary">
                           {entry.description}
