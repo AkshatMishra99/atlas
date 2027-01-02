@@ -15,7 +15,6 @@ Both apps already carry their build settings in `apps/<app>/vercel.json`:
 - A Neon database exists and has the schema. Run `pnpm --filter @atlas/database db:push` against it once.
 - An admin user exists. Run `pnpm --filter @atlas/database db:seed-admin` with `ADMIN_EMAIL` and `ADMIN_PASSWORD` set.
 - You have a long random secret for `REVALIDATE_SECRET` (at least 32 characters) and another for `AUTH_SECRET`. To make one:
-
   ```bash
   node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
   ```
@@ -76,11 +75,11 @@ The store must have public access: the portfolio links to uploaded files directl
 Deploy both projects. Then check:
 
 1. **Portfolio home page:** your database content shows, not the bundled fallback (for example, your published projects are listed).
-2. **`/robots.txt` and `/sitemap.xml`:** they show your real domain, not `localhost`.
+2. `/robots.txt` **and** `/sitemap.xml`**:** they show your real domain, not `localhost`.
 3. **Link preview:** paste the URL into the LinkedIn Post Inspector or opengraph.xyz. You should see the name, role and network-map image.
-4. **`/resume.pdf`, or your uploaded resume:** it downloads.
+4. `/resume.pdf`**, or your uploaded resume:** it downloads.
 5. **Admin:** sign in. Edit something small, such as the availability note in Settings, and save. The portfolio shows the change within a few seconds.
-6. **Admin `/robots.txt`:** it disallows everything. The admin should never be in search results.
+6. **Admin** `/robots.txt`**:** it disallows everything. The admin should never be in search results.
 
 If saves don't reach the portfolio, check that `PORTFOLIO_URL` has no trailing path and that `REVALIDATE_SECRET` matches in both projects. The admin's function logs show `[portfolio] revalidation failed` with the reason.
 
