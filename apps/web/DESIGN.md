@@ -155,151 +155,35 @@ components:
 
 # Design System: Atlas Portfolio (Night Transit Network)
 
-## Overview
-
-**Creative North Star: "The Night Transit Network"**
-
-The public portfolio is a city transit system after dark. The ground is midnight navy laid with low raised 56px tiles that lift toward the pointer; content sits on backlit enamel station signs; the current role sits on a short three-stop line ("you are here"); every career stop is a station on a line. The network is the organizing idea, not decoration: roles are stations on a vertical route, stacks are coloured lines, shipped projects are interchanges, and the hero is a live network map of exactly those stations.
-
-Colour is signal. Five line inks (cyan, magenta, violet, amber, lime) exist, but anything at rest sits in a grey line colour; ink arrives only where something is active, current, hovered, focused or targeted by hash. The result is a dark, quiet field that lights up under the visitor's attention: the pointer lights the grid around it, a ring cursor snaps onto interactive targets, and a train marker rides the experience route at the visitor's scroll position.
-
-The daytime theme is the same network printed as a daytime map: cool paper ground, white signs, the same five inks deepened for legibility on light. Density is moderate: generous 80px section rhythm, signs with 24 to 32px interiors, a 75rem stage.
-
-**Key Characteristics:**
-- Midnight ground with a 56px map grid that the pointer lights locally.
-- Rest in grey, ink on activity: line colours mark only what is live.
-- Round roundels as line bullets; vertical route rail with a riding marker.
-- Translucent enamel signage panels (85% surface, backdrop blur) over the grid.
-- Mono reserved for machine-like transit text: map station codes.
-- Night by default; daytime map as a full, deliberate second theme.
-
-## Colors
-
-A near-black navy field with five saturated line inks held back for live states, and one signal cyan that does the system's interactive work.
-
-### Primary
-- **Signal Cyan** (`signal-cyan`): the interactive accent at night. Primary ticket button fill, active nav link, link text, focus rings, cursor ring, route rail progress and the riding marker. Hover lifts to Pale Signal (`signal-cyan-hover`). In daytime the accent text and rail become Deep Signal (`day-signal`) while the ticket button turns Day Ink navy (`day-ink`); the cyan fill does not carry into daylight.
-
-### Secondary (the line inks)
-- **Line Magenta** (`line-magenta` / `day-line-magenta`), **Line Amber** (`line-amber` / `day-line-amber`), **Line Lime** (`line-lime` / `day-line-lime`), **Line Violet** (`line-violet` / `day-line-violet`), plus Signal Cyan in its line role (`day-line-cyan` in daytime): one per stack line (Frontend, API, Database, Cloud, Identity). Applied through a per-station `--line` variable to roundels, station dots, skill-line rails and the hover glow on station signs.
-- **Line Rest** (`line-rest` / `day-line-rest`): the grey every line, roundel and rail shows while nothing is happening.
-
-### Tertiary
-
-### Neutral
-- **Midnight Ground** (`midnight-ground`) / **Day Paper** (`day-paper`): page ground beneath the grid.
-- **Station Surface** (`station-surface`) / **Day Surface** (`day-surface`): sign and panel fill, used at 85% opacity with backdrop blur.
-- **Station Surface Secondary** (`station-surface-secondary`) / (`day-surface-secondary`): tech tags and the contributions half of project signs (at 50%).
-- **Station Surface Hover** (`station-surface-hover`): secondary button and row hover.
-- **Enamel White** (`enamel-white`) / **Day Ink** (`day-ink`): headings and primary text.
-- **Platform Grey** (`platform-grey`) / (`day-ink-secondary`): body copy and descriptions.
-- **Tunnel Grey** (`tunnel-grey`) / (`day-ink-muted`): metadata, durations, legend, channel labels.
-- **Rules** (`rule-subtle`, `rule-default`, `rule-strong` / `day-rule-*`): blue-tinted hairlines at night, solid cool greys by day. Subtle for sign edges and internal dividers, default for the contact terminus and secondary button, strong for hover.
-
-### Named Rules
-**The Rest In Grey Rule.** A line ink appears only on something live: hovered, focused, hash-targeted, the current role, or the visitor's own position. At rest every roundel, rail and station dot is `line-rest`. The two standing exceptions are map furniture, not decoration: the hero line legend (a key must show its colours) and the lit roundel that marks "you are here" (brand mark, "Ride the line").
-
-**The One Signal Rule.** Signal Cyan is the only colour that means "you can act here". Line inks identify lines; they never colour buttons or links.
-
-## Typography
-
-**Display Font:** Geist (with system-ui, sans-serif)
-**Body Font:** Inter (with system-ui, sans-serif)
-**Label/Mono Font:** JetBrains Mono (with ui-monospace, monospace)
-
-**Character:** A tight geometric grotesque set large and close-tracked carries the names, like station signage; a neutral humanist sans does the reading; mono appears only where the world itself would print machine text.
-
-### Hierarchy
-- **Display** (600, clamp(3rem, 6.4vw, 5.75rem), 0.95, -0.04em): the name in the hero, once per page.
-- **Display Terminus** (600, clamp(2.25rem, 5vw, 4rem), 1, -0.035em): the contact heading at the end of the line.
-- **Headline** (600, 2rem rising to 2.5rem from md, 1.1, -0.025em): section headings.
-- **Title** (600, 1.5rem, tight tracking): station sign headings (role · company, project name; the featured interchange steps up to 2 to 2.5rem). Category and panel headings drop to 1.125rem.
-- **Body Lead** (400, 1.125rem, 1.625): hero value line, section descriptions from md, contact intro. 46 to 62ch.
-- **Body** (400, 1rem, 1.625): descriptions in signs, capped at 60 to 65ch. Achievements and contributions run at 0.875rem.
-- **Label** (400 to 500, 0.75rem): tech tags, status pills, legend, skill stop names.
-- **Station Code** (mono 400, 11px, 1.35, 0.02em): station labels on the network map.
-
-### Named Rules
-**The Mono Is Machinery Rule.** JetBrains Mono is for map station codes only. Headings, buttons, tags and body never switch to mono.
-
-**The No Tracked Capitals Rule.** Nothing is set in tracked uppercase except the PDF stub on the ticket button.
-
-## Layout
-
-A 75rem stage (`max-w-[75rem]`) with 32px padding, centred. Sections are separated by an 80px vertical rhythm; within a section the heading sits 48px above its content. Everything above `lg` sits on a 12-column grid: the hero splits 5/12 copy to 7/12 live network (the map bleeds 40px past the right edge); about splits 7/5; experience splits 4/8 with the heading sticky at 112px from the top while the route scrolls beside it; projects run as a 2-up grid where the first, featured interchange spans both columns and splits internally 7/5. Below `lg` everything stacks to one column and the network map becomes a 10:7 figure bleeding to the viewport edge. Sticky nav is 80px tall; every section and station uses scroll margin so hash targets land below it. Every station is addressable by hash (`#station-<id>`).
-
-The background map grid (56px cells, fading out below 55% of the viewport) is fixed behind all content.
-
-## Elevation & Depth
-
-Depth comes from light, not stacking. Signs are flat translucent panels (station surface at 85% with backdrop blur) that let the grid read through; separation is carried by hairline rules. Shadows appear only as emitted light: coloured glows tied to the line or signal colour.
-
-### Shadow Vocabulary
-- **Ticket glow** (`box-shadow: 0 10px 30px -12px var(--color-accent-primary)`): the hero primary button.
-- **Line glow on sign** (`0 0 0 1px <line 35%>, 0 18px 50px -24px <line>`): station sign on hover, focus-within or hash target, with its border shifting to the line at 70%.
-- **Marker glow** (`0 0 0 4px var(--color-accent-subtle), 0 0 22px var(--color-accent-primary)`): the train marker riding the route.
-
-### Named Rules
-**The Lit Not Lifted Rule.** Panels never gain a neutral grey drop shadow or move upward on hover. A live sign glows in its own line colour instead.
-
-## Shapes
-
-Gently rounded rectangles for signage and controls, perfect circles for everything that belongs to the network. Buttons are 8px; station signs and skill panels 12px; the contact terminus 16px; tech tags 6px; map station labels 4px. Roundels, station dots, status pills, rails and the route marker are full rounds. The ticket button is cut by a dashed vertical perforation separating its label from a "PDF" stub. Rails are 4px wide, roundels carry 3px rings, experience station dots 4px rings.
-
-## Components
-
-### Buttons
-Tactile ticket and platform-edge controls, both 48px tall.
-- **Shape:** gently rounded (8px).
-- **Primary (ticket):** Signal Cyan fill with Ticket Ink text at night, Day Ink fill with white text by day; 20px label padding, a dashed 35%-current perforation, then a 12px "PDF" stub in 0.75rem semibold tracked caps at 80% opacity. Hover moves to the hover fill; active presses down 1px. In the hero it carries the ticket glow.
-- **Secondary (platform):** station surface at 60% with backdrop blur, default rule border, Enamel White text, led by a lit cyan roundel. Hover: strong border, hover surface.
-- **Focus:** 2px Signal ring with a 2px ground-coloured offset on every interactive element.
-
-### Chips
-- **Tech tag:** 6px corners, subtle rule, secondary surface, Label type in Platform Grey. Static, never interactive.
-- **Expertise chip:** full round, default rule, surface at 70%, 0.875rem in primary text.
-- **Status pill:** full round, subtle rule outline, Label medium in Tunnel Grey ("In service", "Shipped", "Retired"). The current role uses a filled signal-subtle pill with Signal text ("Current stop").
-
-### Cards / Containers (Station Signs)
-- **Corner Style:** 12px (terminus 16px).
-- **Background:** station surface at 85% with backdrop blur; project signs split into a main half and a secondary-surface (50%) contributions half divided by a subtle rule.
-- **Shadow Strategy:** none at rest; line glow when live (see Elevation).
-- **Border:** subtle rule; shifts to the station's line at 70% when live.
-- **Internal Padding:** 24px, 32px from md.
-
-### Navigation
-Sticky bar, ground at 70% with medium backdrop blur and a subtle bottom rule. Brand is a lit cyan roundel plus the name in Geist semibold. Links are body text in Platform Grey, hovering to Enamel White; the section in view is Signal Cyan, medium weight. A theme toggle (sun/moon SVG ghost icon button) closes the row. Below md, links collapse behind a ghost menu button into a stacked panel; Escape closes it.
-
-### Current Stop
-A station panel (12px, station surface with blur, subtle rule) holding label/value stops (Now, At, Based in, and Status when admin Settings marks you open to new roles) joined by a 3px rail that fades from Signal Cyan to Line Rest. The first stop has a cyan ring with a soft halo and its value in Geist semibold 17px; the others are grey rings with body text. Rows arrive with a 6px rise, 520ms, staggered 110ms; none under reduced motion. The Status stop has a Line Lime ring that pulses softly every 2.4s ("boarding now"); still under reduced motion. Below 480px labels stack over values.
-
-### Map Key (signature)
-Under the hero map: one sentence saying a line is a skill area that stops at every role and project that used it, a Role/Project marker key (roles are 0.17 rings with a filled core, projects plain 0.11 rings), a row of pill buttons, one per line, and a readout naming the lit line's real stack items and its stops. Hovering or focusing a pill lights that line; clicking pins it until the pointer explores the map. Swatches rest in Line Rest and take their ink only when their line is lit.
-
-### Route (signature)
-A 4px rail down the left of the experience list in Line Rest, filled top-down in Signal Cyan to the visitor's scroll progress, with a 10 by 26px pill marker riding it. Each role is a station: a 20px ringed dot in its line ink when current or live, grey otherwise. Achievements are bulleted with 6px dots in the station's live line colour.
-
-### Skill Lines (signature)
-Each skill domain is a horizontal line: a 4px rail running through 14px ringed stops, one per skill, label beneath. The whole line inks in its colour on hover or focus within the row.
-
-### Network Map and Pointer Layer (signature)
-The hero figure is a live WebGL network of the actual stations, with an SVG fallback, mono station labels on translucent ground chips and a line legend. The fixed background grid gains a 220px lit window and a 480px soft glow at the pointer; a 34px Signal ring follows the pointer (the native cursor stays visible) and snaps to the box and radius of interactive targets, filling with signal-subtle. Pointer effects only run with a live fine pointer.
-
-## Do's and Don'ts
-
-### Do:
-- **Do** keep every line element in Line Rest until it is hovered, focused, hash-targeted, current, or marks the visitor's position.
-- **Do** give each station a `--line` ink and let roundels, dots, rails and the sign glow read from it.
-- **Do** set panels as translucent station surface (85%) with backdrop blur over the grid, edged by a subtle rule.
-- **Do** use Signal Cyan (Deep Signal / Day Ink by day) for every actionable thing, and the 2px signal focus ring with ground offset everywhere.
-- **Do** set body copy in Inter explicitly (`font-body`) and headings in Geist semibold with negative tracking.
-- **Do** reserve mono for map station codes.
-- **Do** define every new colour for both the night network and the daytime map.
-- **Do** honour reduced motion: no stop arrival animation, no route marker, no canvas fade, instant scroll.
-
-### Don't:
-- **Don't** colour buttons, links or headings with line inks; they identify lines, not actions.
-- **Don't** give panels neutral drop shadows or hover lifts; a live sign glows in its line colour.
-- **Don't** spread tracked uppercase labels or small captions above headings.
-- **Don't** light the whole network at once outside the legend; colour everywhere means no colour means anything.
-- **Don't** hide the native cursor behind the ring.
+<!-- impeccable:design-map -->
+Name: Atlas Portfolio (Night Transit Network)
+Colors: primary: signal-cyan #3ee6ff; secondary: line-magenta #ff5bdc; neutral: midnight-ground #070b16; primary: signal-cyan-hover #8af1ff; primary: day-signal #0a7a9f; secondary: line-amber #ffb547 (+29 more in the sidecar)
+Fonts: Geist (display, display-terminus, headline, title); Inter (body-lead, body, label); JetBrains Mono (station-code)
+Type sizes: display clamp(3rem, 6.4vw, 5.75rem), display-terminus clamp(2.25rem, 5vw, 4rem), headline 2.5rem, title 1.5rem, body-lead 1.125rem, body 1rem, label 0.75rem, station-code 11px
+Spacing: tag-x 8px, sign 24px, sign-wide 32px, gutter 32px, stack 48px, map-grid 56px, section 80px
+Radius: station-label 4px, sm 6px, md 8px, lg 12px, xl 16px, full 9999px
+North Star: "The Night Transit Network"
+Rules:
+- The Rest In Grey Rule. A line ink appears only on something live: hovered, focused, hash-targeted, the current role, or the visitor's own position.
+- The One Signal Rule. Signal Cyan is the only colour that means "you can act here".
+- The Mono Is Machinery Rule. JetBrains Mono is for map station codes only.
+- The No Tracked Capitals Rule. Nothing is set in tracked uppercase except the PDF stub on the ticket button.
+- The Lit Not Lifted Rule. Panels never gain a neutral grey drop shadow or move upward on hover.
+Elevation:
+- Ticket glow: 0 10px 30px -12px var(--color-accent-primary)
+- Line glow on sign: 0 0 0 1px <line 35%>, 0 18px 50px -24px <line>
+- Marker glow: 0 0 0 4px var(--color-accent-subtle), 0 0 22px var(--color-accent-primary)
+Don't:
+- Don't colour buttons, links or headings with line inks; they identify lines, not actions.
+- Don't give panels neutral drop shadows or hover lifts; a live sign glows in its line colour.
+- Don't spread tracked uppercase labels or small captions above headings.
+- Don't light the whole network at once outside the legend; colour everywhere means no colour means anything.
+- Don't hide the native cursor behind the ring.
+Do:
+- Do keep every line element in Line Rest until it is hovered, focused, hash-targeted, current, or marks the visitor's position.
+- Do give each station a `--line` ink and let roundels, dots, rails and the sign glow read from it.
+- Do set panels as translucent station surface (85%) with backdrop blur over the grid, edged by a subtle rule.
+- Do use Signal Cyan (Deep Signal / Day Ink by day) for every actionable thing, and the 2px signal focus ring with ground offset everywhere.
+- (+4 more)
+Components (16): Buttons, Chips, Navigation, Current Stop, Portrait, Company Mark, Contact Channels, Map Key (signature), Route (signature), Skill Lines (signature), Ticket Button, Platform Button, Primary Navigation, Station Sign, Tech Tag, Skill Line
+Full: .impeccable/design-full.md (read a section when you need its detail)

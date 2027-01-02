@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T00:00:00Z",
+  "generatedAt": "2027-01-02T09:21:39Z",
   "title": "Design System: Atlas Portfolio (Night Transit Network)",
   "extensions": {
     "colorMeta": {
@@ -32,6 +32,36 @@
           "oklch(72.1% 0.031 266.0)",
           "oklch(83.6% 0.018 266.0)",
           "oklch(95.0% 0.005 266.0)"
+        ]
+      },
+      "station-surface-secondary": {
+        "role": "neutral",
+        "displayName": "Station Surface Secondary",
+        "canonical": "oklch(21.8% 0.047 266.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 266.4)",
+          "oklch(26.4% 0.019 266.4)",
+          "oklch(37.9% 0.030 266.4)",
+          "oklch(49.3% 0.041 266.4)",
+          "oklch(60.7% 0.041 266.4)",
+          "oklch(72.1% 0.030 266.4)",
+          "oklch(83.6% 0.019 266.4)",
+          "oklch(95.0% 0.007 266.4)"
+        ]
+      },
+      "station-surface-hover": {
+        "role": "neutral",
+        "displayName": "Station Surface Hover",
+        "canonical": "oklch(25.6% 0.054 264.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 264.8)",
+          "oklch(26.4% 0.021 264.8)",
+          "oklch(37.9% 0.034 264.8)",
+          "oklch(49.3% 0.047 264.8)",
+          "oklch(60.7% 0.047 264.8)",
+          "oklch(72.1% 0.034 264.8)",
+          "oklch(83.6% 0.021 264.8)",
+          "oklch(95.0% 0.008 264.8)"
         ]
       },
       "enamel-white": {
@@ -94,6 +124,36 @@
           "oklch(95.0% 0.020 210.0)"
         ]
       },
+      "signal-cyan-hover": {
+        "role": "primary",
+        "displayName": "Signal Cyan Hover",
+        "canonical": "oklch(90.1% 0.098 206.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.015 206.9)",
+          "oklch(26.4% 0.038 206.9)",
+          "oklch(37.9% 0.062 206.9)",
+          "oklch(49.3% 0.086 206.9)",
+          "oklch(60.7% 0.086 206.9)",
+          "oklch(72.1% 0.062 206.9)",
+          "oklch(83.6% 0.038 206.9)",
+          "oklch(95.0% 0.015 206.9)"
+        ]
+      },
+      "ticket-ink": {
+        "role": "neutral",
+        "displayName": "Ticket Ink",
+        "canonical": "oklch(16.7% 0.028 242.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 242.9)",
+          "oklch(26.4% 0.011 242.9)",
+          "oklch(37.9% 0.018 242.9)",
+          "oklch(49.3% 0.025 242.9)",
+          "oklch(60.7% 0.025 242.9)",
+          "oklch(72.1% 0.018 242.9)",
+          "oklch(83.6% 0.011 242.9)",
+          "oklch(95.0% 0.004 242.9)"
+        ]
+      },
       "line-magenta": {
         "role": "secondary",
         "displayName": "Line Magenta",
@@ -139,6 +199,21 @@
           "oklch(95.0% 0.031 130.2)"
         ]
       },
+      "line-violet": {
+        "role": "secondary",
+        "displayName": "Line Violet",
+        "canonical": "oklch(72.6% 0.152 289.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.023 289.3)",
+          "oklch(26.4% 0.060 289.3)",
+          "oklch(37.9% 0.097 289.3)",
+          "oklch(49.3% 0.134 289.3)",
+          "oklch(60.7% 0.134 289.3)",
+          "oklch(72.1% 0.097 289.3)",
+          "oklch(83.6% 0.060 289.3)",
+          "oklch(95.0% 0.023 289.3)"
+        ]
+      },
       "line-rest": {
         "role": "neutral",
         "displayName": "Line Rest",
@@ -152,6 +227,51 @@
           "oklch(72.1% 0.045 267.1)",
           "oklch(83.6% 0.027 267.1)",
           "oklch(95.0% 0.008 267.1)"
+        ]
+      },
+      "rule-subtle": {
+        "role": "neutral",
+        "displayName": "Rule Subtle",
+        "canonical": "rgba(150, 175, 230, 0.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.013 265.5)",
+          "oklch(26.4% 0.033 265.5)",
+          "oklch(37.9% 0.054 265.5)",
+          "oklch(49.3% 0.074 265.5)",
+          "oklch(60.7% 0.074 265.5)",
+          "oklch(72.1% 0.054 265.5)",
+          "oklch(83.6% 0.033 265.5)",
+          "oklch(95.0% 0.013 265.5)"
+        ]
+      },
+      "rule-default": {
+        "role": "neutral",
+        "displayName": "Rule Default",
+        "canonical": "rgba(150, 175, 230, 0.17)",
+        "tonalRamp": [
+          "oklch(15.0% 0.013 265.5)",
+          "oklch(26.4% 0.033 265.5)",
+          "oklch(37.9% 0.054 265.5)",
+          "oklch(49.3% 0.074 265.5)",
+          "oklch(60.7% 0.074 265.5)",
+          "oklch(72.1% 0.054 265.5)",
+          "oklch(83.6% 0.033 265.5)",
+          "oklch(95.0% 0.013 265.5)"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "canonical": "rgba(150, 175, 230, 0.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.013 265.5)",
+          "oklch(26.4% 0.033 265.5)",
+          "oklch(37.9% 0.054 265.5)",
+          "oklch(49.3% 0.074 265.5)",
+          "oklch(60.7% 0.074 265.5)",
+          "oklch(72.1% 0.054 265.5)",
+          "oklch(83.6% 0.033 265.5)",
+          "oklch(95.0% 0.013 265.5)"
         ]
       },
       "day-paper": {
@@ -169,6 +289,36 @@
           "oklch(95.0% 0.005 253.9)"
         ]
       },
+      "day-surface": {
+        "role": "neutral",
+        "displayName": "Day Surface",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "day-surface-secondary": {
+        "role": "neutral",
+        "displayName": "Day Surface Secondary",
+        "canonical": "oklch(96.6% 0.007 260.7)",
+        "tonalRamp": [
+          "oklch(15.0% 0.001 260.7)",
+          "oklch(26.4% 0.003 260.7)",
+          "oklch(37.9% 0.005 260.7)",
+          "oklch(49.3% 0.007 260.7)",
+          "oklch(60.7% 0.007 260.7)",
+          "oklch(72.1% 0.005 260.7)",
+          "oklch(83.6% 0.003 260.7)",
+          "oklch(95.0% 0.001 260.7)"
+        ]
+      },
       "day-ink": {
         "role": "neutral",
         "displayName": "Day Ink",
@@ -184,6 +334,36 @@
           "oklch(95.0% 0.006 267.1)"
         ]
       },
+      "day-ink-secondary": {
+        "role": "neutral",
+        "displayName": "Day Ink Secondary",
+        "canonical": "oklch(37.7% 0.045 265.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 265.9)",
+          "oklch(26.4% 0.018 265.9)",
+          "oklch(37.9% 0.029 265.9)",
+          "oklch(49.3% 0.040 265.9)",
+          "oklch(60.7% 0.040 265.9)",
+          "oklch(72.1% 0.029 265.9)",
+          "oklch(83.6% 0.018 265.9)",
+          "oklch(95.0% 0.007 265.9)"
+        ]
+      },
+      "day-ink-muted": {
+        "role": "neutral",
+        "displayName": "Day Ink Muted",
+        "canonical": "oklch(50.7% 0.044 265.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 265.5)",
+          "oklch(26.4% 0.017 265.5)",
+          "oklch(37.9% 0.028 265.5)",
+          "oklch(49.3% 0.039 265.5)",
+          "oklch(60.7% 0.039 265.5)",
+          "oklch(72.1% 0.028 265.5)",
+          "oklch(83.6% 0.017 265.5)",
+          "oklch(95.0% 0.007 265.5)"
+        ]
+      },
       "day-signal": {
         "role": "primary",
         "displayName": "Deep Signal",
@@ -197,6 +377,21 @@
           "oklch(72.1% 0.087 228.6)",
           "oklch(83.6% 0.051 228.6)",
           "oklch(95.0% 0.016 228.6)"
+        ]
+      },
+      "day-ticket-hover": {
+        "role": "neutral",
+        "displayName": "Day Ticket Hover",
+        "canonical": "oklch(27.7% 0.053 266.2)",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 266.2)",
+          "oklch(26.4% 0.021 266.2)",
+          "oklch(37.9% 0.033 266.2)",
+          "oklch(49.3% 0.046 266.2)",
+          "oklch(60.7% 0.046 266.2)",
+          "oklch(72.1% 0.033 266.2)",
+          "oklch(83.6% 0.021 266.2)",
+          "oklch(95.0% 0.008 266.2)"
         ]
       },
       "day-line-cyan": {
@@ -257,6 +452,81 @@
           "oklch(72.1% 0.117 131.6)",
           "oklch(83.6% 0.069 131.6)",
           "oklch(95.0% 0.021 131.6)"
+        ]
+      },
+      "day-line-violet": {
+        "role": "secondary",
+        "displayName": "Day Line Violet",
+        "canonical": "oklch(53.6% 0.200 287.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.030 287.8)",
+          "oklch(26.4% 0.078 287.8)",
+          "oklch(37.9% 0.127 287.8)",
+          "oklch(49.3% 0.175 287.8)",
+          "oklch(60.7% 0.175 287.8)",
+          "oklch(72.1% 0.127 287.8)",
+          "oklch(83.6% 0.078 287.8)",
+          "oklch(95.0% 0.030 287.8)"
+        ]
+      },
+      "day-line-rest": {
+        "role": "neutral",
+        "displayName": "Day Line Rest",
+        "canonical": "oklch(84.3% 0.022 259.2)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 259.2)",
+          "oklch(26.4% 0.009 259.2)",
+          "oklch(37.9% 0.014 259.2)",
+          "oklch(49.3% 0.019 259.2)",
+          "oklch(60.7% 0.019 259.2)",
+          "oklch(72.1% 0.014 259.2)",
+          "oklch(83.6% 0.009 259.2)",
+          "oklch(95.0% 0.003 259.2)"
+        ]
+      },
+      "day-rule-subtle": {
+        "role": "neutral",
+        "displayName": "Day Rule Subtle",
+        "canonical": "oklch(91.6% 0.016 257.2)",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 257.2)",
+          "oklch(26.4% 0.006 257.2)",
+          "oklch(37.9% 0.010 257.2)",
+          "oklch(49.3% 0.014 257.2)",
+          "oklch(60.7% 0.014 257.2)",
+          "oklch(72.1% 0.010 257.2)",
+          "oklch(83.6% 0.006 257.2)",
+          "oklch(95.0% 0.002 257.2)"
+        ]
+      },
+      "day-rule-default": {
+        "role": "neutral",
+        "displayName": "Day Rule Default",
+        "canonical": "oklch(87.0% 0.022 259.2)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 259.2)",
+          "oklch(26.4% 0.009 259.2)",
+          "oklch(37.9% 0.014 259.2)",
+          "oklch(49.3% 0.019 259.2)",
+          "oklch(60.7% 0.019 259.2)",
+          "oklch(72.1% 0.014 259.2)",
+          "oklch(83.6% 0.009 259.2)",
+          "oklch(95.0% 0.003 259.2)"
+        ]
+      },
+      "day-rule-strong": {
+        "role": "neutral",
+        "displayName": "Day Rule Strong",
+        "canonical": "oklch(76.4% 0.032 260.7)",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 260.7)",
+          "oklch(26.4% 0.012 260.7)",
+          "oklch(37.9% 0.020 260.7)",
+          "oklch(49.3% 0.028 260.7)",
+          "oklch(60.7% 0.028 260.7)",
+          "oklch(72.1% 0.020 260.7)",
+          "oklch(83.6% 0.012 260.7)",
+          "oklch(95.0% 0.005 260.7)"
         ]
       }
     },
@@ -406,11 +676,27 @@
       "description": "A domain as a line of ringed stops; inks in its colour on hover or focus within.",
       "html": "<div class=\"ds-skill-row\" tabindex=\"0\" style=\"--line: var(--line-amber, #ffb547)\"><ol class=\"ds-skill-line\"><li><span class=\"ds-stop\"></span>Node.js</li><li><span class=\"ds-stop\"></span>PostgreSQL</li><li><span class=\"ds-stop\"></span>Redis</li></ol></div>",
       "css": ".ds-skill-row { --line-live: var(--line-rest, #34405e); padding: 16px 0; } .ds-skill-row:hover, .ds-skill-row:focus-within, .ds-skill-row:focus-visible { --line-live: var(--line); outline: none; } .ds-skill-line { display: flex; list-style: none; margin: 0; padding: 0; } .ds-skill-line li { position: relative; display: flex; flex-direction: column; gap: 8px; padding-right: 20px; font-family: Inter, system-ui, sans-serif; font-size: 0.75rem; color: var(--color-text-secondary, #b0bbd6); } .ds-skill-line li::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 4px; background: var(--line-live); transition: background-color 220ms ease-out; } .ds-skill-line li:first-child::before { left: 7px; border-radius: 9999px 0 0 9999px; } .ds-skill-line li:last-child::before { right: auto; width: 7px; } .ds-stop { position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 9999px; border: 3px solid var(--line-live); background: var(--transit-station, #070b16); box-sizing: border-box; transition: border-color 220ms ease-out; }"
+    },
+    {
+      "name": "Portrait",
+      "kind": "custom",
+      "refersTo": "portrait",
+      "description": "Hero pass photo above the name; initials stand in until a photo is uploaded.",
+      "html": "<span class=\"ds-portrait\"><span class=\"ds-portrait-initials\" aria-hidden=\"true\">AM</span></span>",
+      "css": ".ds-portrait { display: inline-flex; width: 96px; height: 96px; padding: 4px; box-sizing: border-box; border-radius: 9999px; border: 1px solid var(--color-border-strong, rgba(150,175,230,0.3)); background: var(--color-surface-secondary, #101930); } .ds-portrait img { width: 100%; height: 100%; border-radius: 9999px; object-fit: cover; } .ds-portrait-initials { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; border-radius: 9999px; background: var(--color-surface-primary, #0b1223); color: var(--color-text-secondary, #b0bbd6); font-family: Geist, Inter, system-ui, sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }"
+    },
+    {
+      "name": "Company Mark",
+      "kind": "custom",
+      "refersTo": "company-mark",
+      "description": "Company logo on a white tile beside each experience role, initials when no logo.",
+      "html": "<span class=\"ds-company-mark ds-company-mark--initials\" aria-hidden=\"true\">CS</span>",
+      "css": ".ds-company-mark { display: inline-flex; height: 48px; min-width: 48px; max-width: 128px; box-sizing: border-box; align-items: center; justify-content: center; overflow: hidden; border-radius: 6px; border: 1px solid var(--color-border-subtle, rgba(150,175,230,0.1)); background: #ffffff; padding: 6px 8px; } .ds-company-mark img { height: 100%; width: auto; max-width: 100%; object-fit: contain; } .ds-company-mark--initials { padding: 0; width: 48px; background: var(--color-surface-secondary, #101930); color: var(--color-text-secondary, #b0bbd6); font-family: Geist, Inter, system-ui, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }"
     }
   ],
   "narrative": {
     "northStar": "The Night Transit Network",
-    "overview": "The public portfolio is a city transit system after dark. The ground is midnight navy crossed by a faint 56px map grid; content sits on backlit enamel station signs; the current role sits on a short three-stop line; every career stop is a station on a line. The network is the organizing idea, not decoration: roles are stations on a vertical route, stacks are coloured lines, shipped projects are interchanges, and the hero is a live network map of exactly those stations.\n\nColour is signal. Four line inks (cyan, magenta, amber, lime) exist, but anything at rest sits in a grey line colour; ink arrives only where something is active, current, hovered, focused or targeted by hash. The result is a dark, quiet field that lights up under the visitor's attention: the pointer lights the grid around it, a ring cursor snaps onto interactive targets, and a train marker rides the experience route at the visitor's scroll position.\n\nThe daytime theme is the same network printed as a daytime map: cool paper ground, white signs, the same four inks deepened for legibility on light. Density is moderate: generous 80px section rhythm, signs with 24 to 32px interiors, a 75rem stage.",
+    "overview": "The public portfolio is a city transit system after dark. The ground is midnight navy laid with low raised 56px tiles that lift toward the pointer; content sits on backlit enamel station signs; the current role sits on a short three-stop line (\"you are here\"); every career stop is a station on a line. The network is the organizing idea, not decoration: roles are stations on a vertical route, stacks are coloured lines, shipped projects are interchanges, and the hero is a live network map of exactly those stations.\n\nColour is signal. Five line inks (cyan, magenta, violet, amber, lime) exist, but anything at rest sits in a grey line colour; ink arrives only where something is active, current, hovered, focused or targeted by hash. The result is a dark, quiet field that lights up under the visitor's attention: the pointer lights the grid around it, a ring cursor snaps onto interactive targets, and a train marker rides the experience route at the visitor's scroll position.\n\nThe daytime theme is the same network printed as a daytime map: cool paper ground, white signs, the same five inks deepened for legibility on light. Density is moderate: generous 80px section rhythm, signs with 24 to 32px interiors, a 75rem stage.",
     "keyCharacteristics": [
       "Midnight ground with a 56px map grid that the pointer lights locally.",
       "Rest in grey, ink on activity: line colours mark only what is live.",
@@ -436,6 +722,11 @@
         "section": "typography"
       },
       {
+        "name": "The No Tracked Capitals Rule",
+        "body": "Nothing is set in tracked uppercase except the PDF stub on the ticket button.",
+        "section": "typography"
+      },
+      {
         "name": "The Lit Not Lifted Rule",
         "body": "Panels never gain a neutral grey drop shadow or move upward on hover. A live sign glows in its own line colour instead.",
         "section": "elevation"
@@ -458,5 +749,10 @@
       "**Don't** light the whole network at once outside the legend; colour everywhere means no colour means anything.",
       "**Don't** hide the native cursor behind the ring."
     ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "ac39ac06bf400536faabcf33f0d78a323a15fb5bd29253b80c8a1ff8fd8d083a"
   }
 }
