@@ -17,6 +17,8 @@ export interface PortfolioProfile {
   readonly careerHighlights: readonly string[];
   readonly technologies: readonly string[];
   readonly socialLinks: readonly SocialLink[];
+  /** Portrait shown in the hero; initials stand in when absent. */
+  readonly avatarUrl?: string;
 }
 
 export interface ExperienceEntry {
@@ -27,6 +29,8 @@ export interface ExperienceEntry {
   readonly description: string;
   readonly techStack: readonly string[];
   readonly achievements: readonly string[];
+  /** Company logo; the company's initials stand in when absent. */
+  readonly companyLogo?: string;
 }
 
 export type ProjectStatus = 'active' | 'completed' | 'archived';

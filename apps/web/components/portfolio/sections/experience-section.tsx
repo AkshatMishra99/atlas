@@ -3,6 +3,7 @@ import type { CSSProperties, ReactElement } from 'react';
 import type { ExperienceEntry } from '@atlas/content';
 import { Container, Section } from '@atlas/ui/layout';
 
+import { initials } from '../../../lib/initials';
 import { linesForTags, lineCssVar, TRANSIT_LINES } from '../../transit/network-model';
 import { RouteProgress } from '../../transit/route-progress';
 import { SectionHeading } from '../section-heading';
@@ -12,6 +13,37 @@ interface ExperienceSectionProps {
 }
 
 const ROLE_INKS = ['--line-cyan', '--line-magenta', '--line-amber', '--line-lime', '--line-violet'];
+
+/** The company's sign on the station: its logo, or its initials until one is uploaded. */
+function CompanyMark({ company, logo }: { readonly company: string; readonly logo?: string | undefined }): ReactElement {
+  if (logo) {
+    return (
+      // Logos are drawn for light paper, so they sit on a white tile in both themes.
+      <span className="flex h-12 min-w-12 max-w-32 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border-subtle bg-white px-2 py-1.5">
+        {/* Plain <img>: logos come from the CMS media store, not the Next image pipeline. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          alt={`${company} logo`}
+          className="h-full w-auto max-w-full object-contain"
+          decoding="async"
+          height={48}
+          loading="lazy"
+          src={logo}
+          width={48}
+        />
+      </span>
+    );
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      className="flex size-12 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-surface-secondary font-heading text-base font-semibold tracking-tight text-text-secondary"
+    >
+      {initials(company)}
+    </span>
+  );
+}
 
 function lineName(id: string): string {
   return TRANSIT_LINES.find((line) => line.id === id)?.name ?? id;
@@ -61,11 +93,14 @@ export function ExperienceSection({
                     />
                     <article className="station-sign rounded-lg border border-border-subtle bg-surface-primary/85 p-6 backdrop-blur-sm md:p-8">
                       <header className="flex flex-col gap-3 border-b border-border-subtle pb-5">
-                        <h3 className="font-heading text-2xl font-semibold tracking-tight text-text-primary">
-                          {entry.position}
-                          <span className="text-text-muted"> · </span>
-                          {entry.company}
-                        </h3>
+                        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                          <CompanyMark company={entry.company} logo={entry.companyLogo} />
+                          <h3 className="font-heading text-2xl font-semibold tracking-tight text-text-primary">
+                            {entry.position}
+                            <span className="text-text-muted"> · </span>
+                            {entry.company}
+                          </h3>
+                        </div>
                         <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-text-muted">
                           <span className="tabular-nums">
                             {entry.duration}

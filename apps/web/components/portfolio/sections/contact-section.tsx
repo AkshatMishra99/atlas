@@ -3,15 +3,12 @@ import type { ReactElement } from 'react';
 import type { ContactInfo } from '@atlas/content';
 import { Container, Section } from '@atlas/ui/layout';
 
+import { socialHandle } from '../../../lib/social-handle';
+
 interface ContactSectionProps {
   readonly contact: ContactInfo;
   /** From admin Settings. */
   readonly availabilityNote: string;
-}
-
-/** "https://www.linkedin.com/in/name/" → "linkedin.com/in/name". */
-function displayUrl(href: string): string {
-  return href.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '');
 }
 
 const focusRing =
@@ -20,8 +17,8 @@ const focusRing =
 /** The terminus: every line on the map ends here, at one clear action. */
 export function ContactSection({ contact, availabilityNote }: ContactSectionProps): ReactElement {
   const channels = [
-    { label: 'LinkedIn', value: displayUrl(contact.linkedin), href: contact.linkedin },
-    { label: 'GitHub', value: displayUrl(contact.github), href: contact.github },
+    { label: 'LinkedIn', value: socialHandle(contact.linkedin), href: contact.linkedin },
+    { label: 'GitHub', value: socialHandle(contact.github), href: contact.github },
   ].filter((channel) => channel.href.length > 0);
 
   return (
@@ -79,6 +76,8 @@ export function ContactSection({ contact, availabilityNote }: ContactSectionProp
                         className={`text-sm text-text-primary underline-offset-4 hover:underline ${focusRing} rounded-sm`}
                         href={channel.href}
                         rel="noreferrer"
+                        aria-label={`${channel.label} profile: ${channel.value}`}
+                        title={channel.href}
                         target="_blank"
                       >
                         {channel.value}

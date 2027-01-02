@@ -8,6 +8,7 @@ import type {
 } from '@atlas/content';
 import { Container, Section } from '@atlas/ui/layout';
 
+import { initials } from '../../../lib/initials';
 import { CurrentStop } from '../../transit/current-stop';
 import {
   buildTransitNetwork,
@@ -22,6 +23,36 @@ interface HeroSectionProps {
   readonly projects: readonly ProjectEntry[];
   /** From admin Settings: adds an "Open to new roles" stop. */
   readonly openToWork: boolean;
+}
+
+/**
+ * The traveller's pass photo: a round portrait in a station-roundel frame.
+ * Before a photo is uploaded, the initials hold the same place.
+ */
+function Portrait({ name, src }: { readonly name: string; readonly src?: string | undefined }): ReactElement {
+  return (
+    <span className="inline-flex size-20 shrink-0 rounded-full border border-border-strong bg-surface-secondary p-1 sm:size-24">
+      {src ? (
+        // Plain <img>: the portrait comes from the CMS media store, not the Next image pipeline.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          alt={`Portrait of ${name}`}
+          className="size-full rounded-full object-cover"
+          decoding="async"
+          height={96}
+          src={src}
+          width={96}
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="flex size-full items-center justify-center rounded-full bg-surface-primary font-heading text-2xl font-semibold tracking-tight text-text-secondary sm:text-3xl"
+        >
+          {initials(name)}
+        </span>
+      )}
+    </span>
+  );
 }
 
 export function HeroSection({
@@ -52,6 +83,7 @@ export function HeroSection({
         <div className="grid min-h-[calc(100svh-5rem)] grid-cols-1 items-center gap-10 py-8 lg:grid-cols-12 lg:gap-6 lg:py-12">
           <div className="relative z-10 flex flex-col gap-8 lg:col-span-5">
             <div className="flex flex-col gap-5">
+              <Portrait name={profile.name} src={profile.avatarUrl} />
               <h1
                 className="font-heading text-[clamp(3rem,6.4vw,5.75rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-text-primary"
                 id="hero-heading"

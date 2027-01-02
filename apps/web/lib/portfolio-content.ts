@@ -84,6 +84,7 @@ export function toPortfolioProfile(profile: Profile, contact: Contact): Portfoli
     careerHighlights: profile.careerHighlights,
     technologies: profile.technologies,
     socialLinks: toSocialLinks(contact),
+    ...(profile.profileImage ? { avatarUrl: profile.profileImage } : {}),
   };
 }
 
@@ -104,6 +105,7 @@ export function toExperienceEntries(entries: readonly Experience[]): ExperienceE
       description: entry.summary,
       techStack: entry.technologies,
       achievements: entry.achievements,
+      ...(entry.companyLogo ? { companyLogo: entry.companyLogo } : {}),
     }));
 }
 
